@@ -3,45 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#a1e7e0">
 <title>プライバシーポリシー｜ポチッとデイズ</title>
 <meta name="description" content="iPhoneアプリ「ポチッとデイズ」のプライバシーポリシーです。">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
 <style>
-:root { color-scheme: light dark; --bg: #f7f6f2; --card: #ffffff; --ink: #22302f; --soft: #566462; --line: #dfe3de; --accent: #1f6a65; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #131817; --card: #1c2322; --ink: #e8edeb; --soft: #a9b6b3; --line: #313b39; --accent: #6ccfc6; }
+:root {
+  color-scheme: light;
+  --ink: #163f45; --soft: #43646a; --link: #0f5f66; --rust: #b8401a;
+  --round: "Hiragino Maru Gothic ProN", "Hiragino Maru Gothic Pro", ui-rounded, "Hiragino Sans", -apple-system, sans-serif;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.85 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; overflow-wrap: anywhere; }
-header, main, footer { max-width: 42rem; margin: 0 auto; padding: 0 20px; }
-header { padding-top: 40px; }
-h1 { font-size: 1.7rem; line-height: 1.4; margin: 0 0 8px; }
-h2 { font-size: 1.2rem; line-height: 1.5; margin: 40px 0 8px; padding-top: 20px; border-top: 1px solid var(--line); }
-h3 { font-size: 1rem; margin: 24px 0 4px; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; background: #a1e7e0; }
+body { margin: 0; background: #fff; color: var(--ink); font: 1rem/1.9 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; overflow-wrap: anywhere; overflow-x: hidden; }
+img, svg { display: block; }
+a { color: var(--link); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; border-radius: 6px; }
+header, main { position: relative; z-index: 3; width: min(44rem, 100% - 40px); margin-inline: auto; }
+.top { position: relative; overflow: hidden; background: linear-gradient(#a1e7e0, #bdeaf0 60%, #d9f1fa); padding: 28px 0 124px; }
+.logo { display: inline-block; border-radius: 14px; }
+.logo img { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 0 0 2px #fff; }
+.cloud { position: absolute; fill: #fff; opacity: .75; }
+.cloud.a { width: 240px; left: calc(50% + 380px); top: 60px; } .cloud.b { width: 190px; left: calc(50% - 620px); top: 120px; }
+.bank { position: absolute; left: 50%; bottom: -5px; width: max(1200px, 100%); transform: translateX(-50%); fill: #fff; }
+h1, h2 { font-family: var(--round); font-weight: 700; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.4; margin: 24px 0 12px; }
+h2 { font-size: 1.35rem; line-height: 1.55; margin: 52px 0 10px; }
+h3 { font-size: 1.05rem; margin: 28px 0 4px; }
 p { margin: 8px 0; }
 ul, ol { margin: 8px 0; padding-left: 1.4em; }
 li { margin: 6px 0; }
-a { color: var(--accent); text-underline-offset: 3px; }
-.lead { color: var(--soft); }
-.box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 18px; margin: 20px 0; }
+main { padding-bottom: 72px; }
+.lead { margin: 4px 0; font-weight: 500; }
+.box { background: #e9f8f7; border-radius: 24px; padding: 14px 24px; margin: 12px 0 20px; }
 dl { margin: 12px 0; }
 dt { font-weight: 600; margin-top: 16px; }
 dd { margin: 2px 0 0; }
-details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; margin: 10px 0; }
-summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
-details > :last-child { margin-bottom: 14px; }
-nav ul { list-style: none; padding: 0; margin: 12px 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+footer { position: relative; background: #e3f6f6; text-align: center; }
+.peek { position: relative; height: 168px; overflow: hidden; }
+.peek .head { position: absolute; left: 50%; top: 10px; width: 170px; transform: translateX(-50%); }
+.hill { overflow: visible; position: absolute; left: 50%; bottom: -2px; width: max(1500px, 110%); transform: translateX(-52.67%); fill: #fff; }
+.foot { position: relative; margin-top: -1px; background: #fff; padding: 10px 20px 48px; }
+nav ul { list-style: none; padding: 0; margin: 12px 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 30px; }
 nav a { display: inline-block; padding: 8px 0; }
-footer { margin-top: 48px; padding-top: 16px; padding-bottom: 48px; border-top: 1px solid var(--line); color: var(--soft); font-size: .9rem; }
+.foot p { font-size: .9rem; color: var(--soft); }
+@media (max-width: 760px) {
+  .top { padding: 20px 0 84px; }
+  .bank { width: 900px; } .hill { width: 1250px; } .peek { height: 163px; }
+  .cloud.a { width: 170px; left: auto; right: -60px; top: 24px; } .cloud.b { display: none; }
+  .box { padding: 10px 18px; border-radius: 20px; }
+}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="c" viewBox="0 0 320 130"><path d="M58 126a44 44 0 0 1-6-87.600A62 62 0 0 1 160 26a52 52 0 0 1 82 26 38 38 0 0 1 24 74z"/></symbol>
+    <path id="b" d="M0 130V84a70 70 0 0 1 108-28 92 92 0 0 1 160-8 66 66 0 0 1 104 30 80 80 0 0 1 130-14 104 104 0 0 1 186-14 72 72 0 0 1 112 26 86 86 0 0 1 148-18 98 98 0 0 1 176 2 66 66 0 0 1 104 20 84 84 0 0 1 144-18 76 76 0 0 1 128 24v44z"/>
+    <path id="h" d="M0 60V44a54 54 0 0 1 84-18 74 74 0 0 1 124-4 60 60 0 0 1 96 18 70 70 0 0 1 116-10 84 84 0 0 1 146-4 60 60 0 0 1 92 14 76 76 0 0 1 130-6 84 84 0 0 1 146 4 56 56 0 0 1 90 10 72 72 0 0 1 122-10 66 66 0 0 1 108 10 70 70 0 0 1 116-6 60 60 0 0 1 130 10v8z"/>
+    <linearGradient id="hd" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="890"><stop offset="0" stop-color="#F0703C"/><stop offset="1" stop-color="#D64E25"/></linearGradient>
+    <path id="hp" d="M512 208C756 208 928 366 928 580C928 784 752 884 512 884C272 884 96 784 96 580C96 366 268 208 512 208Z"/>
+    <clipPath id="hc"><use href="#hp"/></clipPath>
+    <g id="hh"><ellipse cx="324" cy="408" rx="88" ry="56" transform="rotate(-24 324 408)" fill="#FFF4E2"/><circle cx="336" cy="566" r="46" fill="#34191A"/></g>
+    <g id="er"><path d="M140 470C70 340 68 186 140 146C214 108 356 186 430 290Z" fill="#FFF4E2"/><path d="M172 440C124 330 126 238 168 216C214 194 310 246 366 316Z" fill="#4B2823"/></g>
+    <g id="panda">
+      <use href="#er"/><use href="#er" transform="translate(1024 0) scale(-1 1)"/>
+      <path d="M96 580C96 784 272 884 512 884C752 884 928 784 928 580Z" fill="#FFF4E2"/>
+      <g clip-path="url(#hc)"><path d="M40 180H984V690C914 596 802 588 734 660C676 722 656 800 644 920H380C368 800 348 722 290 660C222 588 110 596 40 690Z" fill="url(#hd)"/></g>
+      <use href="#hh"/><use href="#hh" transform="translate(1024 0) scale(-1 1)"/>
+      <ellipse cx="512" cy="712" rx="146" ry="118" fill="#FFF4E2"/>
+      <path d="M512 706C474 706 450 680 450 658C450 636 478 628 512 628C546 628 574 636 574 658C574 680 550 706 512 706Z" fill="#34191A"/>
+      <path d="M458 742C462 784 508 786 512 748C516 786 562 784 566 742" fill="none" stroke="#34191A" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="top">
+<svg class="cloud a" viewBox="0 0 320 130" aria-hidden="true"><use href="#c"/></svg>
+<svg class="cloud b" viewBox="0 0 320 130" aria-hidden="true"><use href="#c"/></svg>
 <header>
+<a class="logo" href="index.html"><img src="img/icon.png" width="180" height="180" alt="ポチッとデイズのホームページ"></a>
 <h1>プライバシーポリシー</h1>
 <p class="lead">Kohsuke Miyazaki（以下「作り手」）が提供するiPhone・Apple Watchアプリ「ポチッとデイズ」での、データの扱いです。</p>
 <p class="lead">制定日：2026年12月19日</p>
 </header>
+<svg class="bank" viewBox="0 0 1500 130" aria-hidden="true"><use href="#b"/></svg>
+</div>
 <main>
 <div class="box">
   <ul>
@@ -170,6 +219,11 @@ footer { margin-top: 48px; padding-top: 16px; padding-bottom: 48px; border-top: 
 <p>内容を変えるときは、このページを新しくします。大きな変更は、アプリの中でもお知らせします。</p>
 </main>
 <footer>
+  <div class="peek">
+    <svg class="head" viewBox="60 120 904 780" aria-hidden="true"><use href="#panda"/></svg>
+    <svg class="hill" viewBox="0 0 1500 60" aria-hidden="true"><use href="#h"/></svg>
+  </div>
+  <div class="foot">
   <nav aria-label="ページ">
     <ul>
       <li><a href="index.html">ポチッとデイズ</a></li>
@@ -178,6 +232,7 @@ footer { margin-top: 48px; padding-top: 16px; padding-bottom: 48px; border-top: 
     </ul>
   </nav>
   <p>Kohsuke Miyazaki</p>
+  </div>
 </footer>
 </body>
 </html>

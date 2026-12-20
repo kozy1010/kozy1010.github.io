@@ -3,73 +3,439 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>ポチッとデイズ｜気持ちの記録とサポート</title>
-<meta name="description" content="気持ちを1時間ごとに記録して、ふりかえるiPhoneアプリ「ポチッとデイズ」の紹介とサポートのページです。">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#a1e7e0">
+<title>ポチッとデイズ（Pochit Days）｜気持ちを記録するiPhoneアプリ</title>
+<meta name="description" content="気持ちを1時間ごとに記録して、睡眠や天気、誰といたかと重ねてふりかえるiPhoneアプリ「ポチッとデイズ」。記録とともに変わる、あなたのアニマもいます。">
+<link rel="canonical" href="https://kozy1010.github.io/">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://kozy1010.github.io/">
+<meta property="og:title" content="ポチッとデイズ｜気持ちを、1時間ごとに。">
+<meta property="og:description" content="iPhoneとApple Watchで気持ちを記録して、ふりかえるアプリです。">
+<meta property="og:image" content="https://kozy1010.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-:root { color-scheme: light dark; --bg: #f7f6f2; --card: #ffffff; --ink: #22302f; --soft: #566462; --line: #dfe3de; --accent: #1f6a65; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #131817; --card: #1c2322; --ink: #e8edeb; --soft: #a9b6b3; --line: #313b39; --accent: #6ccfc6; }
+:root {
+  color-scheme: light;
+  --ink: #163f45; --soft: #43646a; --link: #0f5f66; --rust: #ad3a16;
+  --mint: #a1e7e0; --cloud: #fbfefe; --app: #1c1c1e;
+  --round: "Hiragino Maru Gothic ProN", "Hiragino Maru Gothic Pro", ui-rounded, "Hiragino Sans", -apple-system, sans-serif;
+  --lift: 0 30px 60px -18px rgba(22, 92, 104, .36);
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.85 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; overflow-wrap: anywhere; }
-header, main, footer { max-width: 42rem; margin: 0 auto; padding: 0 20px; }
-header { padding-top: 40px; }
-h1 { font-size: 1.7rem; line-height: 1.4; margin: 0 0 8px; }
-h2 { font-size: 1.2rem; line-height: 1.5; margin: 40px 0 8px; padding-top: 20px; border-top: 1px solid var(--line); }
-h3 { font-size: 1rem; margin: 24px 0 4px; }
-p { margin: 8px 0; }
-ul, ol { margin: 8px 0; padding-left: 1.4em; }
-li { margin: 6px 0; }
-a { color: var(--accent); text-underline-offset: 3px; }
-.lead { color: var(--soft); }
-.box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 18px; margin: 20px 0; }
-dl { margin: 12px 0; }
-dt { font-weight: 600; margin-top: 16px; }
-dd { margin: 2px 0 0; }
-details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; margin: 10px 0; }
-summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
-details > :last-child { margin-bottom: 14px; }
-nav ul { list-style: none; padding: 0; margin: 12px 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
-nav a { display: inline-block; padding: 8px 0; }
-footer { margin-top: 48px; padding-top: 16px; padding-bottom: 48px; border-top: 1px solid var(--line); color: var(--soft); font-size: .9rem; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; background: var(--mint); }
+body { margin: 0; color: var(--ink); font: 1rem/1.8 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; overflow-wrap: anywhere; overflow-x: hidden; background: var(--cloud); }
+img, svg { display: block; }
+img { max-width: 100%; height: auto; }
+a { color: var(--link); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; border-radius: 6px; }
+p, figure, dl, dd { margin: 0; }
+i { font-style: normal; }
+.w { width: min(1160px, 100% - 40px); margin-inline: auto; }
+.nb { display: inline-block; }
+h1, h2, h3, .brand { font-family: var(--round); font-weight: 700; margin: 0; }
+h1 { font-size: clamp(2.85rem, 6.1vw, 5rem); line-height: 1.28; letter-spacing: .01em; }
+h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.5; letter-spacing: .02em; }
+h2.big { font-size: clamp(2.05rem, 5.6vw, 4.4rem); line-height: 1.35; }
+.name { font-weight: 700; color: var(--rust); font-size: 1.1rem; margin-bottom: 10px; }
+.sub { margin-top: 16px; font-weight: 500; }
+.fine { font-size: .85rem; line-height: 1.7; color: var(--soft); }
+
+/* 空 */
+.sky { position: relative; background: linear-gradient(var(--mint), #bdeaf0 45%, #d9f1fa 80%, #e6f6fb); overflow: hidden; }
+.cloud { position: absolute; fill: #fff; pointer-events: none; }
+.c1 { width: 250px; left: calc(50% - 60px); top: 120px; opacity: .75; }
+.c2 { width: 330px; right: -90px; top: 330px; opacity: .9; }
+.c3 { width: 200px; left: -80px; top: 170px; opacity: .7; }
+.bank { position: absolute; z-index: 2; left: 50%; bottom: -5px; width: max(1500px, 100%); transform: translateX(-50%); fill: var(--cloud); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .drift { animation: drift 26s ease-in-out infinite alternate; }
+  .drift.slow { animation-duration: 40s; animation-direction: alternate-reverse; }
+}
+@keyframes drift { from { transform: translateX(-14px); } to { transform: translateX(22px); } }
+
+/* ヘッダー */
+header { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 22px; }
+.brand { display: flex; align-items: center; gap: 11px; font-size: 1.2rem; line-height: 1.3; }
+.brand img { width: 44px; height: 44px; border-radius: 11px; box-shadow: 0 0 0 2px #fff; }
+header nav { display: flex; gap: 28px; font-size: .9rem; font-weight: 600; }
+header nav a { color: var(--ink); text-decoration: none; padding: 10px 0; }
+header nav a:hover { text-decoration: underline; }
+
+/* 最初の画面 */
+.hero { position: relative; z-index: 2; display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 32px; padding-top: 34px; }
+.hero .lead { font-size: 1.2rem; line-height: 1.9; margin-top: 26px; font-weight: 500; }
+.en { font-family: var(--round); font-size: 1.1rem; font-weight: 700; letter-spacing: .08em; margin-bottom: 14px; }
+.soon { display: inline-block; margin-top: 34px; padding: 13px 28px; border-radius: 99px; background: #fff; color: var(--rust); font-weight: 700; line-height: 1.5; }
+.phone { padding: 9px; background: #fff; border-radius: 15.2% / 7.2%; box-shadow: 0 0 0 1px #cfe3e6, var(--lift); }
+.phone div { overflow: hidden; border-radius: 12.85% / 5.95%; }
+.hero .phone { width: 400px; justify-self: center; margin-bottom: 34px; }
+
+/* 記録 */
+.record { background: linear-gradient(var(--cloud), #e8f7f9); }
+.f { display: grid; grid-template-columns: .86fr 1fr; align-items: center; gap: 72px; padding-block: 56px 72px; }
+.shot { overflow: hidden; box-shadow: 0 0 0 7px #fff, var(--lift); }
+.feel { border-radius: 6.67% / 10.15%; }
+.rec { position: relative; padding: 8px 8px 150px; }
+.watch { position: absolute; bottom: 0; width: 144px; padding: 10px 9px; background: #fff; border-radius: 27% / 23%; box-shadow: 0 0 0 1px #cfe3e6, 0 24px 44px -14px rgba(22, 92, 104, .4); }
+.watch div { background: #000; padding: 7px 7px 0; border-radius: 22% / 19%; overflow: hidden; }
+.w1 { right: 34px; } .w2 { right: 194px; }
+
+/* 分析 */
+.analysis { position: relative; overflow: hidden; background: linear-gradient(#e8f7f9, #cdeaf7 22%, #d9edf9 60%, #fdebe2 96%); padding-block: 72px 96px; }
+.analysis .w { position: relative; z-index: 1; }
+.analysis .name, .analysis h2 { text-align: center; }
+.d1 { width: 400px; left: -150px; top: 120px; opacity: .9; } .d2 { width: 300px; right: -110px; top: 40px; opacity: .9; } .d3 { width: 460px; left: calc(50% + 400px); top: 62%; opacity: .7; }
+.with { display: flex; align-items: center; justify-content: center; gap: 20px; margin: 34px auto 44px; }
+.with p { flex: none; font-family: var(--round); font-weight: 700; font-size: 1.7rem; display: flex; align-items: center; gap: 12px; }
+.with p span { color: var(--rust); }
+.with ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.with li { background: #fff; border-radius: 99px; padding: 8px 18px; font-weight: 600; line-height: 1.6; }
+.bento { display: grid; grid-template: auto 1fr / 1.41fr 1fr; gap: 24px; }
+.col:first-child { grid-row: 1 / 3; }
+.col { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.tile { background: var(--app); color: #fff; border-radius: 34px; padding: 24px 28px 22px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .5), var(--lift); }
+.tile figcaption, .tile .cap { font-weight: 700; font-size: 1.4rem; line-height: 1.5; margin-bottom: 16px; }
+.tile i { color: #7be0d6; margin: 0 .35em; }
+.tile img { width: 100%; }
+.tile hr { border: 0; border-top: 1px solid #3a3a3e; margin: 20px 0; }
+.col > .tile:last-child { flex: 1; }
+.tile em { font-style: normal; font-size: .85rem; line-height: 1; color: #f0c45c; border: 1px solid; border-radius: 99px; padding: 4px 10px; margin-left: 12px; vertical-align: 3px; }
+.axes { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; text-align: center; font-weight: 600; color: #7be0d6; }
+.axes span { background: #20393a; border-radius: 14px; padding: 9px; } .axes i { color: #98989f; }
+.grid { display: grid; grid-template-columns: max-content repeat(3, 1fr); gap: 6px; align-items: center; margin: 14px 0 18px; font-size: .95rem; color: #c7c7cc; }
+.grid > span { padding-right: 10px; } .grid .h { padding: 0; text-align: center; }
+.grid b { height: 48px; border-radius: 12px; }
+.tile b { display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.15rem; line-height: 1; }
+.u1::before, .u2::before, .u3::before { content: "↑"; } .l1::before, .l2::before, .l3::before { content: "↓"; }
+.tile .u1 { background: #85281f; color: #ffd2c6; } .tile .u2 { background: #c9432a; color: #fff; } .tile .u3 { background: #ff8259; color: #4a1200; }
+.tile .l1 { background: #1f3f78; color: #b9d6ff; } .tile .l2 { background: #2a66c4; color: #fff; } .tile .l3 { background: #5aa0ff; color: #06244f; }
+.tile .z { background: #303035; } .tile .no { border: 1px dashed #5c5c62; }
+.scale { white-space: nowrap; display: flex; justify-content: center; align-items: center; gap: 5px; font-size: .82rem; color: #b4b4ba; }
+.scale b { width: 27px; height: 22px; border-radius: 7px; font-size: .85rem; } .scale b:first-child { margin-left: 4px; } .scale b:last-child { margin-right: 4px; }
+.scale span { background: #303035; border-radius: 7px; padding: 0 9px; }
+.place { display: grid; grid-template-columns: max-content 1fr; column-gap: 12px; align-items: center; font-size: .92rem; font-weight: 600; }
+.place .h { display: grid; grid-template-columns: 1fr auto 1fr; font-size: .82rem; font-weight: 400; color: #98989f; padding-bottom: 4px; } .place .h span:last-child { text-align: right; }
+.bar { position: relative; height: 50px; background: linear-gradient(#55555b, #55555b) 50% / 1px 100% no-repeat; }
+.bar b { position: absolute; top: 12px; height: 26px; border-radius: 13px; }
+.bar .up { left: 50%; background: linear-gradient(90deg, #ffa726, #ff4571); } .bar .dn { right: 50%; background: linear-gradient(90deg, #4e5bff, #35b5f5); }
+.ask ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ask li { background: #2c2c2e; border: 1px solid #48484c; border-radius: 99px; padding: 6px 12px; font-size: .9rem; font-weight: 600; }
+.analysis .fine { margin-top: 32px; text-align: center; }
+.fine .g { display: block; margin-top: 4px; }
+
+/* アニマ */
+.anima { background: #fdebe2; padding-top: 24px; text-align: center; }
+.anima .sub { font-size: 1.2rem; }
+.four { position: relative; overflow: hidden; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 40px; background: #fff; }
+.four img { width: 100%; height: 100%; max-height: 800px; object-fit: cover; object-position: 50% 80%; }
+.four .bank { fill: #fff8f3; bottom: -44px; }
+.after, .record { position: relative; margin-top: -1px; }
+.after { background: linear-gradient(#fff8f3, #fdeee8); padding-block: 24px 96px; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 980px; }
+.facts dt { font-family: var(--round); font-weight: 700; font-size: 1.3rem; margin-bottom: 4px; }
+.anima h3 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.5; margin: 76px 0 30px; }
+.kinds { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, 1fr); gap: 16px; }
+.kinds li { font-weight: 600; font-size: .9rem; }
+.kinds img { width: 100%; border-radius: 999px; box-shadow: 0 0 0 5px #fff, 0 18px 34px -14px rgba(120, 62, 40, .5); margin-bottom: 14px; }
+.kinds li:nth-child(even) { padding-top: 26px; }
+
+/* カレンダーと地図・予想 */
+.look { background: linear-gradient(#fdeee8, #fbeeee); padding-block: 24px 72px; }
+.trio { display: grid; grid-template-columns: 695fr 695fr 1091fr; gap: 24px 28px; }
+.trio h2 { font-size: clamp(1.4rem, 2.1vw, 1.75rem); }
+.ht { grid-column: 1 / 3; } .hf { grid-column: 3; grid-row: 1; }
+.cal, .map, .fore { grid-row: 2; align-self: start; border-radius: 26px; }
+.fore { border-radius: 7.56% / 8.25%; }
+.trio .fine { grid-column: 3; }
+
+/* iPhoneの中に */
+.safe, .low, footer { margin-top: -1px; }
+.safe { position: relative; text-align: center; background: linear-gradient(#fbeeee, #eef4fb 50%, #dff3f6); padding-block: 40px 96px; overflow: hidden; }
+.safe .w { position: relative; z-index: 1; }
+.safe p { margin-top: 8px; } .safe h2 + p { margin-top: 18px; }
+
+/* 料金・サポート */
+.low { background: linear-gradient(#dff3f6, #eefaf9 60%, #e3f6f6); padding-block: 8px 72px; }
+.low h2 { font-size: clamp(1.5rem, 2.2vw, 1.8rem); }
+.price { background: #fff; border-radius: 36px; padding: 40px 48px 34px; }
+.price dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 24px 32px; margin: 24px 0 26px; }
+.price dt { font-weight: 600; }
+.price .yen { font-family: var(--round); font-weight: 700; font-size: 1.75rem; line-height: 1.5; }
+.price small, .note { font-size: .9rem; color: var(--soft); }
+.help { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 72px; }
+.help h2 { margin-bottom: 14px; }
+.help section + section { margin-top: 56px; }
+.help section > p { font-size: .95rem; margin-bottom: 12px; }
+.help .mail { font-size: 1.1rem; }
+details { border-bottom: 1px solid #bcd9dc; }
+summary { cursor: pointer; font-weight: 600; padding: 12px 0; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; flex: none; align-self: center; width: 9px; height: 9px; margin: 0 5px 5px 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+details[open] > summary::after { transform: translateY(5px) rotate(225deg); }
+details p, details ol { font-size: .95rem; margin: 0 0 12px; }
+details ol { padding-left: 1.5em; }
+
+/* フッター */
+footer { position: relative; background: #e3f6f6; text-align: center; }
+.peek { position: relative; height: 168px; overflow: hidden; }
+.peek .head { position: absolute; left: 50%; top: 10px; width: 170px; transform: translateX(-50%); }
+.hill { overflow: visible; position: absolute; left: 50%; bottom: -2px; width: max(1500px, 110%); transform: translateX(-52.67%); fill: #fff; }
+.foot { position: relative; margin-top: -1px; background: #fff; padding: 10px 20px 48px; }
+.foot .brand { justify-content: center; }
+.foot ul { list-style: none; margin: 18px 0 14px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 30px; }
+.foot li a { display: inline-block; padding: 8px 0; }
+.foot p:not(.brand) { font-size: .9rem; color: var(--soft); }
+
+@media (min-width: 1081px) {
+  .ask ul { flex-direction: column; align-items: flex-start; gap: 9px; } .ask li { font-size: 1.05rem; padding: 8px 20px; }
+  .bar { height: 60px; } .bar b { top: 16px; height: 28px; }
+}
+@media (max-width: 1080px) {
+  .hero .phone { width: 330px; }
+  .f { gap: 40px; }
+  .watch { width: 116px; } .w1 { right: 24px; } .w2 { right: 152px; } .rec { padding-bottom: 124px; }
+  .bento, .col { gap: 18px; }
+  .tile { padding: 18px 20px 16px; border-radius: 28px; } .tile figcaption, .tile .cap { font-size: 1.15rem; margin-bottom: 12px; }
+  .with { flex-direction: column; gap: 12px; margin: 26px auto 34px; } .with ul { max-width: 620px; }
+  .bento { grid-template-columns: 1.165fr 1fr; }
+  .d1 { left: -250px; } .d2 { right: -170px; }
+  .four .bank { width: max(900px, 100%); bottom: -24px; }
+  .kinds { grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 620px; margin-inline: auto; }
+  .trio { gap: 18px; } .cal, .map { border-radius: 20px; }
+  .help { gap: 40px; }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .grid b { height: 68px; } .bar { height: 44px; } .bar b { top: 9px; }
+}
+@media (max-width: 760px) {
+  header { padding-top: 16px; }
+  .brand { font-size: 1.05rem; gap: 9px; } .brand img { width: 38px; height: 38px; border-radius: 10px; }
+  header nav { font-size: .8rem; } header nav .s { display: none; }
+  .hero { grid-template-columns: 1fr; text-align: center; padding-top: 44px; gap: 44px; }
+  .hero .lead { font-size: 1.05rem; margin-top: 18px; }
+  .soon { margin-top: 24px; }
+  .hero .phone { width: 300px; margin-bottom: 14px; }
+  .c1 { width: 170px; left: auto; right: -64px; top: 74px; } .c2 { width: 190px; right: -110px; top: 560px; } .c3 { width: 180px; left: -110px; top: 420px; }
+  .bank { width: 900px; } .hill { width: 1250px; } .peek { height: 163px; }
+  .f { grid-template-columns: 1fr; gap: 30px; padding-block: 40px 48px; text-align: center; }
+  .f .t { order: -1; }
+  .watch { width: 136px; } .w1 { right: 28px; } .w2 { right: 180px; } .rec { padding-bottom: 148px; }
+  .analysis { padding-block: 48px 64px; }
+  .d1 { width: 240px; left: -170px; top: 60px; } .d2 { width: 150px; right: -70px; top: 14px; } .d3 { display: none; }
+  .with { margin: 22px auto 28px; }
+  .with li { padding: 6px 15px; font-size: .9rem; }
+  .bento { grid-template: none / 1fr; width: calc(100% + 16px); margin-left: -8px; }
+  .col:first-child, .ask { grid-area: auto; } .fine .g { margin-top: 8px; }
+  .tile { padding: 18px 14px 14px; } .tile figcaption, .tile .cap { margin-left: 2px; }
+  .ask ul { gap: 8px 6px; } .ask li { padding: 5px 9px; font-size: .84rem; }
+  .four { grid-template-columns: 1fr 1fr; margin-top: 28px; }
+  .after { padding-block: 20px 64px; }
+  .facts { grid-template-columns: 1fr; gap: 20px; }
+  .anima h3 { margin: 56px 0 24px; }
+  .kinds { gap: 18px 12px; } .kinds li { font-size: .75rem; letter-spacing: -.02em; } .kinds img { margin-bottom: 10px; }
+  .kinds li:nth-child(even) { padding-top: 0; }
+  .look { padding-block: 8px 56px; }
+  .trio { grid-template-columns: 1fr 1fr; gap: 18px; text-align: center; }
+  .ht, .hf, .fore, .trio .fine { grid-column: 1 / 3; grid-row: auto; } .hf { margin-top: 32px; }
+  .cal, .map { grid-row: 2; }
+  .safe { padding-block: 24px 76px; }
+  .price { padding: 28px 24px 26px; border-radius: 28px; }
+  .price dl { grid-template-columns: 1fr; gap: 16px; }
+  .help { grid-template-columns: 1fr; gap: 52px; margin-top: 52px; }
+  .foot ul { gap: 0 24px; }
+}
+@media (max-width: 389px) {
+  .brand { font-size: .95rem; gap: 8px; white-space: nowrap; } .brand img { width: 34px; height: 34px; } header nav { font-size: .72rem; white-space: nowrap; }
+  h1 { font-size: 11.8vw; } h2 { font-size: 7vw; } h2.big { font-size: 8.3vw; }
+  .scale { gap: 3px; } .scale b { width: 22px; } .scale span { padding: 0 6px; }
+  .anima .sub { font-size: 1rem; } .hero .phone { width: 272px; }
+  .watch { width: 112px; } .w1 { right: 22px; } .w2 { right: 146px; } .rec { padding-bottom: 120px; }
+  .kinds { grid-template-columns: repeat(4, minmax(0, 1fr)); } .kinds li { display: flex; flex-direction: column; align-items: center; white-space: nowrap; }
+}
 </style>
 </head>
 <body>
-<header>
-<h1>ポチッとデイズ</h1>
-<p class="lead">気持ちを、1時間ごとに。iPhoneとApple Watchで記録して、ふりかえるアプリです。</p>
-</header>
-<main>
-<h2 style="border-top:0;padding-top:0;margin-top:24px">できること</h2>
-<ul>
-  <li><strong>記録</strong>　いまの気持ちをひとつ選ぶだけ。通知やApple Watchからも残せます。</li>
-  <li><strong>カレンダーと地図</strong>　いつ、どこで、どんな気持ちだったかを見返せます。</li>
-  <li><strong>分析</strong>　時間、場所、天気、睡眠、スクリーンタイムなどと、気持ちを重ねて見られます。</li>
-  <li><strong>予定の気分の予想</strong>　iPhoneのカレンダーやGoogleカレンダーの予定に、これまでの記録から気分の目安を出します。</li>
-  <li><strong>アニマ</strong>　記録とともに姿が変わる、あなただけの動物です。</li>
-</ul>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="c" viewBox="0 0 320 130"><path d="M58 126a44 44 0 0 1-6-87.600A62 62 0 0 1 160 26a52 52 0 0 1 82 26 38 38 0 0 1 24 74z"/></symbol>
+    <path id="b" d="M0 130V84a70 70 0 0 1 108-28 92 92 0 0 1 160-8 66 66 0 0 1 104 30 80 80 0 0 1 130-14 104 104 0 0 1 186-14 72 72 0 0 1 112 26 86 86 0 0 1 148-18 98 98 0 0 1 176 2 66 66 0 0 1 104 20 84 84 0 0 1 144-18 76 76 0 0 1 128 24v44z"/>
+    <path id="h" d="M0 60V44a54 54 0 0 1 84-18 74 74 0 0 1 124-4 60 60 0 0 1 96 18 70 70 0 0 1 116-10 84 84 0 0 1 146-4 60 60 0 0 1 92 14 76 76 0 0 1 130-6 84 84 0 0 1 146 4 56 56 0 0 1 90 10 72 72 0 0 1 122-10 66 66 0 0 1 108 10 70 70 0 0 1 116-6 60 60 0 0 1 130 10v8z"/>
+    <linearGradient id="hd" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="890"><stop offset="0" stop-color="#F0703C"/><stop offset="1" stop-color="#D64E25"/></linearGradient>
+    <path id="hp" d="M512 208C756 208 928 366 928 580C928 784 752 884 512 884C272 884 96 784 96 580C96 366 268 208 512 208Z"/>
+    <clipPath id="hc"><use href="#hp"/></clipPath>
+    <g id="hh"><ellipse cx="324" cy="408" rx="88" ry="56" transform="rotate(-24 324 408)" fill="#FFF4E2"/><circle cx="336" cy="566" r="46" fill="#34191A"/></g>
+    <g id="er"><path d="M140 470C70 340 68 186 140 146C214 108 356 186 430 290Z" fill="#FFF4E2"/><path d="M172 440C124 330 126 238 168 216C214 194 310 246 366 316Z" fill="#4B2823"/></g>
+    <g id="panda">
+      <use href="#er"/><use href="#er" transform="translate(1024 0) scale(-1 1)"/>
+      <path d="M96 580C96 784 272 884 512 884C752 884 928 784 928 580Z" fill="#FFF4E2"/>
+      <g clip-path="url(#hc)"><path d="M40 180H984V690C914 596 802 588 734 660C676 722 656 800 644 920H380C368 800 348 722 290 660C222 588 110 596 40 690Z" fill="url(#hd)"/></g>
+      <use href="#hh"/><use href="#hh" transform="translate(1024 0) scale(-1 1)"/>
+      <ellipse cx="512" cy="712" rx="146" ry="118" fill="#FFF4E2"/>
+      <path d="M512 706C474 706 450 680 450 658C450 636 478 628 512 628C546 628 574 636 574 658C574 680 550 706 512 706Z" fill="#34191A"/>
+      <path d="M458 742C462 784 508 786 512 748C516 786 562 784 566 742" fill="none" stroke="#34191A" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+</svg>
 
-<div class="box">
-  <p><strong>記録は、あなたのiPhoneの中に。</strong>会員登録はありません。作り手が記録を受け取るサーバーもありません。</p>
-  <p>記録、予定、ヘルスケア、スクリーンタイムのデータを、広告に使うことはありません。くわしくは<a href="privacy.html">プライバシーポリシー</a>へ。</p>
+<div class="sky">
+  <svg class="cloud drift c1" viewBox="0 0 320 130" aria-hidden="true"><use href="#c"/></svg>
+  <svg class="cloud drift slow c2" viewBox="0 0 320 130" aria-hidden="true"><use href="#c"/></svg>
+  <svg class="cloud drift slow c3" viewBox="0 0 320 130" aria-hidden="true"><use href="#c"/></svg>
+
+  <header class="w">
+    <p class="brand"><img src="img/icon.png" width="180" height="180" alt="">ポチッとデイズ</p>
+    <nav aria-label="ページ"><a class="s" href="#analysis">分析</a><a class="s" href="#anima">アニマ</a><a class="s" href="#support">サポート</a><a href="privacy.html">プライバシーポリシー</a></nav>
+  </header>
+  <div class="w hero">
+    <div>
+      <p class="en">Pochit Days</p>
+      <h1><span class="nb">気持ちを、</span><br><span class="nb">1時間ごとに。</span></h1>
+      <p class="lead"><span class="nb">iPhoneとApple Watchで記録して、</span><span class="nb">ふりかえるアプリです。</span></p>
+      <p class="soon">App Storeで近日公開</p>
+    </div>
+    <div class="phone"><div><img src="img/now.jpg" width="720" height="1556" alt="ポチッとデイズの「いま」の画面。草原に座るレッサーパンダと、「感情を記録する」「予定を記録する」のボタン"></div></div>
+  </div>
+  <svg class="bank" viewBox="0 0 1500 130" aria-hidden="true"><use href="#b"/></svg>
 </div>
 
-<h2>Googleカレンダーをつなぐとき</h2>
-<p>つなぐかどうかは自由です。読んだ予定は、アプリの中での表示、気分の予想、分析と目安、記録との結びつけ、「誰と」などの候補、予定のお知らせに使います。「天気」がオンのときは、天気を調べるため、予定の場所の名前をAppleの地図に送ります。</p>
-<p>予定を追加するのは、あなたが「カレンダーに入れる」で決めたときだけです。広告には使いません。くわしくは<a href="privacy.html#google">Googleのデータの扱い</a>へ。</p>
+<main>
+<section class="record">
+  <div class="w f">
+    <div class="rec">
+      <div class="shot feel"><img src="img/feelings.jpg" width="900" height="592" alt="イライラ、ふあん、ふつう、わくわく、かなしい、つかれた、おだやか、うれしいの8つから気持ちを選ぶ画面" loading="lazy" decoding="async"></div>
+      <div class="watch w2"><div><img src="img/watch-1.jpg" width="300" height="367" alt="Apple Watchで気持ちを選ぶ画面" loading="lazy" decoding="async"></div></div>
+      <div class="watch w1"><div><img src="img/watch-2.jpg" width="300" height="367" alt="Apple Watchで「うれしい」を残した画面" loading="lazy" decoding="async"></div></div>
+    </div>
+    <div class="t"><p class="name">記録</p><h2><span class="nb">いまの気持ちを、</span><br><span class="nb">ひとつ選ぶだけ。</span></h2><p class="sub">通知やApple Watchからも残せます。</p></div>
+  </div>
+</section>
 
-<h2>料金</h2>
-<ul>
-  <li>アプリは無料です。広告が表示されます。</li>
-  <li><strong>ポチッとデイズ Plus</strong>　月額360円、年額2,880円。はじめての方は1週間無料です。</li>
-  <li><strong>広告を非表示にする</strong>　450円（1回だけの購入）。</li>
-</ul>
-<p>2つは別々の商品です。Plusに入っても、広告は表示されます。くわしくは<a href="terms.html#plus">利用規約</a>へ。</p>
+<section class="analysis" id="analysis">
+  <svg class="cloud drift slow d1" viewBox="0 0 320 130" aria-hidden="true"><use href="#c"/></svg>
+  <svg class="cloud drift d2" viewBox="0 0 320 130" aria-hidden="true"><use href="#c"/></svg>
+  <svg class="cloud drift d3" viewBox="0 0 320 130" aria-hidden="true"><use href="#c"/></svg>
+  <div class="w">
+    <p class="name">分析</p>
+    <h2 class="big"><span class="nb">ポチッと残すだけで、</span><br><span class="nb">ここまで見える。</span></h2>
+    <div class="with">
+      <p>気分<span aria-hidden="true">×</span></p>
+      <ul>
+        <li>時間帯と曜日</li><li>誰と・何してた</li><li>場所</li><li>天気・気温</li><li>睡眠・心拍・運動量</li><li>スクリーンタイム</li><li>掛け合わせ</li>
+      </ul>
+    </div>
+    <div class="bento">
+      <div class="col">
+        <figure class="tile"><figcaption>1週間の気分の波</figcaption><img src="img/an-wave.jpg" width="1100" height="593" alt="月曜から日曜までの気分の波。いちばん高めは日曜の夕方・運動、いちばん低めは木曜の夕方・同僚と（推定）" loading="lazy" decoding="async"></figure>
+        <figure class="tile"><figcaption>睡眠<i>×</i>次の日の気分</figcaption><img src="img/an-sleep.jpg" width="1100" height="676" alt="2週間の睡眠の長さの棒グラフ。棒の上に、次の日の気分が高め・ふつう・低めの印で付いている" loading="lazy" decoding="async"><hr><img src="img/an-sleep-next.jpg" width="1100" height="418" alt="長く眠った次の日の気分は高め、短かった次の日は低め" loading="lazy" decoding="async"></figure>
+        <figure class="tile"><figcaption>天気・気温<i>×</i>気分</figcaption><img src="img/an-weather.jpg" width="1100" height="796" alt="1か月の毎日の気分と、天気と最高気温を上下に並べたグラフ" loading="lazy" decoding="async"></figure>
+        <figure class="tile"><figcaption>掛け合わせ<em>Plus</em></figcaption><div role="img" aria-label="何してたと天気を掛け合わせた気分の表。晴れの日の運動はかなり高め、雨や雪の日の移動はかなり低め">
+          <p class="axes"><span>何してた</span><i>×</i><span>天気</span></p>
+          <div class="grid"><span></span><span class="h">晴れ</span><span class="h">くもり</span><span class="h">雨や雪</span>
+          <span>運動</span><b class="u3"></b><b class="u2"></b><b class="no"></b>
+          <span>趣味</span><b class="u2"></b><b class="u1"></b><b class="u1"></b>
+          <span>食事</span><b class="u1"></b><b class="u1"></b><b class="z"></b>
+          <span>仕事</span><b class="z"></b><b class="l1"></b><b class="l2"></b>
+          <span>移動</span><b class="z"></b><b class="l1"></b><b class="l3"></b>
+          </div>
+          <p class="scale">低め<b class="l3"></b><b class="l2"></b><b class="l1"></b><span>ふつう</span><b class="u1"></b><b class="u2"></b><b class="u3"></b>高め</p>
+        </div></figure>
+      </div>
+      <div class="col">
+        <figure class="tile"><figcaption>曜日<i>×</i>時間</figcaption><img src="img/an-map-week.jpg" width="1100" height="644" alt="曜日と時間のマス目に、気分が赤から青の色で入った表" loading="lazy" decoding="async"></figure>
+        <figure class="tile"><figcaption>誰と<i>×</i>気分</figcaption><img src="img/an-who.jpg" width="900" height="493" alt="誰といたときに気分が高めか低めかの棒グラフ。ゆい、友達、家族は高め、上司は低め" loading="lazy" decoding="async"><hr><p class="cap">何してた<i>×</i>気分</p><img src="img/an-doing.jpg" width="900" height="723" alt="何をしていたときに気分が高めか低めかの棒グラフ。運動、趣味、食事は高め、仕事、勉強、移動は低め" loading="lazy" decoding="async"></figure>
+        <figure class="tile"><figcaption>場所<i>×</i>気分</figcaption><div class="place" role="img" aria-label="どこにいたときに気分が高めか低めかの棒グラフ。代々木公園、自宅は高め、表参道駅、渋谷駅は低め">
+          <span></span><span class="h"><span>← 低め</span><span>ふだん</span><span>高め →</span></span>
+          <span>代々木公園</span><span class="bar"><b class="up" style="width:35%"></b></span>
+          <span>自宅</span><span class="bar"><b class="up" style="width:17%"></b></span>
+          <span>表参道駅</span><span class="bar"><b class="dn" style="width:8%"></b></span>
+          <span>渋谷駅</span><span class="bar"><b class="dn" style="width:19%"></b></span>
+        </div></figure>
+        <figure class="tile"><figcaption>スマホの時間<i>×</i>気分</figcaption><img src="img/an-phone.jpg" width="1100" height="670" alt="2週間のスマホの時間の棒グラフ。棒の上に、その日の気分の印が付いている" loading="lazy" decoding="async"></figure>
+      </div>
+      <div class="tile ask"><p class="cap">AIに聞いてみる</p><ul><li>元気な日はどんな日？</li><li>ゆいさんといるときは？</li><li>睡眠と関係ある？</li><li>どんな重なりがある？</li><li>予定が多い日のあとは？</li></ul></div>
+    </div>
+    <p class="fine"><span class="g">グラフは見本です</span><span class="g"><span class="nb">場所は位置情報を、</span><span class="nb">睡眠などはヘルスケアを、</span><span class="nb">スマホの時間はスクリーンタイムを許可したとき</span></span><span class="g"><span class="nb">掛け合わせ、長い期間、</span><span class="nb">AIへの質問の一部はPlus</span></span><span class="g"><span class="nb">AIに聞いてみるは、</span><span class="nb">Apple Intelligenceに対応し、</span><span class="nb">オンにしたiPhone</span></span></p>
+  </div>
+</section>
 
-<h2 id="support">サポート</h2>
+<section class="anima" id="anima">
+  <div class="w">
+    <p class="name">アニマ</p>
+    <h2 class="big"><span class="nb">記録するほど、</span><br><span class="nb">あなたらしい子に。</span></h2>
+    <p class="sub"><span class="nb">毛の色も、もようも、服も。</span><span class="nb">この4匹は、みんなレッサーパンダ。</span></p>
+  </div>
+  <div class="four">
+    <img src="img/panda-1.jpg" width="560" height="899" alt="昼の青空の下のレッサーパンダ。赤茶色の毛で、何も身につけていない" loading="lazy" decoding="async">
+    <img src="img/panda-2.jpg" width="560" height="899" alt="朝焼けの中のレッサーパンダ。明るい茶色の毛に灰色のもよう、紺のスカーフ、そばに本" loading="lazy" decoding="async">
+    <img src="img/panda-3.jpg" width="560" height="899" alt="夕焼けの中のレッサーパンダ。濃い赤の毛に赤いケープ、そばに花のかご" loading="lazy" decoding="async">
+    <img src="img/panda-4.jpg" width="560" height="899" alt="天の川の夜のレッサーパンダ。こげ茶のもように白いスカーフ、そばにランタン" loading="lazy" decoding="async">
+    <svg class="bank" viewBox="0 0 1500 130" aria-hidden="true"><use href="#b"/></svg>
+  </div>
+  <div class="after">
+    <dl class="w facts">
+      <div><dt>毛の色・目・もよう</dt><dd><span class="nb">生まれつき。</span><span class="nb">記録とともに、</span><span class="nb">少しずつ変わります。</span></dd></div>
+      <div><dt>服と持ち物</dt><dd><span class="nb">見つけたり、</span><span class="nb">着がえたり。</span></dd></div>
+      <div><dt>空と夜</dt><dd><span class="nb">空は、時刻と天気で。</span><span class="nb">夜は、アニマも眠ります。</span></dd></div>
+    </dl>
+    <div class="w">
+      <h3><span class="nb">どの動物に会うかは、</span><span class="nb">6つの質問から。</span></h3>
+      <ul class="kinds">
+        <li><img src="img/kind-redpanda.jpg" width="290" height="362" alt="" loading="lazy" decoding="async">レッサーパンダ</li>
+        <li><img src="img/kind-cat.jpg" width="290" height="362" alt="" loading="lazy" decoding="async">ネコ</li>
+        <li><img src="img/kind-dog.jpg" width="290" height="362" alt="" loading="lazy" decoding="async">イヌ</li>
+        <li><img src="img/kind-owl.jpg" width="290" height="362" alt="" loading="lazy" decoding="async">フクロウ</li>
+        <li><img src="img/kind-rabbit.jpg" width="290" height="362" alt="" loading="lazy" decoding="async">ウサギ</li>
+        <li><img src="img/kind-squirrel.jpg" width="290" height="362" alt="" loading="lazy" decoding="async">リス</li>
+        <li><img src="img/kind-deer.jpg" width="290" height="362" alt="" loading="lazy" decoding="async">シカ</li>
+        <li><img src="img/kind-wolf.jpg" width="290" height="362" alt="" loading="lazy" decoding="async">オオカミ</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
+<section class="look">
+  <div class="w trio">
+    <div class="ht"><p class="name">カレンダーと地図</p><h2><span class="nb">いつ、どこで、</span><span class="nb">どんな気持ちだったか。</span></h2></div>
+    <div class="shot cal"><img src="img/calendar.jpg" width="640" height="921" alt="1か月の気分の流れと、日ごとの気分が色で並ぶカレンダー" loading="lazy" decoding="async"></div>
+    <div class="shot map"><img src="img/map.jpg" width="640" height="921" alt="記録した場所の気分が色で重なる地図" loading="lazy" decoding="async"></div>
+    <div class="hf"><p class="name">予定の気分の予想</p><h2><span class="nb">これからの予定に、</span><span class="nb">気分の目安を。</span></h2></div>
+    <div class="shot fore"><img src="img/forecast.jpg" width="900" height="825" alt="12月23日の気分の流れの予想と、企画会議の気分の目安" loading="lazy" decoding="async"></div>
+    <p class="fine">iPhoneのカレンダーやGoogleカレンダーの予定に、これまでの記録から気分の目安を出します。</p>
+  </div>
+</section>
+
+<section class="safe">
+  <svg class="cloud drift" style="width:420px;left:calc(50% - 740px);top:66px;opacity:.85" viewBox="0 0 320 130" aria-hidden="true"><use href="#c"/></svg>
+  <svg class="cloud drift slow" style="width:360px;left:calc(50% + 330px);top:60px;opacity:.85" viewBox="0 0 320 130" aria-hidden="true"><use href="#c"/></svg>
+  <div class="w">
+    <h2><span class="nb">記録は、</span><span class="nb">あなたのiPhoneの中に。</span></h2>
+    <p><span class="nb">会員登録はありません。</span><span class="nb">作り手が記録を受け取るサーバーもありません。</span></p>
+    <p><span class="nb">記録、予定、ヘルスケア、</span><span class="nb">スクリーンタイムのデータを、</span><span class="nb">広告に使うことはありません。</span></p>
+    <p><a href="privacy.html">プライバシーポリシー</a></p>
+  </div>
+</section>
+
+<div class="low">
+  <div class="w">
+    <section class="price">
+      <h2>料金</h2>
+      <dl>
+        <div><dt>アプリ</dt><dd><span class="yen">無料</span><br><small>広告が表示されます</small></dd></div>
+        <div><dt>ポチッとデイズ Plus</dt><dd><span class="yen"><span class="nb">月額360円</span>・<span class="nb">年額2,880円</span></span><br><small>はじめての方は1週間無料</small></dd></div>
+        <div><dt>広告を非表示にする</dt><dd><span class="yen">450円</span><br><small>1回だけの購入</small></dd></div>
+      </dl>
+      <p class="note">2つは別々の商品です。Plusに入っても、広告は表示されます。くわしくは<a href="terms.html#plus">利用規約</a>へ。</p>
+    </section>
+
+    <div class="help">
+      <section id="support">
+        <h2>サポート</h2>
 <details>
   <summary>記録のしかた</summary>
   <p>アプリを開いて、いまの気持ちを選びます。お知らせの通知を長押しすると、通知の中でも記録できます。</p>
@@ -133,21 +499,40 @@ footer { margin-top: 48px; padding-top: 16px; padding-bottom: 48px; border-top: 
   <p>話を聞いてもらえる窓口があります。<a href="https://www.mhlw.go.jp/mamorouyokokoro/">まもろうよ こころ（厚生労働省）</a></p>
   <p>いますぐ身の危険を感じるときは、119番に連絡してください。</p>
 </details>
-
-<h2>お問い合わせ</h2>
-<p><a href="mailto:otabuchi1010@gmail.com">otabuchi1010@gmail.com</a></p>
-<p>iPhoneの機種とiOSのバージョンを書いていただけると、早くお答えできます。気持ちの記録やメモは、送らなくて大丈夫です。</p>
-<p>ポチッとデイズは医療機器ではなく、診断や治療のためのものではありません。</p>
+      </section>
+      <div>
+        <section>
+          <h2>お問い合わせ</h2>
+          <p class="mail"><a href="mailto:otabuchi1010@gmail.com">otabuchi1010@gmail.com</a></p>
+          <p>iPhoneの機種とiOSのバージョンを書いていただけると、早くお答えできます。気持ちの記録やメモは、送らなくて大丈夫です。</p>
+        </section>
+        <section>
+          <h2><span class="nb">Googleカレンダーを</span><span class="nb">つなぐとき</span></h2>
+          <p>つなぐかどうかは自由です。読んだ予定は、アプリの中での表示、気分の予想、分析と目安、記録との結びつけ、「誰と」などの候補、予定のお知らせに使います。「天気」がオンのときは、天気を調べるため、予定の場所の名前をAppleの地図に送ります。</p>
+          <p>予定を追加するのは、あなたが「カレンダーに入れる」で決めたときだけです。広告には使いません。くわしくは<a href="privacy.html#google">Googleのデータの扱い</a>へ。</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
 </main>
+
 <footer>
-  <nav aria-label="ページ">
-    <ul>
-      <li><a href="index.html#support">サポート</a></li>
+  <div class="peek">
+    <svg class="head" viewBox="60 120 904 780" aria-hidden="true"><use href="#panda"/></svg>
+    <svg class="hill" viewBox="0 0 1500 60" aria-hidden="true"><use href="#h"/></svg>
+  </div>
+  <div class="foot">
+    <p class="brand">ポチッとデイズ</p>
+    <nav aria-label="フッター"><ul>
+      <li><a href="#support">サポート</a></li>
       <li><a href="privacy.html">プライバシーポリシー</a></li>
       <li><a href="terms.html">利用規約</a></li>
-    </ul>
-  </nav>
-  <p>Kohsuke Miyazaki</p>
+      <li><a href="privacy.html#google">Googleのデータの扱い</a></li>
+    </ul></nav>
+    <p>Kohsuke Miyazaki</p>
+    <p><span class="nb">ポチッとデイズは医療機器ではなく、</span><span class="nb">診断や治療のためのものではありません。</span></p>
+  </div>
 </footer>
 </body>
 </html>
