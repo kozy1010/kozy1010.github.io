@@ -397,7 +397,10 @@ html:not(.js) .ctl { display: none; }
 @supports (animation-timeline: scroll()) {
   #skw { overflow: clip; }
   #sky { position: absolute; box-shadow: 0 -140px 0 var(--st,#a1e7e0), 0 140px 0 var(--sb,#e6f6fb); animation: sk-go linear both; animation-timeline: scroll(root block); animation-range: 0px 30000px; }
-  #sky::after { content: ''; position: absolute; inset: 0 0 auto; height: 90px; background: linear-gradient(var(--st,#a1e7e0), transparent); }
+  #sky::before, #sky::after { content: ''; position: absolute; z-index: 50; left: 0; right: 0; height: 110px; will-change: transform; }
+  #sky .mw canvas { -webkit-mask-image: linear-gradient(transparent, #000 130px, #000 calc(100% - 110px), transparent); mask-image: linear-gradient(transparent, #000 130px, #000 calc(100% - 110px), transparent); }
+  #sky::before { top: -1px; height: 20px; background: linear-gradient(var(--st,#a1e7e0), transparent); }
+  #sky::after { bottom: -1px; height: 36px; background: linear-gradient(transparent, var(--sb,#e6f6fb)); }
   @keyframes sk-go { from { transform: translate3d(0,0,0); } to { transform: translate3d(0,30000px,0); } }
 }
 </style>
