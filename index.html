@@ -69,49 +69,24 @@ a:active .lg-cap{transform:translateY(10px)}
 /* ---------- 空 ---------- */
 #skw { position: absolute; z-index: 0; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 #sky { position: sticky; top: 0; width: 100%; height: 100vh; height: 100lvh; overflow: hidden; pointer-events: none; contain: strict; }
-#sky > *, #sky .full { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+#sky > * { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 #sky .g { display: none; will-change: opacity; }
 #sky .g:first-child { display: block; }
 #sky .grain { background-size: 64px 64px; }
-#sky .st { height: 112%; will-change: transform, opacity; opacity: 0; visibility: hidden; }
+#sky .st { will-change: opacity; opacity: 0; visibility: hidden; }
 #sky .st canvas { width: 100%; height: 100%; display: block; }
-#sky .tw { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 0 7px 1px rgba(205,220,255,.75); }
 #sky .mw { opacity: 0; visibility: hidden; will-change: opacity; }
 #sky .mw canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-#sky .glow, #sky .sun, #sky .moon { width: auto; height: auto; left: 0; top: 0; opacity: 0; visibility: hidden; will-change: transform, opacity; }
-#sky .glow i { position: absolute; width: 1600px; height: 1200px; left: -800px; top: -600px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,226,160,.95), rgba(255,206,138,.62) 24%, rgba(255,184,128,.3) 52%, rgba(255,170,130,.1) 78%, rgba(255,170,130,0)); }
-#sky .sun i { position: absolute; width: 132px; height: 132px; left: -66px; top: -66px; border-radius: 50%; background: radial-gradient(closest-side, #fffbe9, #fff0bd 62%, #ffe09a 94%, rgba(255,224,154,0)); box-shadow: 0 0 70px 26px rgba(255,232,170,.6); }
-#sky .moon { transform-origin: 0 0; --m: clamp(150px,40vw,236px); }
-#sky .moon canvas { position: absolute; width: var(--m); height: var(--m); left: calc(var(--m)/-2); top: calc(var(--m)/-2); }
-#sky .moon i { position: absolute; width: calc(var(--m)*4.4); height: calc(var(--m)*4.4); left: calc(var(--m)*-2.2); top: calc(var(--m)*-2.2); background: radial-gradient(closest-side, rgba(255,246,214,.42) 20%, rgba(226,226,255,.2) 36%, rgba(180,190,255,.08) 62%, rgba(180,190,255,0)); }
-#sky .cl { position: absolute; left: 0; top: 0; width: 100%; height: 100%; will-change: transform, opacity; }
+#sky .cl { will-change: opacity; }
 #sky .cl svg { position: absolute; }
 #sky .k1 { width: 250px; left: calc(50% - 60px); top: 120px; opacity: .75; } #sky .k2 { width: 330px; right: -90px; top: 330px; opacity: .9; } #sky .k3 { width: 200px; left: -80px; top: 170px; opacity: .7; }
-#sky .k4 { width: 300px; left: 4%; top: 126%; opacity: .8; } #sky .k5 { width: 240px; right: 6%; top: 149%; opacity: .7; }
-#sky .p1 { width: 340px; right: -110px; top: 15%; opacity: .9; } #sky .p2 { width: 260px; left: -96px; top: 39%; opacity: .78; } #sky .p3 { width: 210px; right: 12%; top: 66%; opacity: .6; } #sky .p4 { width: 190px; left: 22%; top: 8%; opacity: .55; }
-#sky .e1 { width: 420px; left: -130px; top: 14%; opacity: .55; } #sky .e2 { width: 360px; right: -120px; top: 52%; opacity: .45; }
-#sky .bk { top: auto; bottom: 0; height: 46%; opacity: 0; visibility: hidden; will-change: transform, opacity; }
-#sky .bk svg { position: absolute; left: 50%; bottom: 0; }
-#sky .bk .b1 { width: max(1150px,112%); margin-left: calc(max(1150px,112%)/-2 - 70px); bottom: 74px; }
-#sky .bk .b2 { width: max(1300px,118%); margin-left: calc(max(1300px,118%)/-2 + 60px); bottom: -10px; }
-#sky .bk .fl { position: absolute; left: 0; right: 0; bottom: 0; height: 78px; }
-#sky .met { left: 0; top: 0; width: 190px; height: 2px; border-radius: 2px; opacity: 0; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(190,214,255,.5) 60%, #fff); transform-origin: 100% 50%; }
-@media (prefers-reduced-motion: no-preference) {
-  #sky .dr { animation: sk-dr 30s ease-in-out infinite alternate; }
-  #sky .dr.s { animation-duration: 46s; animation-direction: alternate-reverse; }
-  #sky .on .tw { animation: sk-tw var(--t,5s) ease-in-out var(--l,0s) infinite; }
-  #sky .met.go { animation: sk-met 1.15s cubic-bezier(.3,.1,.6,1); }
-}
-#sky .off .dr { display: none; }
-@keyframes sk-dr { from { transform: translate3d(-16px,0,0); } to { transform: translate3d(26px,0,0); } }
-@keyframes sk-tw { 0%,100% { opacity: 1; } 50% { opacity: .28; } }
-@keyframes sk-met { 0% { opacity: 0; transform: translate3d(var(--x),var(--y),0) rotate(152deg) scaleX(.2); } 18% { opacity: 1; } 60% { opacity: .9; } 100% { opacity: 0; transform: translate3d(calc(var(--x) - 300px),calc(var(--y) + 160px),0) rotate(152deg) scaleX(1); } }
 
-/* 章と章のあいだは、空だけを見る */
+/* 章と章のあいだ */
 #rec { margin-top: 6px; }
-#an { margin-top: 40svh; }
-#am { margin-top: 21svh; }
-#kokoro { margin-top: 6svh; }
+#an { margin-top: 22svh; }
+#am { margin-top: 5svh; }
+#kokoro { margin-top: 5svh; }
+#rec .ctl, #rec .tx, #rec .hd { transition: color .4s; } .nt #rec .tx, .nt #rec .hd { color: var(--night); } .nt #rec .ctl { color: var(--night); --bt: rgba(255,255,255,.2); --tr: rgba(255,255,255,.32); --bh: rgba(255,255,255,.5); }
 @media (min-width: 900px) { #rec { margin-top: -44px; } }
 html:not(.js) #hd { position: absolute; }
 html:not(.js) :is(#an,#am,#kokoro,#end,#ft) { margin-top: 0; background: #141f50; }
@@ -216,7 +191,7 @@ html:not(.js) .ctl { display: none; }
   .show h2 { font-size: 27px; line-height: 40px; } .show .hd { padding-bottom: 16px; } .show .ov { font-size: 20px; line-height: 32px; }
   .sl h3 { font-size: 42px; } .sl .tx p { margin-top: 10px; font-size: 20px; }
   #rec .ls { --w: min(var(--cw),var(--mx),calc((var(--ph) - 136px)*1.22)); } #rec .word { --w: min(calc(100vw - 60px),590px,calc((var(--ph) - 136px)*1.16)); }
-  #kokoro { margin-top: 20svh; }
+  
 }
 @media (min-width: 900px) {
   .show { --h: clamp(620px,100svh,860px); --ph: calc(var(--h) - 172px); --mx: min(600px,calc((100vw - 96px)*.545)); padding: 28px 0 14px; }
@@ -261,6 +236,12 @@ html:not(.js) .ctl { display: none; }
 #an .ai { --w: min(var(--cw),var(--mx),calc((var(--ph) - 150px)*1.697)); }
 .ask { position: relative; z-index: 2; width: min(70vw,310px); justify-self: end; margin: 0 0 14px; filter: drop-shadow(0 10px 22px rgba(8,8,40,.45)); }
 #an { --ov: 24px; }
+#an { --more: 128px; height: calc(var(--h) + var(--more)); }
+#an .more { flex: none; height: var(--more); padding: 14px 16px 0; text-align: center; }
+#an .more p { font-size: 16px; line-height: 1.6; }
+#an .more ul { list-style: none; margin: 8px auto 0; padding: 0; max-width: 340px; display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+#an .more li { font-size: 14px; line-height: 1; padding: 8px 13px; border-radius: 99px; background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
+@media (min-width: 761px) { #an { --more: 104px; } #an .more p { font-size: 18px; } #an .more ul { max-width: none; gap: 9px; } #an .more li { font-size: 15px; padding: 9px 16px; } }
 @media (min-width: 900px) { .stk { gap: 12px; } }
 
 /* ---------- アニマ ---------- */
@@ -409,11 +390,6 @@ html:not(.js) .ctl { display: none; }
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
   <symbol id="sk-c" viewBox="0 0 320 130"><path d="M58 126a44 44 0 0 1-6-87.600A62 62 0 0 1 160 26a52 52 0 0 1 82 26 38 38 0 0 1 24 74z"/></symbol>
   <path id="sk-b" d="M0 130V84a70 70 0 0 1 108-28 92 92 0 0 1 160-8 66 66 0 0 1 104 30 80 80 0 0 1 130-14 104 104 0 0 1 186-14 72 72 0 0 1 112 26 86 86 0 0 1 148-18 98 98 0 0 1 176 2 66 66 0 0 1 104 20 84 84 0 0 1 144-18 76 76 0 0 1 128 24v44z"/>
-  <linearGradient id="sk-gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#ffd3b4"/></linearGradient>
-  <linearGradient id="sk-gs1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2bd"/><stop offset=".55" stop-color="#f4a68c"/><stop offset="1" stop-color="#d98291"/></linearGradient>
-  <linearGradient id="sk-gs2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc59c"/><stop offset=".5" stop-color="#dc8089"/><stop offset="1" stop-color="#a65c86"/></linearGradient>
-  <linearGradient id="sk-gd1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3536f"/><stop offset=".5" stop-color="#6d3f77"/><stop offset="1" stop-color="#4b3270"/></linearGradient>
-  <linearGradient id="sk-gd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6c3d74"/><stop offset=".5" stop-color="#43306c"/><stop offset="1" stop-color="#2b2458"/></linearGradient>
   <linearGradient id="sk-gn1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f9dd8"/><stop offset=".5" stop-color="#4c5a9e"/><stop offset="1" stop-color="#34417f"/></linearGradient>
   <linearGradient id="sk-gn2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3bfee"/><stop offset=".45" stop-color="#5f6db2"/><stop offset="1" stop-color="#313d7c"/></linearGradient>
 </defs></svg>
@@ -431,21 +407,9 @@ html:not(.js) .ctl { display: none; }
   <div class="g" style="background:linear-gradient(#0c1437,#141f50 50%,#25326a 100%)"></div>
   <div class="mw"><canvas></canvas><canvas></canvas></div>
   <div class="st sa"><canvas></canvas></div><div class="st sb"><canvas></canvas></div><div class="st sc"><canvas></canvas></div>
-  <div class="met"></div>
-  <div class="glow"><i></i></div>
-  <div class="sun"><i></i></div>
-  <div class="moon"><i></i><canvas></canvas></div>
   <div class="cl cd1" style="fill:#fff">
-    <svg class="dr k1" viewBox="0 0 320 130"><use href="#sk-c"/></svg><svg class="dr s k2" viewBox="0 0 320 130"><use href="#sk-c"/></svg><svg class="dr s k3" viewBox="0 0 320 130"><use href="#sk-c"/></svg><svg class="dr k4" viewBox="0 0 320 130"><use href="#sk-c"/></svg><svg class="dr s k5" viewBox="0 0 320 130"><use href="#sk-c"/></svg>
+    <svg class="k1" viewBox="0 0 320 130"><use href="#sk-c"/></svg><svg class="k2" viewBox="0 0 320 130"><use href="#sk-c"/></svg><svg class="k3" viewBox="0 0 320 130"><use href="#sk-c"/></svg>
   </div>
-  <div class="cl cd2" style="fill:url(#sk-gw);opacity:0">
-    <svg class="dr p1" viewBox="0 0 320 130"><use href="#sk-c"/></svg><svg class="dr s p2" viewBox="0 0 320 130"><use href="#sk-c"/></svg><svg class="dr s p3" viewBox="0 0 320 130"><use href="#sk-c"/></svg><svg class="dr p4" viewBox="0 0 320 130"><use href="#sk-c"/></svg>
-  </div>
-  <div class="cl cd3" style="fill:rgba(150,166,226,.15);opacity:0">
-    <svg class="dr e1" viewBox="0 0 320 130"><use href="#sk-c"/></svg><svg class="dr s e2" viewBox="0 0 320 130"><use href="#sk-c"/></svg>
-  </div>
-  <div class="bk bs"><svg class="b1" viewBox="0 0 1500 130" fill="url(#sk-gs1)"><use href="#sk-b"/></svg><i class="fl" style="background:#d98291"></i><svg class="b2" viewBox="0 0 1500 130" fill="url(#sk-gs2)"><use href="#sk-b"/></svg></div>
-  <div class="bk bd"><svg class="b1" viewBox="0 0 1500 130" fill="url(#sk-gd1)"><use href="#sk-b"/></svg><i class="fl" style="background:#4b3270"></i><svg class="b2" viewBox="0 0 1500 130" fill="url(#sk-gd2)"><use href="#sk-b"/></svg></div>
   <div class="grain"></div>
 </div>
 
@@ -509,12 +473,8 @@ html:not(.js) .ctl { display: none; }
       <div class="pic" style="--g:rgba(255,170,140,.26)"><figure class="cd" style="--r:1.317"><img src="img/c64-wave.webp" width="1168" height="887" alt="1週間の気分の波。いちばん高めは日曜の夕方、家族と遊び。いちばん低めは月曜の夕方、ひとりで仕事（推定）。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:11.65%;top:28.07%;width:86.13%;height:55.47%"></i></figure></div>
     </article>
     <article class="sl">
-      <div class="tx"><h3><span class="nb">誰といると、</span><br><span class="nb">ごきげん？</span></h3><p><span class="nb">いちばんは、</span><span class="nb">けんたさんといるとき。</span></p></div>
-      <div class="pic" style="--g:rgba(255,170,140,.26)"><figure class="cd" style="--r:1.166"><img src="img/c64-who.webp" width="1168" height="1002" alt="誰とごとの気分。けんた、鈴木さん、友達はふだんより高め。取引先、同僚、上司は低め。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:63.18%;top:30.53%;width:34.42%;height:31.34%"></i><i class="l" style="left:31.17%;top:64.67%;width:31.42%;height:31.34%;--d:0.10s"></i></figure></div>
-    </article>
-    <article class="sl">
-      <div class="tx"><h3><span class="nb">何をしていると、</span><br><span class="nb">ごきげん？</span></h3><p><span class="nb">いちばんは、</span><span class="nb">運動のとき。</span></p></div>
-      <div class="pic" style="--g:rgba(120,120,255,.26)"><figure class="cd" style="--r:1.312"><img src="img/c64-what.webp" width="1168" height="890" alt="何してたごとの気分。運動、遊び、食事は高め。勉強、スマホ、仕事は低め。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:63.18%;top:22.02%;width:34.42%;height:35.06%"></i><i class="l" style="left:44.01%;top:60.45%;width:18.58%;height:35.06%;--d:0.10s"></i></figure></div>
+      <div class="tx"><h3><span class="nb">ふたつを、</span><br><span class="nb">掛け合わせる。</span></h3><p><span class="plus">Plus</span><span class="nb">家事は、</span><span class="nb">晴れなら高め、</span><span class="nb">雨なら低め。</span></p></div>
+      <div class="pic" style="--g:rgba(255,130,100,.28)"><figure class="cd" style="--r:0.968"><img src="img/c64-cross.webp" width="1168" height="1206" alt="掛け合わせ。何してた×天気。家事は、晴れやくもりなら高め、雨や雪なら低め。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:14.55%;top:33.83%;width:83.04%;height:56.05%"></i></figure></div>
     </article>
     <article class="sl">
       <div class="tx"><h3><span class="nb">よく眠った次の日は、</span><br><span class="nb">高め。</span></h3><p><span class="nb">ヘルスケアを</span><span class="nb">許可したとき。</span></p></div>
@@ -525,23 +485,16 @@ html:not(.js) .ctl { display: none; }
       <div class="pic" style="--g:rgba(90,200,170,.26)"><figure class="cd" style="--r:1.389"><img src="img/c64-smart2w.webp" width="1168" height="841" alt="この2週間のスマホの時間と、その日の気分。長く使った日は低め、短く使った日は高めが多い。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:15.58%;top:27.48%;width:82.26%;height:58.51%"></i></figure></div>
     </article>
     <article class="sl">
-      <div class="tx"><h3><span class="nb">天気でも、</span><br><span class="nb">変わる。</span></h3><p><span class="nb">晴れの日は高め、</span><span class="nb">雨や雪の日は低め。</span></p></div>
-      <div class="pic" style="--g:rgba(120,180,255,.3)"><div class="stk" style="--k:0.8458"><figure class="cd s1" style="--r:1.902"><img src="img/c6-weatherch.webp" width="1168" height="614" alt="天気と気分の推移。この1か月の、毎日の気分と天気。" loading="lazy" decoding="async" draggable="false"></figure><figure class="cd s2" style="--r:1.523"><img src="img/c64-weather.webp" width="1168" height="767" alt="天気と、その日の気分。晴れの日は高め、くもりの日はふつう、雨・雪の日は低め。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:64.90%;top:26.73%;width:32.88%;height:19.30%"></i><i class="l" style="left:43.84%;top:73.66%;width:20.55%;height:19.30%;--d:0.10s"></i></figure></div></div>
-    </article>
-    <article class="sl">
-      <div class="tx"><h3><span class="nb">ふたつを、</span><br><span class="nb">掛け合わせる。</span></h3><p><span class="plus">Plus</span><span class="nb">家事は、</span><span class="nb">晴れなら高め、</span><span class="nb">雨なら低め。</span></p></div>
-      <div class="pic" style="--g:rgba(255,130,100,.28)"><figure class="cd" style="--r:0.968"><img src="img/c64-cross.webp" width="1168" height="1206" alt="掛け合わせ。何してた×天気。家事は、晴れやくもりなら高め、雨や雪なら低め。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:14.55%;top:33.83%;width:83.04%;height:56.05%"></i></figure></div>
-    </article>
-    <article class="sl">
       <div class="tx"><h3><span class="nb">気になったら、</span><br><span class="nb">AIに聞く。</span></h3><p><span class="nb">iPhoneの中で、</span><span class="nb">答えます。</span></p></div>
-      <div class="pic" style="--g:rgba(100,210,200,.26)"><img class="ask" src="img/c4-ask.webp" width="341" height="87" alt="質問「睡眠と関係ある？」" loading="lazy" decoding="async" draggable="false"><figure class="cd ai" style="--r:1.697"><img src="img/c6-ai.webp" width="1200" height="707" alt="答え。睡眠が短めの次の日は、気分が低めのことが多いです。いっしょに起きやすいだけで、理由とは限りません。記録はこのiPhoneから出ません。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:2.2%;top:24.6%;width:94.6%;height:5.4%"></i><i class="r" style="left:2.2%;top:38.2%;width:94.6%;height:5.4%;--d:0.10s"></i></figure><small><span class="nb">Apple Intelligence対応のiPhoneで。</span><span class="nb">一部はPlus。</span></small></div>
+      <div class="pic" style="--g:rgba(100,210,200,.26)"><img class="ask" src="img/c4-ask.webp" width="341" height="87" alt="質問「睡眠と関係ある？」" loading="lazy" decoding="async" draggable="false"><figure class="cd ai" style="--r:1.697"><img src="img/c6-ai.webp" width="1200" height="707" alt="答え。睡眠が短めの次の日は、気分が低めのことが多いです。いっしょに起きやすいだけで、理由とは限りません。記録はこのiPhoneから出ません。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:2.2%;top:24.6%;width:94.6%;height:5.4%"></i><i class="r" style="left:2.2%;top:38.2%;width:94.6%;height:5.4%;--d:0.10s"></i></figure><small><span class="nb">Apple Intelligenceがオンの、<wbr>対応iPhoneで。</span><span class="nb">一部はPlus。</span></small></div>
     </article>
     <article class="sl">
-      <div class="tx"><h3><span class="nb">これからの予定に、</span><br><span class="nb">気分の予想。</span></h3><p><span class="nb">予定の最中と、</span><span class="nb">終わったあとまで。</span></p></div>
+      <div class="tx"><h3><span class="nb">これからの予定に、</span><br><span class="nb">気分の予想。</span></h3><p><span class="nb">カレンダーをつないだとき。</span></p></div>
       <div class="pic" style="--g:rgba(110,160,255,.28)"><figure class="cd" style="--r:1.102"><img src="img/c65-plan.webp" width="1168" height="1060" alt="12月22日の予想。気分の流れのグラフと、定例ミーティングの気持ち。予定中しんどめ、予定後ごきげん寄り。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:17.30%;top:24.93%;width:81.16%;height:32.27%"></i></figure></div>
     </article>
   </div>
   <div class="ctl"></div>
+  <div class="more"><p>ほかにも、たくさん分析できます。</p><ul><li>誰と</li><li>何してた</li><li>場所</li><li>天気</li><li>時間帯</li><li>曜日</li><li>歩数</li><li>気温</li></ul></div>
 </section>
 
 <section id="am" class="show ngt" role="group" aria-roledescription="スライドショー" aria-labelledby="am-h">
@@ -721,55 +674,38 @@ html:not(.js) .ctl { display: none; }
   var sky = $('#sky'), G = $$('.g', sky), N = G.length;
   var TOP = ['#a1e7e0', '#abdff5', '#cfe7ec', '#6d7cb8', '#1e2157', '#141a49', '#0c133e', '#070c2c', '#050820', '#0c1437'].map(function (h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); });
   var BAR = ['#a1e7e0', '#e3f4fb', '#dcecea', '#6d7cb8', '#1e2157', '#141a49', '#0c133e', '#070c2c', '#050820', '#0c1437'].map(function (h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); });
-  var BOT = ['#e6f6fb', '#f4fbfe', '#fbc39d', '#d98291', '#4b3270', '#573f80', '#2a3672', '#1c2961', '#152050', '#25326a'].map(function (h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); });
+  var BOT = ['#e6f6fb', '#f4fbfe', '#fbc39d', '#ffdc9c', '#a65a52', '#573f80', '#2a3672', '#1c2961', '#152050', '#25326a'].map(function (h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); });
   var q = function (c) { return $('.' + c, sky); };
-  var dayC = q('cd1'), warmC = q('cd2'), endC = q('cd3'), glow = q('glow'), sun = q('sun'), moon = q('moon'), bs = q('bs'), bd = q('bd'), sa = q('sa'), sb = q('sb'), sc = q('sc'), mw = q('mw'), met = q('met');
+  var dayC = q('cd1'), sa = q('sa'), sb = q('sb'), sc = q('sc'), mw = q('mw');
   var hd = $('#hd'), theme = $('meta[name=theme-color]');
-  var VW = 0, VH = 0, from = [], to = [], AM = 0, KO = 0, docH = 1, P = 0, lastTop = '', cleared = {};
+  var VW = 0, VH = 0, from = [], to = [], P = 0, lastTop = '', cleared = {};
 
-  var show = function (e, o) { o = o < .004 ? 0 : o > .996 ? 1 : o; if (e._o === o) return; e._o = o; e.style.opacity = o.toFixed(3); e.style.visibility = o ? 'visible' : 'hidden'; if (e.classList.contains('cl')) e.classList.toggle('off', !o); };
+  var show = function (e, o) { o = o < .004 ? 0 : o > .996 ? 1 : o; if (e._o === o) return; e._o = o; e.style.opacity = o.toFixed(3); e.style.visibility = o ? 'visible' : 'hidden'; };
   var layer = function (e, o) { o = o < .004 ? 0 : o > .996 ? 1 : o; if (e._o === o) return; e._o = o; e.style.opacity = o.toFixed(3); e.style.display = o ? 'block' : 'none'; };
   var at = function (p, t) { for (var i = 0; i < t.length; i += 2) if (p <= t[i]) { if (!i) return t[1]; var a = t[i - 2], k = (p - a) / (t[i] - a); return t[i - 1] + (t[i + 1] - t[i - 1]) * k; } return t[t.length - 1]; };
-  var mv = function (e, x, y) { e.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)'; };
   var topOf = function (e) { var y = 0; while (e) { y += e.offsetTop; e = e.offsetParent; } return y; };
 
   function measure() {
-    VW = window.innerWidth; VH = sky.offsetHeight || window.innerHeight; /* Safariのバーが動いても変わらない高さ */ docH = Math.max(1, R.scrollHeight - VH);
+    VW = window.innerWidth; VH = sky.offsetHeight || window.innerHeight; /* Safariのバーが動いても変わらない高さ */
     /* 空の時刻表：章の位置から決める */
     var box = function (id) { return topOf(D.getElementById(id)); }, r = box('rec'), a = box('an'), m = box('am'), k = box('kokoro'), e = box('end'), H = VH;
-    AM = m; KO = k;
-    var w = Math.min(r + H * .5, a - H * .92);
-    [[r - H * .92, r - H * .18], [r + H * .1, w], [w, a - H * .78], [a - H * .74, a - H * .43], [a + H * .2, a + H * .5], [a + H * .5, m - H * .4], [m + H * .25, k - H * .5], [k - H * .5, k - H * .1], [k + H * .3, e - H * .2]].forEach(function (t, i) { from[i + 1] = t[0]; to[i + 1] = t[1]; });
+    [[r - H * .92, r - H * .18], [a - H * 1.2, a - H], [a - H, a - H * .82], [a - H * .82, a - H * .56], [m - H * .95, m - H * .6], [m - H * .6, m - H * .2], [k - H * .95, k - H * .6], [k - H * .6, k - H * .2], [e - H * .9, e - H * .3]].forEach(function (t, i) { from[i + 1] = t[0]; to[i + 1] = t[1]; });
     P = -1; paint();
   }
 
   function paint() {
     var y = Math.max(0, window.pageYOffset), p = 0, i, o = [1], solid = 0;
     for (i = 1; i < N; i++) { var t = sm((y - from[i]) / Math.max(1, to[i] - from[i])); o[i] = t; p += t; if (t === 1) solid = i; }
-    /* 星のゆっくりした動き */
-    if (p > 3) { var d = -(y / docH) * VH * .1; mv(sa, 0, d * .5); mv(sb, 0, d * .75); mv(sc, 0, d); }
-    /* 月：空のすきまで大きくのぼり、「アニマ」のあいだは右上で小さく見守る */
-    if (y > AM - VH && y < KO + VH * .2) {
-      var big = VW >= 900, up = cl((AM - y) / VH, 0, 1), go = Math.max(0, y - AM - VH * .12), rest = big ? VH * .12 : 32, u = sm(up / .6), s = (big ? .5 : 40 / Math.max(150, Math.min(236, VW * .4))) * (1 - u) + u;
-      show(moon, sm((.84 - up) / .2)); moon.style.transform = 'translate3d(' + (VW * (big ? .94 - .19 * u : 1 - 36 / VW - .25 * u)).toFixed(1) + 'px,' + (rest + (up * .52 + sm((up - .3) / .3) * (big ? .09 : .13)) * VH - go).toFixed(1) + 'px,0) scale(' + s.toFixed(3) + ')';
-    } else show(moon, 0);
     if (Math.abs(p - P) < .0004) return;
     P = p;
     for (i = 0; i < N; i++) layer(G[i], i < solid ? 0 : o[i]);
-    show(dayC, at(p, [0, 1, 1.1, 1, 1.9, 0])); mv(dayC, 0, -VH * at(p, [0, 0, 1, .68, 2, 1.1, 2.5, 1.3]));
-    show(warmC, at(p, [1.2, 0, 2, 1, 3, .85, 3.55, 0])); mv(warmC, 0, VH * at(p, [1.2, .16, 2, 0, 3, -.14, 4, -.3]));
-    show(glow, at(p, [1.15, 0, 2, .74, 2.8, 1, 3.4, .72, 4, 0])); show(sun, at(p, [2.05, 0, 2.3, 1, 3.6, 1, 3.75, 0]));
-    var sy = VH * at(p, [1.2, .62, 2, .66, 2.5, .6, 3, .77, 3.7, 1.04]), sx = VW * (VW < 900 ? .62 : .66); mv(glow, sx, sy); mv(sun, sx, sy);
-    var by = at(p, [2.05, 1, 2.75, 0, 3.6, 0, 4, .12, 5, 1.05]); show(bs, at(p, [2.05, 0, 2.2, 1, 3.96, 1, 4, 0])); show(bd, at(p, [3.1, 0, 3.9, 1, 4.8, 1, 5, 0]));
-    mv(bs, 0, VH * .46 * by); mv(bd, 0, VH * .46 * by);
+    show(dayC, at(p, [0, 1, 1, 1, 1.9, 0]));
     show(sa, at(p, [3.35, 0, 4, .5, 5, .95, 6, 1, 8, 1, 9, .6])); show(sb, at(p, [4.1, 0, 5, .4, 6, .85, 7, 1, 8, 1, 9, .4])); show(sc, at(p, [5.6, 0, 6, .25, 7, .75, 8, 1, 9, .25]));
-    sa.classList.toggle('on', p > 3.4 && !still);
-    show(mw, at(p, [7.05, 0, 8, 1, 8.15, 1, 8.95, 0])); show(endC, at(p, [8.3, 0, 9, 1]));
+    show(mw, at(p, [7.05, 0, 8, 1, 8.15, 1, 8.95, 0]));
     if (p > 3.2 && !cleared.s) { cleared.s = 1; stars(); } if (p > 5.5 && !cleared.m) { cleared.m = 1; milky(); }
-    hd.classList.toggle('n', p > 2.78);
+    hd.classList.toggle('n', p > 2.78); R.classList.toggle('nt', p > 2.45);
     var k = Math.min(N - 2, Math.floor(p)), f = p - k, mix = function (T) { return 'rgb(' + [0, 1, 2].map(function (j) { return Math.round((T[k][j] + (T[k + 1][j] - T[k][j]) * f) / 3) * 3; }).join(',') + ')'; }, s = mix(TOP);
     if (s !== lastTop) { lastTop = s; theme.content = s; R.style.backgroundColor = mix(BAR); sky.style.setProperty('--st', s); sky.style.setProperty('--sb', mix(BOT)); } /* iPhoneのSafariは、この色を上下のバーに塗る */
-    if (p > 7.6 && p < 8.45) meteors(); else if (mt) { clearTimeout(mt); mt = 0; }
   }
 
   /* 星 */
@@ -787,8 +723,6 @@ html:not(.js) .ctl { display: none; }
   }
   function stars() {
     field(sa, 34, 11, .5, 1.35, .5, 1); field(sb, 90, 23, .35, 1.1, .3, .9); field(sc, 230, 37, .28, .85, .18, .72);
-    if (sa._t) return; sa._t = 1; var r = rnd(71), n = VW < 900 ? 9 : 16;
-    for (var i = 0; i < n; i++) { var e = D.createElement('i'), s = 1.6 + r() * 1.6; e.className = 'tw'; e.style.cssText = 'width:' + s + 'px;height:' + s + 'px;left:' + (3 + r() * 94) + '%;top:' + (3 + r() * 74) + '%;--t:' + (3.6 + r() * 4.4).toFixed(1) + 's;--l:-' + (r() * 6).toFixed(1) + 's'; sa.appendChild(e); }
   }
   /* 天の川 */
   var mk = 0;
@@ -819,21 +753,6 @@ html:not(.js) .ctl { display: none; }
     for (i = 0; i < n; i++) { var px = r() * w, py = r() * h, q2 = band(px * s, py * s)[1], den = Math.exp(-q2 * q2 / (sg * sg * .5)); if (r() > den) continue; var m = Math.pow(r(), 5); y.fillStyle = 'rgba(' + HUE[Math.floor(r() * 5)] + ',' + (.14 + .5 * r() * r() + .3 * m).toFixed(2) + ')'; y.beginPath(); y.arc(px, py, .28 + m * .75 + r() * .14, 0, 7); y.fill(); }
     };
     j = 0; setTimeout(rows, 30);
-  }
-  /* 月 */
-  (function () {
-    var c = $('canvas', moon), S = 480, x, r = rnd(9), i; c.width = c.height = S; x = c.getContext('2d');
-    var g = x.createRadialGradient(S * .4, S * .36, S * .05, S * .5, S * .5, S * .49); g.addColorStop(0, '#fffdf3'); g.addColorStop(.55, '#fdf3d8'); g.addColorStop(.9, '#eeddba'); g.addColorStop(1, '#e3d0b2');
-    x.beginPath(); x.arc(S / 2, S / 2, S * .49, 0, 7); x.fillStyle = g; x.fill(); x.save(); x.clip();
-    [[.36, .31, .17], [.53, .27, .12], [.64, .4, .14], [.29, .5, .16], [.45, .6, .11], [.7, .58, .07]].forEach(function (m) { for (i = 0; i < 9; i++) { var a = r() * 6.3, d = m[2] * .7 * r(), X = (m[0] + Math.cos(a) * d) * S, Y = (m[1] + Math.sin(a) * d * .8) * S, q = m[2] * S * (.8 + r() * .8), h = x.createRadialGradient(X, Y, 0, X, Y, q); h.addColorStop(0, 'rgba(196,178,168,.065)'); h.addColorStop(.5, 'rgba(196,178,168,.04)'); h.addColorStop(1, 'rgba(196,178,168,0)'); x.fillStyle = h; x.fillRect(0, 0, S, S); } });
-    x.restore(); g = x.createRadialGradient(S / 2, S / 2, S * .44, S / 2, S / 2, S * .49); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.globalCompositeOperation = 'destination-in'; x.fillStyle = g; x.fillRect(0, 0, S, S);
-  })();
-  /* 流れ星（まれに） */
-  var mt = 0;
-  function meteors() {
-    if (mt || still) return;
-    var go = function () { met.style.setProperty('--x', (VW * (.55 + Math.random() * .3)).toFixed(0) + 'px'); met.style.setProperty('--y', (VH * (.06 + Math.random() * .16)).toFixed(0) + 'px'); met.classList.remove('go'); void met.offsetWidth; met.classList.add('go'); mt = setTimeout(go, 12000 + Math.random() * 9000); };
-    mt = setTimeout(go, 1400);
   }
   /* 色の段をなくす、ごく細かいざらつき */
   (function () { var c = D.createElement('canvas'), x, im, i; c.width = c.height = 128; x = c.getContext('2d'); im = x.createImageData(128, 128); for (i = 0; i < 65536; i += 4) { im.data[i] = im.data[i + 1] = im.data[i + 2] = Math.random() < .5 ? 0 : 255; im.data[i + 3] = Math.random() * 4; } x.putImageData(im, 0, 0); q('grain').style.backgroundImage = 'url(' + c.toDataURL() + ')'; })();
