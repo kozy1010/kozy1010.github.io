@@ -134,6 +134,8 @@ html:not(.js) :is(#an,#am,#kokoro,#end,#ft) { margin-top: 0; background: #141f50
 .show { --cw: clamp(236px,70vw,300px); --gap: 20px; --gut: 24px; --fs: clamp(18px,5.2vw,21px); --mx: var(--cw); --ph: calc(var(--cw)*1.22); position: relative; z-index: 3; overflow-x: clip; }
 .show .hd { padding: 0 var(--gut) 26px; }
 .show h2 { display: inline-flex; align-items: center; gap: 12px; font-size: 32px; font-weight: 600; line-height: 1.22; letter-spacing: 0; white-space: nowrap; }
+#am h2 { flex-wrap: wrap; gap: 0; }
+.am-n { margin-left: -.46em; } .am-n span { letter-spacing: -.45em; }
 .plus { letter-spacing: .04em; }
 .row { display: flex; align-items: flex-start; gap: var(--gap); padding-left: var(--gut); scroll-padding-left: var(--gut); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; transition: opacity .3s; margin-bottom: -40px; padding-bottom: 58px; }
 .row::after { content: ""; flex: 0 0 calc(var(--gut) - var(--gap)); height: 1px; }
@@ -204,6 +206,10 @@ html:not(.js) .ctl { display: none; }
   .show h2 { font-size: 48px; } .show .hd { padding-bottom: 44px; }
   .sl .tx { margin-bottom: 22px; } .sl .tx .plus { margin-left: -4px; padding: 2px 9px; font-size: 12px; }
 }
+
+.cd video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cd video, .cd .rd { border-radius: calc(var(--cw)*.075); }
+#diary { --ph: calc(var(--cw)*1.25); }
 
 /* ---------- 記録 ---------- */
 .two { position: relative; z-index: 1; display: grid; justify-items: center; }
@@ -431,9 +437,9 @@ html:not(.js) .ctl { display: none; }
       <div class="tx"><h3><span class="nb">誰と・何してたも</span><br><span class="nb">1タップ。</span></h3></div>
       <div class="pic"><div class="two"><figure class="cd cd2" style="--r:1.231"><img src="img/c65-who.webp" width="1172" height="952" alt="「誰と？」を選ぶ画面。ひとり、家族、同僚、みさき、上司、鈴木さん、けんた" loading="lazy" decoding="async" draggable="false"><b class="tap" style="left:13.24%;top:46.65%"></b></figure><figure class="cd toast" style="--r:2.830"><img src="img/card-done.webp" width="1180" height="417" alt="14時、残しました。おだやか・ひとりで・家事" loading="lazy" decoding="async" draggable="false"></figure></div></div>
     </article>
-    <article class="sl">
+    <article class="sl" data-t="8.9">
       <div class="tx"><h3><span class="nb">一言そえれば、</span><br><span class="nb">日記になる。</span></h3></div>
-      <div class="pic"><figure class="cd" style="--r:1.008"><img src="img/c7-diary.webp" width="1200" height="1191" alt="「日記を見る」のマップ。12月16日、12時27分。わくわく、カフェ、けんたと食事。一言「けんたとランチ。また行きたい店」" loading="lazy" decoding="async" draggable="false"></figure></div>
+      <div class="pic"><figure class="cd" id="diary" style="--r:.8025"><video src="img/diary.mp4" poster="img/diary-poster.webp" width="780" height="972" muted loop playsinline preload="none" aria-label="「日記を見る」のマップ。12月1日の道のりを、線が描いていく。朝はおだやか、昼はカフェで同僚と食事、うれしい。一言「けんたとランチ。また行きたい店」"></video></figure></div>
     </article>
     <article class="sl">
       <div class="tx"><h3><span class="nb">通知からも、</span><br><span class="nb">Apple Watchからも。</span></h3></div>
@@ -476,10 +482,10 @@ html:not(.js) .ctl { display: none; }
 </section>
 
 <section id="am" class="show ngt" role="group" aria-roledescription="スライドショー" aria-labelledby="am-h">
-  <div class="hd"><h2 id="am-h">アニマは、十人十色。</h2></div>
+  <div class="hd"><h2 id="am-h"><span>あなたのそばに、</span><span class="am-n">「アニマ<span>」</span>。</span></h2></div>
   <div class="row" tabindex="0" role="group" aria-label="アニマのスライド">
     <article class="sl">
-      <div class="tx"><h3><span class="nb">あなたのそばに、</span><br><span class="nb">アニマ。</span></h3></div>
+      <div class="tx"><h3><span class="nb">アニマは、</span><br><span class="nb">十人十色。</span></h3></div>
       <div class="pic" style="--g:rgba(255,236,214,.3)"><figure class="am-hero am-arch"><div class="am-in"><img src="img/c4-am-hero.webp" width="820" height="1093" alt="草の丘にすわって空を見上げる、レッサーパンダのアニマ" loading="lazy" decoding="async" draggable="false"></div></figure></div>
     </article>
     <article class="sl">
@@ -487,12 +493,16 @@ html:not(.js) .ctl { display: none; }
       <div class="pic" style="--g:rgba(255,236,214,.24)"><ul class="am-8"><li style="--d:0.00s"><img src="img/c4-am-redpanda.webp" width="560" height="700" alt="アニマのレッサーパンダ" loading="lazy" decoding="async" draggable="false">レッサーパンダ</li><li style="--d:0.03s"><img src="img/c4-am-cat.webp" width="560" height="700" alt="アニマのネコ" loading="lazy" decoding="async" draggable="false">ネコ</li><li style="--d:0.06s"><img src="img/c4-am-owl.webp" width="560" height="700" alt="アニマのフクロウ" loading="lazy" decoding="async" draggable="false">フクロウ</li><li style="--d:0.09s"><img src="img/c4-am-rabbit.webp" width="560" height="700" alt="アニマのウサギ" loading="lazy" decoding="async" draggable="false">ウサギ</li><li style="--d:0.12s"><img src="img/c4-am-dog.webp" width="560" height="700" alt="アニマのイヌ" loading="lazy" decoding="async" draggable="false">イヌ</li><li style="--d:0.15s"><img src="img/c4-am-squirrel.webp" width="560" height="700" alt="アニマのリス" loading="lazy" decoding="async" draggable="false">リス</li><li style="--d:0.18s"><img src="img/c4-am-wolf.webp" width="560" height="700" alt="アニマのオオカミ" loading="lazy" decoding="async" draggable="false">オオカミ</li><li style="--d:0.21s"><img src="img/c4-am-deer.webp" width="560" height="700" alt="アニマのシカ" loading="lazy" decoding="async" draggable="false">シカ</li></ul></div>
     </article>
     <article class="sl" data-t="5.6">
-      <div class="tx"><h3><span class="nb">あなたの個性で、</span><br><span class="nb">姿が変わる。</span></h3></div>
+      <div class="tx"><h3><span class="nb">あなたの記録で、個性で、</span><br><span class="nb">姿が変わる。</span></h3></div>
       <div class="pic" style="--g:rgba(190,170,255,.28)"><div class="am-stage">
         <figure class="am-a am-arch"><div class="am-in"><img src="img/c4-am-hero.webp" width="820" height="1093" alt="はじめの姿のアニマ" loading="lazy" decoding="async" draggable="false"></div></figure>
         <svg class="am-ar" viewBox="0 0 90 100" aria-hidden="true"><path pathLength="1" d="M46.500 22C62 20.500 68.500 23 67.500 34"/><path pathLength="1" d="M62.500 29.500L67.400 35L73 30.300"/></svg>
         <figure class="am-b am-arch"><div class="am-in"><img class="am-halo" src="img/c4-am-halo.webp" width="410" height="546" alt="" loading="lazy" decoding="async" draggable="false"><img src="img/c4-am-q.webp" width="615" height="820" alt="黒いシルエットのアニマ。どんな姿になるかは、まだわからない" loading="lazy" decoding="async" draggable="false"><span class="am-q" aria-hidden="true">？</span></div></figure>
       </div></div>
+    </article>
+    <article class="sl">
+      <div class="tx"><h3><span class="nb">その個性は、</span><br><span class="nb">共有できる。</span></h3></div>
+      <div class="pic" style="--g:rgba(190,150,255,.28)"><figure class="cd" style="--r:.7663"><img class="rd" src="img/c9-share.webp" width="1000" height="1305" alt="共有できる画像「いまのわたし」。あたたかさ、おだやか、安定の3つと、のんびり、人と過ごす、習慣、感情豊かのバランス" loading="lazy" decoding="async" draggable="false"></figure></div>
     </article>
   </div>
   <div class="ctl"></div>
@@ -814,7 +824,7 @@ html:not(.js) .ctl { display: none; }
 
     function play() {
       sl.forEach(function (s, i) { var on = live && shown(i, cur); if (on && !s.classList.contains('cur')) { row._x = X[cur]; s.dispatchEvent(new Event('cur')); } s.classList.toggle('cur', on); if (on) s.classList.add('seen'); });
-      vids.forEach(function (v) { if (live && !calm && shown(sl.indexOf(v.closest('.sl')), cur)) { v.muted = true; var p = v.play(); p && p.catch(function () {}); } else v.pause(); });
+      vids.forEach(function (v) { if (live && !calm && shown(sl.indexOf(v.closest('.sl')), cur)) { if (!v._on) { v._on = 1; try { v.currentTime = 0; } catch (e) {} } v.muted = true; var p = v.play(); p && p.catch(function () {}); } else { v._on = 0; v.pause(); } });
     }
     function set(i) {
       if (i === cur) return; cur = i; ended = false;
@@ -892,7 +902,7 @@ html:not(.js) .ctl { display: none; }
       if (q >= .6) state(true); else if (q < .5) state(false);
       if (!e.isIntersecting && !stop && !calm) held(false);
     }, { threshold: [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1] }).observe(S);
-    var pre = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { pre.disconnect(); $$('img[loading=lazy]', S).forEach(function (i) { i.loading = 'eager'; }); } }, { rootMargin: '120% 0px' }); pre.observe(S);
+    var pre = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { pre.disconnect(); $$('img[loading=lazy]', S).forEach(function (i) { i.loading = 'eager'; }); if (!calm) vids.forEach(function (v) { v.preload = 'auto'; }); } }, { rootMargin: '120% 0px' }); pre.observe(S);
   });
 
   /* 手放す：メモの文字が光になって、星空へのぼる */
