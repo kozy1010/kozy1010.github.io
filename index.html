@@ -382,7 +382,7 @@ html:not(.js) .ctl { display: none; }
 }
 
 #ft { position: relative; z-index: 1; margin-top: 10px; color: var(--night); text-align: center; }
-#ft .sea { position: relative; height: clamp(104px,13vw,260px); overflow: hidden; }
+#ft .sea { position: relative; height: max(174px, calc(9.4vw + 78px)); margin-top: -34px; overflow: hidden; }
 #ft .sea svg { position: absolute; left: 50%; }
 #ft .sea .b1 { width: max(1150px,108%); bottom: 56px; transform: translateX(-54%); }
 #ft .sea .b2 { width: max(1300px,114%); bottom: -3px; transform: translateX(-47%); }
@@ -392,6 +392,12 @@ html:not(.js) .ctl { display: none; }
 #ft li a { display: inline-block; padding: 8px 0; color: #c9f1f5; }
 #ft p { font-size: 13.5px; color: #d9ddf4; line-height: 1.7; }
 @media (max-width:899px) { #hd { position: absolute !important; } }
+/* 空はスクロールと同じだけ下へ動かす。固定の要素がないので、iPhoneのSafariのバーの後ろまで、いまの空が見える */
+@supports (animation-timeline: scroll()) {
+  #skw { overflow: clip; }
+  #sky { position: absolute; box-shadow: 0 -140px 0 var(--st,#a1e7e0), 0 140px 0 var(--sb,#e6f6fb); animation: sk-go linear both; animation-timeline: scroll(root block); animation-range: 0px 30000px; }
+  @keyframes sk-go { from { transform: translate3d(0,0,0); } to { transform: translate3d(0,30000px,0); } }
+}
 </style>
 </head>
 <body>
@@ -709,7 +715,8 @@ html:not(.js) .ctl { display: none; }
   /* ---------- 空 ---------- */
   var sky = $('#sky'), G = $$('.g', sky), N = G.length;
   var TOP = ['#a1e7e0', '#abdff5', '#cfe7ec', '#6d7cb8', '#1e2157', '#141a49', '#0c133e', '#070c2c', '#050820', '#0c1437'].map(function (h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); });
-  var BAR = ['#a9e8e3', '#e3f4fb', '#dcecea', '#6d7cb8', '#1e2157', '#141a49', '#0c133e', '#070c2c', '#050820', '#0c1437'].map(function (h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); });
+  var BAR = ['#a1e7e0', '#e3f4fb', '#dcecea', '#6d7cb8', '#1e2157', '#141a49', '#0c133e', '#070c2c', '#050820', '#0c1437'].map(function (h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); });
+  var BOT = ['#e6f6fb', '#f4fbfe', '#fbc39d', '#d98291', '#4b3270', '#573f80', '#2a3672', '#1c2961', '#152050', '#25326a'].map(function (h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); });
   var q = function (c) { return $('.' + c, sky); };
   var dayC = q('cd1'), warmC = q('cd2'), endC = q('cd3'), glow = q('glow'), sun = q('sun'), moon = q('moon'), bs = q('bs'), bd = q('bd'), sa = q('sa'), sb = q('sb'), sc = q('sc'), mw = q('mw'), met = q('met');
   var hd = $('#hd'), theme = $('meta[name=theme-color]');
@@ -756,7 +763,7 @@ html:not(.js) .ctl { display: none; }
     if (p > 3.2 && !cleared.s) { cleared.s = 1; stars(); } if (p > 5.5 && !cleared.m) { cleared.m = 1; milky(); }
     hd.classList.toggle('n', p > 2.78);
     var k = Math.min(N - 2, Math.floor(p)), f = p - k, mix = function (T) { return 'rgb(' + [0, 1, 2].map(function (j) { return Math.round((T[k][j] + (T[k + 1][j] - T[k][j]) * f) / 3) * 3; }).join(',') + ')'; }, s = mix(TOP);
-    if (s !== lastTop) { lastTop = s; theme.content = s; R.style.backgroundColor = mix(BAR); } /* iPhoneのSafariは、この色を上下のバーに塗る */
+    if (s !== lastTop) { lastTop = s; theme.content = s; R.style.backgroundColor = mix(BAR); sky.style.setProperty('--st', s); sky.style.setProperty('--sb', mix(BOT)); } /* iPhoneのSafariは、この色を上下のバーに塗る */
     if (p > 7.6 && p < 8.45) meteors(); else if (mt) { clearTimeout(mt); mt = 0; }
   }
 
