@@ -437,9 +437,9 @@ html:not(.js) .ctl { display: none; }
       <div class="tx"><h3><span class="nb">誰と・何してたも</span><br><span class="nb">1タップ。</span></h3></div>
       <div class="pic"><div class="two"><figure class="cd cd2" style="--r:1.231"><img src="img/c65-who.webp" width="1172" height="952" alt="「誰と？」を選ぶ画面。ひとり、家族、同僚、みさき、上司、鈴木さん、けんた" loading="lazy" decoding="async" draggable="false"><b class="tap" style="left:13.24%;top:46.65%"></b></figure><figure class="cd toast" style="--r:2.830"><img src="img/card-done.webp" width="1180" height="417" alt="14時、残しました。おだやか・ひとりで・家事" loading="lazy" decoding="async" draggable="false"></figure></div></div>
     </article>
-    <article class="sl" data-t="8.9">
+    <article class="sl" data-t="7.4">
       <div class="tx"><h3><span class="nb">一言そえれば、</span><br><span class="nb">日記になる。</span></h3></div>
-      <div class="pic"><figure class="cd" id="diary" style="--r:.8025"><video src="img/diary.mp4" poster="img/diary-poster.webp" width="780" height="972" muted loop playsinline preload="none" aria-label="「日記を見る」のマップ。12月1日の道のりを、線が描いていく。朝はおだやか、昼はカフェで同僚と食事、うれしい。一言「けんたとランチ。また行きたい店」"></video></figure></div>
+      <div class="pic"><figure class="cd" id="diary" style="--r:.8025"><video src="img/diary-map.mp4" poster="img/diary-map.webp" data-first="img/diary-start.webp" width="780" height="972" muted playsinline preload="none" aria-label="「日記を見る」のマップ。12月1日の道のりを、線が描いていく。お昼はカフェで同僚と食事、うれしい。一言「けんたとランチ。また行きたい店」"></video></figure></div>
     </article>
     <article class="sl">
       <div class="tx"><h3><span class="nb">通知からも、</span><br><span class="nb">Apple Watchからも。</span></h3></div>
@@ -792,7 +792,7 @@ html:not(.js) .ctl { display: none; }
 
   $$('.show', D).forEach(function (S) {
     var row = S.querySelector('.row'), sl = $$('.sl', row), n = sl.length, RW = 0, X = [0], at = [], was = '', cur = -1, auto = null, raf = 0, live = false, stop = false, fading = 0, ended = false, nudged = calm;
-    var vids = $$('video', S);
+    var vids = $$('video', S); vids.forEach(function (v) { v.addEventListener('ended', function () { v._end = 1; }); });
     var btn = function (c, html, label) { var b = D.createElement('button'); b.type = 'button'; b.className = c; b.innerHTML = html; b.setAttribute('aria-label', label); return b; };
 
     /* 進みぐあい */
@@ -824,7 +824,7 @@ html:not(.js) .ctl { display: none; }
 
     function play() {
       sl.forEach(function (s, i) { var on = live && shown(i, cur); if (on && !s.classList.contains('cur')) { row._x = X[cur]; s.dispatchEvent(new Event('cur')); } s.classList.toggle('cur', on); if (on) s.classList.add('seen'); });
-      vids.forEach(function (v) { if (live && !calm && shown(sl.indexOf(v.closest('.sl')), cur)) { if (!v._on) { v._on = 1; try { v.currentTime = 0; } catch (e) {} } v.muted = true; var p = v.play(); p && p.catch(function () {}); } else { v._on = 0; v.pause(); } });
+      vids.forEach(function (v) { if (live && !calm && shown(sl.indexOf(v.closest('.sl')), cur)) { if (!v._on) { v._on = 1; v._end = 0; try { v.currentTime = 0; } catch (e) {} } if (v._end) return; v.muted = true; var p = v.play(); p && p.catch(function (e) { if (e && e.name === 'NotAllowedError' && v._p) { v._end = 1; v.poster = v._p; v.currentTime = Math.max(0, (v.duration || 5.5) - .05); } }); } else { v._on = 0; v.pause(); } });
     }
     function set(i) {
       if (i === cur) return; cur = i; ended = false;
@@ -902,7 +902,7 @@ html:not(.js) .ctl { display: none; }
       if (q >= .6) state(true); else if (q < .5) state(false);
       if (!e.isIntersecting && !stop && !calm) held(false);
     }, { threshold: [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1] }).observe(S);
-    var pre = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { pre.disconnect(); $$('img[loading=lazy]', S).forEach(function (i) { i.loading = 'eager'; }); if (!calm) vids.forEach(function (v) { v.preload = 'auto'; }); } }, { rootMargin: '120% 0px' }); pre.observe(S);
+    var pre = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { pre.disconnect(); $$('img[loading=lazy]', S).forEach(function (i) { i.loading = 'eager'; }); if (!calm) vids.forEach(function (v) { v.preload = 'auto'; if (v.dataset.first) { v._p = v.poster; v.poster = v.dataset.first; } }); } }, { rootMargin: '120% 0px' }); pre.observe(S);
   });
 
   /* 手放す：メモの文字が光になって、星空へのぼる */
