@@ -24,7 +24,7 @@
 /* ---------- 全体のきまり（どの章も、これだけを使う） ---------- */
 :root { color-scheme: light; --day: #23474f; --day2: #3f6068; --night: #fdf8ff; --night2: #cfd3ee; --rust: #ad3a16; --ease: cubic-bezier(.2,.7,.2,1); --sans: "SF Pro JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; }
 *, ::before, ::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: #a1e7e0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: #a1e7e0; transition: background-color .55s cubic-bezier(.3,.3,.35,1); }
 body { margin: 0; position: relative; color: var(--day); font: 400 17px/1.8 var(--sans); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 @supports (overflow: clip) { body { overflow-x: clip; } }
 main { position: relative; z-index: 1; }
@@ -70,23 +70,23 @@ a:active .lg-cap{transform:translateY(10px)}
 @keyframes lg-pop{0%,100%{transform:none}45%{transform:translateY(-5px) scale(1.22)}}
 /* ---------- 空 ---------- */
 #skw { position: absolute; z-index: 0; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
-#sky { position: sticky; top: 0; width: 100%; height: 100vh; height: 100lvh; overflow: hidden; pointer-events: none; contain: strict; }
+#sky { position: sticky; top: 0; width: 100%; height: 100vh; height: 100lvh; overflow: hidden; pointer-events: none; --fade: .55s cubic-bezier(.3,.3,.35,1); }
 #sky > * { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-#sky .g { display: none; will-change: opacity; }
-#sky .g:first-child { display: block; }
+#sky > .g { width: 10%; transform: scaleX(10.1); transform-origin: 0 0; opacity: 0; will-change: opacity; transition: opacity var(--fade); }
+#sky > .g:first-child { opacity: 1; }
 #sky .grain { background-size: 64px 64px; }
-#sky .st { will-change: opacity; opacity: 0; visibility: hidden; }
+#sky .st, #sky .mw, #sky .cl { transition: opacity var(--fade), visibility .55s; }
+#sky .st { opacity: 0; visibility: hidden; }
 #sky .st canvas { width: 100%; height: 100%; display: block; }
-#sky .mw { opacity: 0; visibility: hidden; will-change: opacity; }
+#sky .mw { opacity: 0; visibility: hidden; }
 #sky .mw canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-#sky .cl { will-change: opacity; }
 #sky .cl svg { position: absolute; }
 #sky .k1 { width: 250px; left: calc(50% - 60px); top: 120px; opacity: .75; } #sky .k2 { width: 330px; right: -90px; top: 330px; opacity: .9; } #sky .k3 { width: 200px; left: -80px; top: 170px; opacity: .7; }
 
 /* 章と章のあいだ */
 #rec { margin-top: 24px; }
 #an, #am, #kokoro { margin-top: 104px; }
-#rec .ctl, #rec .tx, #rec .hd { transition: color .25s; } .nt #rec .tx, .nt #rec .hd { color: var(--night); } .nt #rec .ctl { color: var(--night); --bt: rgba(255,255,255,.2); --tr: rgba(255,255,255,.32); --bh: rgba(255,255,255,.5); }
+#rec .ctl, #rec .tx, #rec .hd { transition: color .3s; } .nt #rec .tx, .nt #rec .hd { color: var(--night); } .nt #rec .ctl { color: var(--night); --bt: rgba(255,255,255,.2); --tr: rgba(255,255,255,.32); --bh: rgba(255,255,255,.5); }
 @media (min-width: 900px) { #rec { margin-top: 20px; } #an, #am, #kokoro { margin-top: 150px; } }
 html:not(.js) #hd { position: absolute; }
 #rec, #an, #am, #kokoro, #end .safe, #support, #price { scroll-margin-top: 68px; }
@@ -97,8 +97,8 @@ html:not(.js) :is(#an,#am,#kokoro,#end,#ft) { margin-top: 0; background: #141f50
 
 
 /* ---------- ヘッダー ---------- */
-#hd { position: fixed; z-index: 20; left: 0; right: 0; top: 0; padding-top: env(safe-area-inset-top); color: var(--day); transition: color .5s; }
-#hd::before { content: ""; position: absolute; z-index: -1; inset: -140px 0 -20px; background: linear-gradient(var(--st,#a1e7e0) calc(100% - 34px), transparent); opacity: 0; transition: opacity .3s; pointer-events: none; }
+#hd { position: fixed; z-index: 20; left: 0; right: 0; top: 0; padding-top: env(safe-area-inset-top); color: var(--day); transition: color .3s; }
+#hd::before { content: ""; position: absolute; z-index: -1; inset: -140px 0 -20px; background-color: var(--st,#a1e7e0); -webkit-mask-image: linear-gradient(#000 calc(100% - 34px), transparent); mask-image: linear-gradient(#000 calc(100% - 34px), transparent); opacity: 0; transition: opacity .3s, background-color .55s cubic-bezier(.3,.3,.35,1); pointer-events: none; }
 #hd.bar::before { opacity: 1; }
 #hd.n { color: var(--night); --lg-mint: #2cc9a8; }
 #hd .w { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 56px; }
@@ -206,6 +206,7 @@ html:not(.js) .ctl { display: none; }
   .sl .tx { margin-bottom: 22px; } .sl .tx .plus { margin-left: -4px; padding: 2px 9px; font-size: 12px; }
 }
 
+#hero video { background: url(img/now-poster.webp) center/cover; } #diary video { background: url(img/diary-first.webp) center/cover; } .cup video { background: url(img/scr-sp-home.webp) center/cover; }
 .cd video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cd video, .cd .rd { border-radius: calc(var(--cw)*.075); }
 #diary { --ph: calc(var(--cw)*1.25); }
@@ -239,13 +240,12 @@ html:not(.js) .ctl { display: none; }
 .am-hero { width: min(var(--cw),calc(var(--ph)*.75)); }
 .am-8 { position: relative; z-index: 1; --c: min(calc((var(--cw) - 28px)/3),calc((var(--ph) - 18px)/3 - 25px)); width: min(var(--cw),calc(var(--c)*3 + 28px)); display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 0; }
 .am-8 li { width: 33.33%; display: grid; justify-items: center; font-size: clamp(11px,calc(var(--cw)*.041),14px); line-height: 20px; white-space: nowrap; }
-.am-8 img { width: var(--c); height: var(--c); object-fit: cover; object-position: 50% 78%; border-radius: 50%; border: 3px solid rgba(255,255,255,.94); box-shadow: 0 10px 26px -8px rgba(2,4,26,.7); margin-bottom: 2px; }
-.am-8 li:nth-child(-n+4):not(:first-child) img { object-position: 50% 42%; }
+.am-8 img { width: var(--c); height: var(--c); object-fit: cover; border-radius: 50%; border: 3px solid rgba(255,255,255,.94); box-shadow: 0 10px 26px -8px rgba(2,4,26,.7); margin-bottom: 2px; }
 .am-stage { position: relative; z-index: 1; width: min(var(--cw),calc((var(--ph) - 38px)*.9),var(--mx),560px); aspect-ratio: 9/10; }
 .am-stage > * { position: absolute; }
 .am-a { left: 0; top: 0; width: 43%; }
 .am-b { right: 0; bottom: 0; width: 52.5%; }
-.am-ar { left: 0; top: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: #ffd995; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.am-ar { position: absolute; left: 4%; bottom: calc(100% + 9px); width: 52%; height: auto; overflow: visible; fill: none; stroke: #ffd995; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
 .am-ar path { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .42s cubic-bezier(.4,.1,.3,1) .05s; }
 .am-ar path + path { transition: stroke-dashoffset .16s ease-out .42s,opacity .05s .42s; }
 .am-b .am-in { background: radial-gradient(1.3px 1.3px at 18% 34%,#fff,transparent),radial-gradient(1px 1px at 76% 20%,#fff,transparent),radial-gradient(1.4px 1.4px at 62% 11%,#fff,transparent),radial-gradient(1px 1px at 34% 18%,#fff,transparent),radial-gradient(1.2px 1.2px at 86% 42%,#fff,transparent),linear-gradient(#1c2160,#4a4596 46%,#9a7fc4 74%,#e3aebb); }
@@ -358,11 +358,8 @@ html:not(.js) .ctl { display: none; }
 /* 空はスクロールと同じだけ下へ動かす。固定の要素がないので、iPhoneのSafariのバーの後ろまで、いまの空が見える */
 @supports (animation-timeline: scroll()) {
   #skw { overflow: clip; }
-  #sky { position: absolute; box-shadow: 0 -140px 0 var(--st,#a1e7e0), 0 140px 0 var(--sb,#e6f6fb); animation: sk-go linear both; animation-timeline: scroll(root block); animation-range: 0px 30000px; }
-  #sky::before, #sky::after { content: ''; position: absolute; z-index: 50; left: 0; right: 0; height: 110px; will-change: transform; }
+  #sky { position: absolute; overflow: visible; animation: sk-go linear both; animation-timeline: scroll(root block); animation-range: 0px 30000px; }
   #sky .mw canvas { -webkit-mask-image: linear-gradient(transparent, #000 130px, #000 calc(100% - 110px), transparent); mask-image: linear-gradient(transparent, #000 130px, #000 calc(100% - 110px), transparent); }
-  #sky::before { top: -1px; height: 20px; background: linear-gradient(var(--st,#a1e7e0), transparent); }
-  #sky::after { bottom: -1px; height: 36px; background: linear-gradient(transparent, var(--sb,#e6f6fb)); }
   @media (max-width: 899px) { .js #hd { position: absolute; animation: sk-go linear both; animation-timeline: scroll(root block); animation-range: 0px 30000px; } }
   @keyframes sk-go { from { transform: translate3d(0,0,0); } to { transform: translate3d(0,30000px,0); } }
 }
@@ -377,16 +374,12 @@ html:not(.js) .ctl { display: none; }
 </defs></svg>
 
 <div id="skw"><div id="sky" aria-hidden="true">
-  <div class="g" style="background:linear-gradient(#a1e7e0,#bdeaf0 45%,#d9f1fa 80%,#e6f6fb)"></div>
-  <div class="g" style="background:linear-gradient(#abdff5,#cdecf9 48%,#eaf8fd 85%,#f4fbfe)"></div>
-  <div class="g" style="background:linear-gradient(#cfe7ec,#efeee0 34%,#fdeacc 62%,#fdd3ad 88%,#fbc39d)"></div>
-  <div class="g" style="background:linear-gradient(#6d7cb8,#a584b4 28%,#e08f98 52%,#fbb07f 74%,#ffd18c 90%,#ffdc9c)"></div>
-  <div class="g" style="background:linear-gradient(#1e2157,#332a69 34%,#5a3876 60%,#8b4670 80%,#a85466 93%,#a65a52)"></div>
-  <div class="g" style="background:linear-gradient(#141a49,#202563 45%,#35347a 74%,#573f80 100%)"></div>
-  <div class="g" style="background:linear-gradient(#0c133e,#16205a 55%,#2a3672 100%)"></div>
-  <div class="g" style="background:linear-gradient(#070c2c,#0f1845 55%,#1c2961 100%)"></div>
-  <div class="g" style="background:linear-gradient(#050820,#0a1137 50%,#152050 100%)"></div>
-  <div class="g" style="background:linear-gradient(#0c1437,#141f50 50%,#25326a 100%)"></div>
+  <div class="g" style="background:linear-gradient(#a1e7e0,#bdeaf0 45%,#d9f1fa 80%,#e6f6fb);box-shadow:0 -160px 0 #a1e7e0,0 160px 0 #e6f6fb"></div>
+  <div class="g" style="background:linear-gradient(#abdff5,#cdecf9 48%,#eaf8fd 85%,#f4fbfe);box-shadow:0 -160px 0 #abdff5,0 160px 0 #f4fbfe"></div>
+  <div class="g" style="background:linear-gradient(#1e2157,#332a69 34%,#5a3876 60%,#8b4670 80%,#a85466 93%,#a65a52);box-shadow:0 -160px 0 #1e2157,0 160px 0 #a65a52"></div>
+  <div class="g" style="background:linear-gradient(#0c133e,#16205a 55%,#2a3672 100%);box-shadow:0 -160px 0 #0c133e,0 160px 0 #2a3672"></div>
+  <div class="g" style="background:linear-gradient(#050820,#0a1137 50%,#152050 100%);box-shadow:0 -160px 0 #050820,0 160px 0 #152050"></div>
+  <div class="g" style="background:linear-gradient(#0c1437,#141f50 50%,#25326a 100%);box-shadow:0 -160px 0 #0c1437,0 160px 0 #25326a"></div>
   <div class="mw"><canvas></canvas><canvas></canvas></div>
   <div class="st sa"><canvas></canvas></div><div class="st sb"><canvas></canvas></div><div class="st sc"><canvas></canvas></div>
   <div class="cl cd1" style="fill:#fff">
@@ -487,15 +480,14 @@ html:not(.js) .ctl { display: none; }
       <div class="pic" style="--g:rgba(255,236,214,.3)"><figure class="am-hero am-arch"><div class="am-in"><img src="img/c4-am-hero.webp" width="820" height="1093" alt="草の丘にすわって空を見上げる、レッサーパンダのアニマ" loading="lazy" decoding="async" draggable="false"></div></figure></div>
     </article>
     <article class="sl">
-      <div class="tx"><h3><span class="nb">全8種類。</span><br><span class="nb">どの子に会えるかな。</span></h3></div>
-      <div class="pic" style="--g:rgba(255,236,214,.24)"><ul class="am-8"><li style="--d:0.00s"><img src="img/c4-am-redpanda.webp" width="560" height="700" alt="アニマのレッサーパンダ" loading="lazy" decoding="async" draggable="false">レッサーパンダ</li><li style="--d:0.03s"><img src="img/c4-am-cat.webp" width="560" height="700" alt="アニマのネコ" loading="lazy" decoding="async" draggable="false">ネコ</li><li style="--d:0.06s"><img src="img/c4-am-owl.webp" width="560" height="700" alt="アニマのフクロウ" loading="lazy" decoding="async" draggable="false">フクロウ</li><li style="--d:0.09s"><img src="img/c4-am-rabbit.webp" width="560" height="700" alt="アニマのウサギ" loading="lazy" decoding="async" draggable="false">ウサギ</li><li style="--d:0.12s"><img src="img/c4-am-dog.webp" width="560" height="700" alt="アニマのイヌ" loading="lazy" decoding="async" draggable="false">イヌ</li><li style="--d:0.15s"><img src="img/c4-am-squirrel.webp" width="560" height="700" alt="アニマのリス" loading="lazy" decoding="async" draggable="false">リス</li><li style="--d:0.18s"><img src="img/c4-am-wolf.webp" width="560" height="700" alt="アニマのオオカミ" loading="lazy" decoding="async" draggable="false">オオカミ</li><li style="--d:0.21s"><img src="img/c4-am-deer.webp" width="560" height="700" alt="アニマのシカ" loading="lazy" decoding="async" draggable="false">シカ</li></ul></div>
+      <div class="tx"><h3><span class="nb">ピッタリの子を</span><br><span class="nb">あなたに。</span></h3></div>
+      <div class="pic" style="--g:rgba(255,236,214,.24)"><ul class="am-8"><li style="--d:0.00s"><img src="img/c10-am-redpanda.webp" width="440" height="440" alt="アニマのレッサーパンダ" loading="lazy" decoding="async" draggable="false">レッサーパンダ</li><li style="--d:0.03s"><img src="img/c10-am-cat.webp" width="440" height="440" alt="アニマのネコ" loading="lazy" decoding="async" draggable="false">ネコ</li><li style="--d:0.06s"><img src="img/c10-am-owl.webp" width="440" height="440" alt="アニマのフクロウ" loading="lazy" decoding="async" draggable="false">フクロウ</li><li style="--d:0.09s"><img src="img/c10-am-rabbit.webp" width="440" height="440" alt="アニマのウサギ" loading="lazy" decoding="async" draggable="false">ウサギ</li><li style="--d:0.12s"><img src="img/c10-am-dog.webp" width="440" height="440" alt="アニマのイヌ" loading="lazy" decoding="async" draggable="false">イヌ</li><li style="--d:0.15s"><img src="img/c10-am-squirrel.webp" width="440" height="440" alt="アニマのリス" loading="lazy" decoding="async" draggable="false">リス</li><li style="--d:0.18s"><img src="img/c10-am-wolf.webp" width="440" height="440" alt="アニマのオオカミ" loading="lazy" decoding="async" draggable="false">オオカミ</li><li style="--d:0.21s"><img src="img/c10-am-deer.webp" width="440" height="440" alt="アニマのシカ" loading="lazy" decoding="async" draggable="false">シカ</li></ul></div>
     </article>
     <article class="sl" data-t="5.6">
       <div class="tx"><h3><span class="nb">あなたの記録で、個性で、</span><br><span class="nb">姿が変わる。</span></h3></div>
       <div class="pic" style="--g:rgba(190,170,255,.28)"><div class="am-stage">
         <figure class="am-a am-arch"><div class="am-in"><img src="img/c4-am-hero.webp" width="820" height="1093" alt="はじめの姿のアニマ" loading="lazy" decoding="async" draggable="false"></div></figure>
-        <svg class="am-ar" viewBox="0 0 90 100" aria-hidden="true"><path pathLength="1" d="M46.500 22C62 20.500 68.500 23 67.500 34"/><path pathLength="1" d="M62.500 29.500L67.400 35L73 30.300"/></svg>
-        <figure class="am-b am-arch"><div class="am-in"><img class="am-halo" src="img/c4-am-halo.webp" width="410" height="546" alt="" loading="lazy" decoding="async" draggable="false"><img src="img/c4-am-q.webp" width="615" height="820" alt="黒いシルエットのアニマ。どんな姿になるかは、まだわからない" loading="lazy" decoding="async" draggable="false"><span class="am-q" aria-hidden="true">？</span></div></figure>
+        <figure class="am-b am-arch"><svg class="am-ar" viewBox="0 0 52 32" aria-hidden="true"><path pathLength="1" d="M4 6.500C28 3 47.500 7 46 29.500"/><path pathLength="1" d="M38 22L45.900 30L54.500 23"/></svg><div class="am-in"><img class="am-halo" src="img/c4-am-halo.webp" width="410" height="546" alt="" loading="lazy" decoding="async" draggable="false"><img src="img/c4-am-q.webp" width="615" height="820" alt="黒いシルエットのアニマ。どんな姿になるかは、まだわからない" loading="lazy" decoding="async" draggable="false"><span class="am-q" aria-hidden="true">？</span></div></figure>
       </div></div>
     </article>
     <article class="sl">
@@ -658,17 +650,15 @@ html:not(.js) .ctl { display: none; }
 
   /* ---------- 空 ---------- */
   var sky = $('#sky'), G = $$('.g', sky), N = G.length;
-  var TOP = ['#a1e7e0', '#abdff5', '#cfe7ec', '#6d7cb8', '#1e2157', '#141a49', '#0c133e', '#070c2c', '#050820', '#0c1437'].map(function (h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); });
-  var BAR = ['#a1e7e0', '#e3f4fb', '#dcecea', '#6d7cb8', '#1e2157', '#141a49', '#0c133e', '#070c2c', '#050820', '#0c1437'].map(function (h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); });
-  var BOT = ['#e6f6fb', '#f4fbfe', '#fbc39d', '#ffdc9c', '#a65a52', '#573f80', '#2a3672', '#1c2961', '#152050', '#25326a'].map(function (h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); });
+  /* 空は6枚だけ。章が変わったら、いまの空から次の空へ、まっすぐ1回だけ溶かす（動きはCSSに任せる） */
+  var TOP = ['#a1e7e0', '#abdff5', '#1e2157', '#0c133e', '#050820', '#0c1437'], BAR = ['#a1e7e0', '#e3f4fb', '#1e2157', '#0c133e', '#050820', '#0c1437'];
+  var SKY = { cl: [1, 1, 0, 0, 0, 0], sa: [0, 0, .5, 1, 1, .6], sb: [0, 0, 0, .85, 1, .4], sc: [0, 0, 0, .25, 1, .25], mw: [0, 0, 0, 0, 1, 0] };
   var q = function (c) { return $('.' + c, sky); };
   var dayC = q('cd1'), sa = q('sa'), sb = q('sb'), sc = q('sc'), mw = q('mw');
   var hd = $('#hd'), theme = $('meta[name=theme-color]');
-  var VW = 0, VH = 0, pos = [], P = -1, T = -1, A = 0, t0 = 0, an = 0, lastTop = '', cleared = {};
+  var VW = 0, VH = 0, pos = [], T = -1, tc = 0, cleared = {};
 
-  var show = function (e, o) { o = o < .004 ? 0 : o > .996 ? 1 : o; if (e._o === o) return; e._o = o; e.style.opacity = o.toFixed(3); e.style.visibility = o ? 'visible' : 'hidden'; };
-  var layer = function (e, o) { o = o < .004 ? 0 : o > .996 ? 1 : o; if (e._o === o) return; e._o = o; e.style.opacity = o.toFixed(3); e.style.display = o ? 'block' : 'none'; };
-  var at = function (p, t) { for (var i = 0; i < t.length; i += 2) if (p <= t[i]) { if (!i) return t[1]; var a = t[i - 2], k = (p - a) / (t[i] - a); return t[i - 1] + (t[i + 1] - t[i - 1]) * k; } return t[t.length - 1]; };
+  var show = function (e, o) { e.style.opacity = o; e.style.visibility = o ? 'visible' : 'hidden'; };
   var topOf = function (e) { var y = 0; while (e) { y += e.offsetTop; e = e.offsetParent; } return y; };
 
   function measure() {
@@ -677,33 +667,16 @@ html:not(.js) .ctl { display: none; }
     paint();
   }
 
-  /* 章に入ったら、空をいっきに変える（少しずつは変えない） */
-  var STEP = [1, 4, 6, 8, 9], FAST = 600;
   function paint() {
-    var y = Math.max(0, window.pageYOffset), t = 0;
-    for (var i = 0; i < 5; i++) if (y + VH * (T >= STEP[i] ? .8 : .7) >= pos[i]) t = STEP[i];
-    if (t === T) return;
-    var first = T < 0; T = t;
-    if (first || still) { cancelAnimationFrame(an); an = 0; return render(t); }
-    A = P; t0 = 0; if (!an) an = requestAnimationFrame(step);
-  }
-  function step(now) {
-    if (!t0) t0 = now; var k = Math.min(1, (now - t0) / FAST);
-    render(A + (T - A) * (1 - Math.pow(1 - k, 3)));
-    an = k < 1 ? requestAnimationFrame(step) : 0;
-  }
-  function render(p) {
-    var i, o = [1], solid = 0;
-    for (i = 1; i < N; i++) { o[i] = cl(p - i + 1, 0, 1); if (o[i] === 1) solid = i; }
-    P = p;
-    for (i = 0; i < N; i++) layer(G[i], i < solid ? 0 : o[i]);
-    show(dayC, at(p, [0, 1, 1, 1, 1.9, 0]));
-    show(sa, at(p, [3.35, 0, 4, .5, 5, .95, 6, 1, 8, 1, 9, .6])); show(sb, at(p, [4.1, 0, 5, .4, 6, .85, 7, 1, 8, 1, 9, .4])); show(sc, at(p, [5.6, 0, 6, .25, 7, .75, 8, 1, 9, .25]));
-    show(mw, at(p, [7.05, 0, 8, 1, 8.15, 1, 8.95, 0]));
-    if (p > 3.2 && !cleared.s) { cleared.s = 1; stars(); } if (p > 5.5 && !cleared.m) { cleared.m = 1; milky(); }
-    hd.classList.toggle('n', p > 2.78); R.classList.toggle('nt', p > 2.45);
-    var k = Math.min(N - 2, Math.floor(p)), f = p - k, mix = function (T) { return 'rgb(' + [0, 1, 2].map(function (j) { return Math.round((T[k][j] + (T[k + 1][j] - T[k][j]) * f) / 3) * 3; }).join(',') + ')'; }, s = mix(TOP);
-    if (s !== lastTop) { lastTop = s; theme.content = s; R.style.backgroundColor = mix(BAR); sky.style.setProperty('--st', s); hd.style.setProperty('--st', s); sky.style.setProperty('--sb', mix(BOT)); } /* iPhoneのSafariは、この色を上下のバーに塗る */
+    var y = Math.max(0, window.pageYOffset), t = 0, i;
+    for (i = 0; i < 5; i++) if (y + VH * (T > i ? .8 : .7) >= pos[i]) t = i + 1;
+    if (t === T) return; T = t;
+    for (i = 1; i < N; i++) G[i].style.opacity = i <= t ? 1 : 0;
+    show(dayC, SKY.cl[t]); show(sa, SKY.sa[t]); show(sb, SKY.sb[t]); show(sc, SKY.sc[t]); show(mw, SKY.mw[t]);
+    if (t > 1) setTimeout(function () { if (!cleared.s) { cleared.s = 1; stars(); } }, 600);
+    if (t > 2) setTimeout(function () { if (!cleared.m) { cleared.m = 1; milky(); } }, 650);
+    hd.classList.toggle('n', t > 1); R.classList.toggle('nt', t > 1); hd.style.setProperty('--st', TOP[t]);
+    clearTimeout(tc); tc = setTimeout(function () { theme.content = TOP[t]; }, 600); R.style.backgroundColor = BAR[t]; /* iPhoneのSafariは、この色を上下のバーに塗る */
   }
 
   /* 星 */
