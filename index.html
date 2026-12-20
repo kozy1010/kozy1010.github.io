@@ -89,25 +89,24 @@ a:active .lg-cap{transform:translateY(10px)}
 #rec .ctl, #rec .tx, #rec .hd { transition: color .25s; } .nt #rec .tx, .nt #rec .hd { color: var(--night); } .nt #rec .ctl { color: var(--night); --bt: rgba(255,255,255,.2); --tr: rgba(255,255,255,.32); --bh: rgba(255,255,255,.5); }
 @media (min-width: 900px) { #rec { margin-top: 20px; } #an, #am, #kokoro { margin-top: 150px; } }
 html:not(.js) #hd { position: absolute; }
+#rec, #an, #am, #kokoro, #end .safe, #support, #price { scroll-margin-top: 68px; }
+@media (min-width: 761px) { #rec, #an, #am, #kokoro, #end .safe, #support, #price { scroll-margin-top: 92px; } }
 html:not(.js) :is(#an,#am,#kokoro) { padding-top: 72px; }
 html:not(.js) #end { padding-bottom: 44px; }
 html:not(.js) :is(#an,#am,#kokoro,#end,#ft) { margin-top: 0; background: #141f50; }
 
 
 /* ---------- ヘッダー ---------- */
-#hd { position: fixed; z-index: 20; left: 0; right: 0; top: 0; padding-top: env(safe-area-inset-top); color: var(--day); transition: transform .45s var(--ease), color .5s; }
-#hd::before { content: ""; position: absolute; inset: 0; background: rgba(226,246,248,.97); opacity: 0; transition: opacity .35s, background-color .5s; }
+#hd { position: fixed; z-index: 20; left: 0; right: 0; top: 0; padding-top: env(safe-area-inset-top); color: var(--day); transition: color .5s; }
+#hd::before { content: ""; position: absolute; z-index: -1; inset: -140px 0 -20px; background: linear-gradient(var(--st,#a1e7e0) calc(100% - 34px), transparent); opacity: 0; transition: opacity .3s; pointer-events: none; }
 #hd.bar::before { opacity: 1; }
 #hd.n { color: var(--night); --lg-mint: #2cc9a8; }
-#hd.n::before { background: rgba(22,26,66,.97); }
-#hd.up { transform: translate3d(0,-110%,0); }
-#hd:focus-within { transform: none; }
 #hd .w { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 56px; }
 #hd .logo { --lg-h: 24px; flex: none; display: block; padding: 10px 0; text-decoration: none; }
 #hd nav { display: flex; gap: 30px; font-size: 13px; white-space: nowrap; }
 #hd nav a { text-decoration: none; padding: 12px 0; }
 #hd nav a:hover { text-decoration: underline; }
-@media (max-width: 760px) { #hd nav { font-size: 12px; } #hd nav .s { display: none; } }
+@media (max-width: 760px) { #hd nav { font-size: 12px; } #hd nav .s { display: none; } #hd nav { transition: opacity .3s, visibility .3s; } #hd.bar nav { opacity: 0; visibility: hidden; } }
 @media (max-width: 350px) { #hd .logo { --lg-h: 22px; } #hd nav { font-size: 12px; } }
 @media (min-width: 761px) { #hd .w { height: 64px; } #hd .logo { --lg-h: 27px; } }
 @media (min-width: 761px) and (max-width: 899px) { #hd nav { gap: 0 14px !important; } #hd nav a { font-size: 13px !important; margin-inline: 0 !important; } }
@@ -307,11 +306,11 @@ html:not(.js) .ctl { display: none; }
 #end .w { max-width: 1120px; }
 #end .g2 { display: grid; gap: 20px; grid-template-columns: minmax(0,1fr); }
 #end h2 { font-size: clamp(27px,8vw,32px); font-weight: 600; line-height: 1.28; letter-spacing: 0; text-align: center; }
-#end .safe { padding: 0 0 34px; text-align: center; }
-#end .key { display: block; width: 44px; height: 50px; margin: 0 auto 16px; color: #f3d391; }
-#end .wt { margin-top: 14px; font-size: 13px; line-height: 1.6; color: var(--night2); }
-#end .safe ul { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
-#end .safe li { padding: 7px 15px; border-radius: 99px; background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); font-size: 14px; line-height: 1.5; }
+#end .safe { margin-bottom: 14px; padding: 44px 26px 46px; border-radius: 34px; background: rgba(13,18,56,.62); border: 1px solid rgba(206,216,255,.14); text-align: center; }
+#end .key { display: block; width: 52px; height: 70px; margin: 0 auto 22px; }
+#end .safe p { max-width: 17.5em; margin: 20px auto 0; font-size: 18px; font-weight: 600; line-height: 1.62; color: #a9afd6; word-break: auto-phrase; text-wrap: balance; }
+@media (max-width: 420px) { #end .safe h2 { font-size: min(32px, calc((100vw - 96px) / 9.1)); } }
+#end .safe b { font-weight: 600; color: #fff; }
 #end a { color: #b9ecf2; }
 #end .box { background: rgba(13,18,56,.62); border: 1px solid rgba(206,216,255,.2); border-radius: 26px; padding: 4px 18px; }
 #end h3 { font-size: 17px; font-weight: 600; line-height: 1.5; }
@@ -342,8 +341,7 @@ html:not(.js) .ctl { display: none; }
 @media (min-width: 900px) {
   #end { padding-top: 150px; }
   #end .g2 { grid-template-columns: 1fr 1fr; gap: 28px 48px; align-items: start; }
-  #end .safe { grid-column: 1/3; } #end .safe { padding: 0 0 56px; } #end h2 { font-size: 48px; } #end .key { width: 60px; height: 68px; } #end h2 br:last-of-type { display: none; } #end .safe ul { margin-top: 28px; gap: 14px; }
-  #end .safe li { font-size: 17px; padding: 9px 22px; }
+  #end .safe { grid-column: 1/3; margin-bottom: 28px; padding: 76px 40px 80px; border-radius: 40px; } #end h2 { font-size: 48px; } #end .key { width: 68px; height: 92px; margin-bottom: 30px; } #end .safe p { max-width: 24em; margin-top: 28px; font-size: 24px; line-height: 1.55; }
   #end .box { padding: 12px 26px; } #end th { font-size: 16px; } #end td { font-size: 20px; }
 }
 
@@ -357,7 +355,6 @@ html:not(.js) .ctl { display: none; }
 #ft ul { margin: 12px 0 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 28px; font-size: 16px; }
 #ft li a { display: inline-block; padding: 8px 0; color: #c9f1f5; }
 #ft p { font-size: 13.5px; color: #d9ddf4; line-height: 1.7; }
-@media (max-width:899px) { #hd { position: absolute !important; } }
 /* 空はスクロールと同じだけ下へ動かす。固定の要素がないので、iPhoneのSafariのバーの後ろまで、いまの空が見える */
 @supports (animation-timeline: scroll()) {
   #skw { overflow: clip; }
@@ -366,6 +363,7 @@ html:not(.js) .ctl { display: none; }
   #sky .mw canvas { -webkit-mask-image: linear-gradient(transparent, #000 130px, #000 calc(100% - 110px), transparent); mask-image: linear-gradient(transparent, #000 130px, #000 calc(100% - 110px), transparent); }
   #sky::before { top: -1px; height: 20px; background: linear-gradient(var(--st,#a1e7e0), transparent); }
   #sky::after { bottom: -1px; height: 36px; background: linear-gradient(transparent, var(--sb,#e6f6fb)); }
+  @media (max-width: 899px) { .js #hd { position: absolute; animation: sk-go linear both; animation-timeline: scroll(root block); animation-range: 0px 30000px; } }
   @keyframes sk-go { from { transform: translate3d(0,0,0); } to { transform: translate3d(0,30000px,0); } }
 }
 </style>
@@ -534,10 +532,9 @@ html:not(.js) .ctl { display: none; }
 <section id="end">
   <div class="w g2">
     <div class="safe">
-      <svg class="key" viewBox="0 0 64 72" aria-hidden="true"><path d="M18 32V21a14 14 0 0 1 28 0v11" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><rect x="7" y="30" width="50" height="38" rx="11" fill="currentColor"/><circle cx="32" cy="46" r="5" fill="#141f50"/><path d="M32 47v9" stroke="#141f50" stroke-width="5" stroke-linecap="round"/></svg>
-      <h2><span class="nb">気持ちも、一言も、</span><br><span class="nb">iPhoneの外には</span><br><span class="nb">送られません。</span></h2>
-      <ul><li>会員登録なし</li><li>作り手のサーバーなし</li><li>記録を広告に使わない</li></ul>
-      <p class="wt"><span class="nb">あなたのApple Watchとの</span><span class="nb">やりとりは、のぞきます。</span></p>
+      <svg class="key" viewBox="0 0 92 124" aria-hidden="true"><path d="M23 48V31a23 23 0 0 1 46 0v17" fill="none" stroke="#fff" stroke-width="10"/><g transform="translate(1 38)"><rect y="9" width="90" height="77" rx="30" fill="#c43426"/><rect width="90" height="79" rx="30" fill="#f5523f"/><path fill="#fff" transform="translate(0 -2.500)" d="M13.2 34.8C14.3 38.6 15.3 42.3 16.3 46.1A8 8 0 1 0 31.3 40.6C29.6 37.1 28 33.6 26.4 30.1A7 7 0 0 0 13.2 34.8ZM35.1 29.2C35.8 33 36.5 36.7 37.1 40.4A8 8 0 1 0 52.5 36.2C51.2 32.7 49.9 29.1 48.6 25.6A7 7 0 0 0 35.1 29.2ZM61 30.7C61.4 34.9 61 38.4 60 41.5C59.1 44.6 57.5 47.1 55.4 49.4C53.2 51.6 50.4 53.6 46.7 55.2C43 56.7 38.5 57.8 33.2 58.3A8.8 8.8 0 1 0 36.1 75.5C42.4 73.9 48.1 72 53.2 69.5C58.3 67 62.8 64 66.5 60.2C70.2 56.4 73.2 52 75.2 47C77.3 42.1 78.5 36.6 79 30.7A9 9 0 1 0 61 30.7Z"/></g></svg>
+      <h2><span class="nb">あなたの気持ちは、</span><br><span class="nb">あなただけのもの。</span></h2>
+      <p><span class="nb">使うのは、</span><span class="nb"><b>iPhoneに内蔵されたAI</b>。</span><span class="nb">分析も、</span><span class="nb">これからの予想も、</span><span class="nb">iPhoneの中で</span><span class="nb">行います。</span><b><span class="nb">気持ちも一言も、</span><span class="nb">外部に送られることは</span><span class="nb">ありません。</span></b></p>
     </div>
     <div class="box price" id="price">
       <table>
@@ -570,7 +567,7 @@ html:not(.js) .ctl { display: none; }
     <li>新しいiPhoneの同じ画面で読み込む</li>
   </ol>
   <p>鍵付きのメモも移すときは、書き出す前に、同じ画面で本人の確認をしてください。</p>
-  <p>記録は作り手の手もとにありません。<strong>iPhoneをなくしたときに、こちらで元に戻すことは<span class="nb">できません。</span></strong>ときどき書き出しておくと<span class="nb">安心です。</span></p>
+  <p><strong>iPhoneをなくしたときに、こちらで元に戻すことは<span class="nb">できません。</span></strong>ときどき書き出しておくと<span class="nb">安心です。</span></p>
 </details>
 <details>
   <summary>Plusを解約する</summary>
@@ -706,7 +703,7 @@ html:not(.js) .ctl { display: none; }
     if (p > 3.2 && !cleared.s) { cleared.s = 1; stars(); } if (p > 5.5 && !cleared.m) { cleared.m = 1; milky(); }
     hd.classList.toggle('n', p > 2.78); R.classList.toggle('nt', p > 2.45);
     var k = Math.min(N - 2, Math.floor(p)), f = p - k, mix = function (T) { return 'rgb(' + [0, 1, 2].map(function (j) { return Math.round((T[k][j] + (T[k + 1][j] - T[k][j]) * f) / 3) * 3; }).join(',') + ')'; }, s = mix(TOP);
-    if (s !== lastTop) { lastTop = s; theme.content = s; R.style.backgroundColor = mix(BAR); sky.style.setProperty('--st', s); sky.style.setProperty('--sb', mix(BOT)); } /* iPhoneのSafariは、この色を上下のバーに塗る */
+    if (s !== lastTop) { lastTop = s; theme.content = s; R.style.backgroundColor = mix(BAR); sky.style.setProperty('--st', s); hd.style.setProperty('--st', s); sky.style.setProperty('--sb', mix(BOT)); } /* iPhoneのSafariは、この色を上下のバーに塗る */
   }
 
   /* 星 */
@@ -758,20 +755,15 @@ html:not(.js) .ctl { display: none; }
   /* 色の段をなくす、ごく細かいざらつき */
   (function () { var c = D.createElement('canvas'), x, im, i; c.width = c.height = 128; x = c.getContext('2d'); im = x.createImageData(128, 128); for (i = 0; i < 65536; i += 4) { im.data[i] = im.data[i + 1] = im.data[i + 2] = Math.random() < .5 ? 0 : 255; im.data[i + 3] = Math.random() * 4; } x.putImageData(im, 0, 0); q('grain').style.backgroundImage = 'url(' + c.toDataURL() + ')'; })();
 
-  /* ヘッダー：下へ読むあいだは隠れて、戻ると出る */
-  var ly = 0, acc = 0, tick = 0;
-  function head() {
-    var y = Math.max(0, window.pageYOffset), d = y - ly; ly = y;
-    if (y < 90) { hd.classList.remove('up', 'bar'); acc = 0; return; }
-    acc = d * acc < 0 ? d : acc + d;
-    if (acc > 14) hd.classList.add('up'); else if (acc < -40) { hd.classList.remove('up'); hd.classList.add('bar'); }
-  }
+  /* ヘッダー：ロゴは、いつも左上に残る */
+  var tick = 0;
+  function head() { hd.classList.toggle('bar', window.pageYOffset > 30); }
   window.addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(function () { tick = 0; paint(); head(); }); }, { passive: true });
   var lw = 0, rz = 0, again = function () { clearTimeout(rz); rz = setTimeout(function () { var nw = window.innerWidth !== lw || sky.offsetHeight !== VH; lw = window.innerWidth; measure(); if (nw) { if (cleared.s) stars(); if (cleared.m) milky(); } }, 120); };
   var resize = function () { if (window.innerWidth !== lw || sky.offsetHeight !== VH) again(); };
   window.addEventListener('resize', resize); window.addEventListener('load', again); D.addEventListener('toggle', again, true);
   if ('ResizeObserver' in window) new ResizeObserver(again).observe($('main'));
-  lw = window.innerWidth; measure();
+  lw = window.innerWidth; measure(); head();
   /* 夜の空は、ひまなときに先に描いておく */
   var ready = function () { var go = function () { if (!cleared.s) { cleared.s = 1; stars(); } setTimeout(function () { if (!cleared.m) { cleared.m = 1; milky(); } }, 250); }; window.requestIdleCallback ? requestIdleCallback(go, { timeout: 3000 }) : setTimeout(go, 900); };
   if (D.readyState === 'complete') ready(); else window.addEventListener('load', ready);
