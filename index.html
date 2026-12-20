@@ -83,10 +83,10 @@ a:active .lg-cap{transform:translateY(10px)}
 
 /* 章と章のあいだ */
 #rec { margin-top: 6px; }
-#an { margin-top: 22svh; }
+#an { margin-top: 7svh; }
 #am { margin-top: 5svh; }
 #kokoro { margin-top: 5svh; }
-#rec .ctl, #rec .tx, #rec .hd { transition: color .4s; } .nt #rec .tx, .nt #rec .hd { color: var(--night); } .nt #rec .ctl { color: var(--night); --bt: rgba(255,255,255,.2); --tr: rgba(255,255,255,.32); --bh: rgba(255,255,255,.5); }
+#rec .ctl, #rec .tx, #rec .hd { transition: color .25s; } .nt #rec .tx, .nt #rec .hd { color: var(--night); } .nt #rec .ctl { color: var(--night); --bt: rgba(255,255,255,.2); --tr: rgba(255,255,255,.32); --bh: rgba(255,255,255,.5); }
 @media (min-width: 900px) { #rec { margin-top: -44px; } }
 html:not(.js) #hd { position: absolute; }
 html:not(.js) :is(#an,#am,#kokoro,#end,#ft) { margin-top: 0; background: #141f50; }
@@ -129,10 +129,10 @@ html:not(.js) :is(#an,#am,#kokoro,#end,#ft) { margin-top: 0; background: #141f50
 }
 
 /* ---------- スライドショー（4つの章で同じもの） ---------- */
-.show { --mx: 520px; --cw: calc(100vw - 42px); --h: clamp(590px,100svh,740px); --ov: 0px; --tx: calc(clamp(25px,7.6vw,34px)*2.72 + clamp(15px,4.1vw,18px)*1.6 + 8px); --ph: calc(var(--h) - 120px - var(--ov) - var(--tx)); position: relative; z-index: 3; height: var(--h); padding: 12px 0 8px; display: flex; flex-direction: column; overflow-x: clip; }
+.show { --mx: 520px; --cw: calc(100vw - 42px); --h: clamp(590px,100svh,740px); --fs: clamp(25px,7.6vw,34px); --tx: calc(var(--fs)*2.72 + 8px); --ph: calc(var(--h) - 146px - var(--tx)); position: relative; z-index: 3; height: var(--h); padding: 12px 0 8px; display: flex; flex-direction: column; overflow-x: clip; }
 .show .hd { text-align: center; padding: 0 12px 8px; }
-.show h2 { display: inline-flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 500; line-height: 32px; letter-spacing: .1em; }
-.show .ov { font-size: clamp(13.5px,4.2vw,19px); line-height: 24px; white-space: nowrap; }
+.show h2 { display: inline-flex; align-items: center; gap: 10px; font-size: clamp(38px,11.4vw,46px); font-weight: 600; line-height: 58px; letter-spacing: .06em; white-space: nowrap; }
+#kokoro h2 { font-size: clamp(30px,9.2vw,42px); letter-spacing: .02em; }
 .plus { letter-spacing: .04em; }
 .row { flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; transition: opacity .3s; margin-bottom: -48px; padding-bottom: 48px; }
 .row::before, .row::after { content: ""; flex: 0 0 5%; }
@@ -145,13 +145,13 @@ html:not(.js) :is(#an,#am,#kokoro,#end,#ft) { margin-top: 0; background: #141f50
 .sl { position: relative; flex: 0 0 90%; min-width: 0; scroll-snap-align: center; scroll-snap-stop: always; display: flex; flex-direction: column; align-items: center; }
 .sl .tx { width: 100%; margin: 0 -5.5%; width: 111%; padding: 2px 14px 0; text-align: center; }
 .sl .tx .nb { white-space: nowrap; }
-.sl h3 { font-size: clamp(25px,7.6vw,34px); font-weight: 500; line-height: 1.36; letter-spacing: .02em; }
-.sl .tx p { margin-top: 6px; font-size: clamp(15px,4.1vw,18px); line-height: 1.6; }
-.sl .tx .plus { margin-right: 8px; font-size: 13px; }
+.sl h3 { font-size: var(--fs); font-weight: 500; line-height: 1.36; letter-spacing: .02em; }
+
+.sl .tx .plus { margin-left: 4px; font-size: 13px; }
 .pic { position: relative; flex: 1; min-height: 0; width: 100%; display: grid; place-content: center; justify-items: center; padding: 8px 0 4px; }
 .pic::before { content: ""; position: absolute; z-index: 0; left: 50%; top: 50%; width: min(100%,820px); height: 100%; transform: translate(-50%,-50%); background: radial-gradient(closest-side,var(--g,transparent),transparent); }
 .pic img, .pic video { -webkit-user-drag: none; max-width: none; }
-.pic small { position: relative; z-index: 1; margin-top: 14px; font-size: 13.5px; line-height: 1.6; text-align: center; }
+
 .cd { position: relative; z-index: 1; width: var(--w); --w: min(var(--cw),var(--mx),calc(var(--ph)*var(--r))); border-radius: 7.4%/9%; }
 .cd::before { content: ""; position: absolute; z-index: -1; inset: 3% 2% 1%; border-radius: 60px; box-shadow: 0 22px 46px rgba(8,8,40,.42),0 6px 20px rgba(8,8,40,.28); }
 #rec .cd::before { box-shadow: 0 22px 44px rgba(22,72,92,.36),0 4px 16px rgba(22,72,92,.2); }
@@ -182,29 +182,28 @@ html:not(.js) .ctl { display: none; }
 .wait .segs .is i { animation-play-state: paused !important; }
 @keyframes seg { from { transform: translateX(-101%); } to { transform: none; } }
 .ngt { color: var(--night); --bt: rgba(255,255,255,.18); --tr: rgba(255,255,255,.32); }
-.js .show > * { transition: opacity .6s var(--ease); }
+.js .show > * { transition: opacity .35s var(--ease); }
+.js:not(.nt) #an > * { opacity: 0; } /* 空がまだ明るいあいだは、文字を出さない */
 .js .show:not(.shown) > * { opacity: 0; }
 
 @media (max-width: 350px) { .show { --cw: calc(100vw - 34px); } }
 @media (min-width: 600px) and (max-width: 899px) and (min-height: 900px) {
-  .show { --h: min(92svh,960px); --mx: 620px; --tx: 178px; }
-  .show h2 { font-size: 27px; line-height: 40px; } .show .hd { padding-bottom: 16px; } .show .ov { font-size: 20px; line-height: 32px; }
-  .sl h3 { font-size: 42px; } .sl .tx p { margin-top: 10px; font-size: 20px; }
-  #rec .ls { --w: min(var(--cw),var(--mx),calc((var(--ph) - 136px)*1.22)); } #rec .word { --w: min(calc(100vw - 60px),590px,calc((var(--ph) - 136px)*1.16)); }
+  .show { --h: min(92svh,960px); --mx: 620px; --fs: 40px; --tx: 118px; --ph: calc(var(--h) - 158px - var(--tx)); }
+  .show h2, #kokoro h2 { font-size: 52px; line-height: 66px; } .show .hd { padding-bottom: 12px; }
   
 }
 @media (min-width: 900px) {
-  .show { --h: clamp(620px,100svh,860px); --ph: calc(var(--h) - 172px); --mx: min(600px,calc((100vw - 96px)*.545)); padding: 28px 0 14px; }
+  .show { --h: clamp(620px,100svh,860px); --fs: clamp(34px,3.6vw,46px); --ph: calc(var(--h) - 204px); --mx: min(600px,calc((100vw - 96px)*.545)); padding: 28px 0 14px; }
   .show .hd { width: 100%; max-width: 1168px; margin: 0 auto; padding: 0 24px; text-align: left; display: flex; align-items: baseline; gap: 28px; }
-  .show h2 { font-size: 30px; line-height: 44px; } .show .ov { font-size: 24px; line-height: 44px; }
+  .show h2, #kokoro h2 { font-size: 58px; line-height: 76px; }
   .row { margin-bottom: -60px; padding-bottom: 60px; } .row::before, .row::after { display: none; } .sl { flex-basis: 100%; }
   .sl { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); align-items: center; column-gap: 48px; padding: 0 max(24px,calc((100% - 1120px)/2)); }
   .sl .tx { text-align: left; margin: 0; width: auto; padding: 0; }
-  .sl h3 { font-size: clamp(34px,3.6vw,46px); line-height: 1.42; }
-  .sl .tx p { margin-top: 18px; font-size: 20px; line-height: 1.8; }
+  .sl h3 { line-height: 1.42; }
+  
   .sl .tx .plus { font-size: 14px; }
   .pic { height: 100%; }
-  .pic small { font-size: 15px; }
+  
   .ctl { height: 60px; padding: 0 24px; gap: 14px; }
   .ctl .pp, .ctl .ar { width: 48px; height: 48px; } .ctl .pp span, .ctl .ar span { width: 44px; height: 44px; }
   .ctl .ar { display: grid; } .ctl button:hover span { background: var(--tr,rgba(35,71,79,.22)); } .segs button:hover span { background: var(--bh,rgba(35,71,79,.4)); }
@@ -218,9 +217,6 @@ html:not(.js) .ctl { display: none; }
 .two .cd2 { --w: min(var(--cw),var(--mx),calc(var(--ph)*.875)); }
 #rec .toast { margin-top: -26px; z-index: 2; --w: min(calc(100vw - 44px),calc(var(--mx)*.9),calc(var(--ph)*.8)); }
 #rec .toast::before { inset: 6% 3% 2%; }
-#rec .word { margin: 0 0 12px; z-index: 2; --w: min(calc(100vw - 34px),calc(var(--mx)*.94),calc((var(--ph) - 92px)*1.18)); transform: rotate(-1.4deg); }
-#rec .ls { --w: min(var(--cw),var(--mx),calc((var(--ph) - 92px)*1.227)); }
-.cd i.hl { display: block; background: rgba(255,206,92,.2); border-radius: 9px; box-shadow: 0 0 0 1.5px rgba(255,214,120,.85),0 0 22px 3px rgba(255,200,90,.3); opacity: 0; transform: none !important; }
 .wts { position: relative; z-index: 1; width: min(calc(100vw - 24px),calc(var(--ph)*.94),var(--mx),560px); aspect-ratio: 366/392; }
 .wa { position: absolute; width: 49%; }
 .wa.x { left: 0; top: 7%; } .wa.y { right: 0; top: 25%; }
@@ -235,13 +231,11 @@ html:not(.js) .ctl { display: none; }
 .stk .cd { --w: min(var(--cw),var(--mx),calc((var(--ph) - 14px)*var(--k))); }
 #an .ai { --w: min(var(--cw),var(--mx),calc((var(--ph) - 150px)*1.697)); }
 .ask { position: relative; z-index: 2; width: min(70vw,310px); justify-self: end; margin: 0 0 14px; filter: drop-shadow(0 10px 22px rgba(8,8,40,.45)); }
-#an { --ov: 24px; }
-#an { --more: 128px; height: calc(var(--h) + var(--more)); }
-#an .more { flex: none; height: var(--more); padding: 14px 16px 0; text-align: center; }
-#an .more p { font-size: 16px; line-height: 1.6; }
-#an .more ul { list-style: none; margin: 8px auto 0; padding: 0; max-width: 340px; display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
-#an .more li { font-size: 14px; line-height: 1; padding: 8px 13px; border-radius: 99px; background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
-@media (min-width: 761px) { #an { --more: 104px; } #an .more p { font-size: 18px; } #an .more ul { max-width: none; gap: 9px; } #an .more li { font-size: 15px; padding: 9px 16px; } }
+#an { --fs: clamp(22px,6.5vw,29px); --tx: calc(var(--fs)*1.36 + 8px); --more: 62px; height: calc(var(--h) + var(--more)); }
+@media (max-width: 350px) { #an .tx .plus { font-size: 11px; padding: 2px 8px; margin-left: 0; } }
+#an .more { flex: none; height: var(--more); padding: 8px 16px 0; text-align: center; font-size: 17px; line-height: 1.6; }
+@media (min-width: 600px) { #an { --fs: 36px; } #an .more { font-size: 20px; } }
+@media (min-width: 900px) { #an { --fs: clamp(28px,2.9vw,38px); } #an .tx .plus { margin-left: 0; } }
 @media (min-width: 900px) { .stk { gap: 12px; } }
 
 /* ---------- アニマ ---------- */
@@ -257,7 +251,6 @@ html:not(.js) .ctl { display: none; }
 .am-stage > * { position: absolute; }
 .am-a { left: 0; top: 0; width: 43%; }
 .am-b { right: 0; bottom: 0; width: 52.5%; }
-.am-why { left: 47%; top: 5%; display: grid; gap: 2px; font-size: clamp(16px,4.4vw,23px); line-height: 1.5; white-space: nowrap; }
 .am-ar { left: 0; top: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: #ffd995; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .am-ar path { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .42s cubic-bezier(.4,.1,.3,1) .05s; }
 .am-ar path + path { transition: stroke-dashoffset .16s ease-out .42s,opacity .05s .42s; }
@@ -269,7 +262,6 @@ html:not(.js) .ctl { display: none; }
   .am-8 { --c: min(138px,calc((var(--mx) - 48px)/4),calc((var(--ph) - 90px)/3.1)); width: calc(var(--c)*4 + 48px); gap: 22px 0; }
   .am-8 li { width: 25%; font-size: 17px; line-height: 26px; }
   .am-8 img, .am-8 li:nth-child(-n+4):not(:first-child) img { height: calc(var(--c)*1.52); border-radius: 50% 50% 20px 20px/33% 33% 20px 20px; border-width: 4px; object-position: 50% 60%; margin-bottom: 6px; }
-  .tx.s8 h3 { font-size: clamp(29px,3.12vw,40px); }
 }
 
 /* ---------- こころをのぞく ---------- */
@@ -297,7 +289,6 @@ html:not(.js) .ctl { display: none; }
   .js #rec .toast, .js .wa, .js .lk, .js .am-8 li { transition: transform .6s cubic-bezier(.2,1.2,.4,1) var(--d,.1s),opacity .4s ease var(--d,.1s); }
   .js #rec .sl:not(.seen) .toast { transform: translateY(34px) scale(.94); opacity: 0; }
   .js #rec .seen .toast { transition-delay: .3s; transition-duration: .45s; }
-  .cur .hl { animation: hl 2.6s ease-out .35s both; }
   .js .sl:not(.seen) .wa { transform: translateY(26px); } .js .wa.y { --d: .18s; }
   .js .sl:not(.seen) .am-8 li { transform: scale(.84); opacity: .35; }
   .js .sl:not(.seen) .am-ar path { stroke-dashoffset: 1; } .js .sl:not(.seen) .am-ar path + path { opacity: 0; }
@@ -313,9 +304,8 @@ html:not(.js) .ctl { display: none; }
   .cur .me-btn b:nth-child(1) { background: rgba(255,255,255,.5); animation: me-press .7s ease-out .95s both; }
   .cur .me-btn b:nth-child(2) { box-shadow: 0 0 0 2px rgba(255,240,205,.95),0 0 22px rgba(255,225,160,.8); animation: me-ring 1.2s cubic-bezier(.2,.7,.2,1) 1.1s both; }
 }
-@media (prefers-reduced-motion: reduce) { .ctl .pp { display: none; } .js .cd i { transition: none; } .cd i:not(.hl) { display: none !important; } .am-ar path, .am-q, .am-halo { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ctl .pp { display: none; } .js .cd i { transition: none; } .cd i { display: none !important; } .am-ar path, .am-q, .am-halo { transition: none; } }
 @keyframes rec-tap { 0% { opacity: 0; transform: scale(1.25); } 26% { opacity: 1; transform: scale(.62); } 44% { opacity: .9; transform: scale(.7); } 100% { opacity: 0; transform: scale(1.45); } }
-@keyframes hl { 0% { opacity: 0; } 18%,55% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes ko-glint { 0% { opacity: 0; transform: scale(.3); } 35% { opacity: 1; transform: scale(1.15); } 100% { opacity: 0; transform: scale(.8); } }
 @keyframes ko-keep { 0%,100% { opacity: 0; transform: scale(.7); } 40%,60% { opacity: .85; transform: scale(1.25); } }
 @keyframes ers { from { transform: scaleX(0); } to { transform: none; } }
@@ -326,8 +316,12 @@ html:not(.js) .ctl { display: none; }
 #end { color: var(--night); padding: 24px 0 0; }
 #end .w { max-width: 1120px; }
 #end .g2 { display: grid; gap: 20px; grid-template-columns: minmax(0,1fr); }
-#end h2 { font-size: clamp(23px,7.4vw,42px); line-height: 1.42; text-align: center; }
-#end .fact { margin-top: 12px; font-size: 15px; line-height: 1.7; text-align: center; color: #e3e6f7; }
+#end h2 { font-size: clamp(25px,8.5vw,60px); font-weight: 600; line-height: 1.4; text-align: center; }
+#end .safe { padding: 26px 0 34px; text-align: center; }
+#end .key { display: block; width: 58px; height: 65px; margin: 0 auto 18px; color: #f3d391; }
+#end .wt { margin-top: 14px; font-size: 13px; line-height: 1.6; color: var(--night2); }
+#end .safe ul { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
+#end .safe li { padding: 9px 17px; border-radius: 99px; background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); font-size: 15.5px; line-height: 1.5; }
 #end a { color: #b9ecf2; }
 #end .box { background: rgba(13,18,56,.62); border: 1px solid rgba(206,216,255,.2); border-radius: 26px; padding: 4px 18px; }
 #end h3 { font-size: 19px; font-weight: 500; line-height: 1.5; }
@@ -358,8 +352,8 @@ html:not(.js) .ctl { display: none; }
 @media (min-width: 900px) {
   #end { padding-top: 44px; }
   #end .g2 { grid-template-columns: 1fr 1fr; gap: 28px 48px; align-items: start; }
-  #end .safe { grid-column: 1/3; } #end h2 br { display: none; }
-  #end .fact { font-size: 17px; }
+  #end .safe { grid-column: 1/3; } #end .safe { padding: 40px 0 56px; } #end .key { width: 76px; height: 86px; } #end h2 br:last-of-type { display: none; } #end .safe ul { margin-top: 28px; gap: 14px; }
+  #end .safe li { font-size: 18px; padding: 11px 24px; }
   #end .box { padding: 12px 26px; } #end th { font-size: 16px; } #end td { font-size: 20px; }
 }
 
@@ -434,7 +428,7 @@ html:not(.js) .ctl { display: none; }
     <div>
       <p class="ey" lang="en">Pochit Days</p>
       <h1><span class="nb">気持ちを、</span><br><span class="nb">1時間ごとに。</span></h1>
-      <p class="lead"><span class="nb">iPhoneとApple Watchで記録して、</span><span class="nb">ふりかえるアプリです。</span></p>
+      <p class="lead"><span class="nb">気持ちを記録して、</span><span class="nb">ふりかえるアプリ。</span></p>
       <p class="soon">App Storeで近日公開</p>
     </div>
     <div class="pn"><video src="img/now.mp4" poster="img/now-poster.webp" width="620" height="1346" muted loop playsinline preload="metadata" aria-label="ポチッとデイズの「いま」の画面。草原に座るレッサーパンダと、「感情を記録する」「予定を記録する」のボタン"></video></div>
@@ -446,19 +440,19 @@ html:not(.js) .ctl { display: none; }
   <div class="hd"><h2 id="rec-h">記録</h2></div>
   <div class="row" tabindex="0" role="group" aria-label="記録のスライド">
     <article class="sl">
-      <div class="tx"><h3><span class="nb">ポチッ、と</span><br><span class="nb">1タップ。</span></h3><p><span class="nb">いまの気持ちを、</span><span class="nb">8つからひとつ。</span></p></div>
+      <div class="tx"><h3><span class="nb">ポチッと</span><br><span class="nb">1タップ。</span></h3></div>
       <div class="pic"><figure class="cd" style="--r:1.013"><img src="img/c65-capture.webp" width="1172" height="1157" alt="気持ちを選ぶ画面。イライラ、ふあん、ふつう、わくわく、かなしい、つかれた、おだやか、うれしいの8つ" loading="lazy" decoding="async" draggable="false"><b class="tap" style="left:62.08%;top:84.23%"></b></figure></div>
     </article>
     <article class="sl">
-      <div class="tx"><h3><span class="nb">誰と、</span><span class="nb">何してたも</span><br><span class="nb">1タップ。</span></h3><p><span class="nb">選ぶだけで、</span><span class="nb">残ります。</span></p></div>
+      <div class="tx"><h3><span class="nb">誰と・何してたも</span><br><span class="nb">1タップ。</span></h3></div>
       <div class="pic"><div class="two"><figure class="cd cd2" style="--r:1.231"><img src="img/c65-who.webp" width="1172" height="952" alt="「誰と？」を選ぶ画面。ひとり、家族、同僚、みさき、上司、鈴木さん、けんた" loading="lazy" decoding="async" draggable="false"><b class="tap" style="left:13.24%;top:46.65%"></b></figure><figure class="cd toast" style="--r:2.830"><img src="img/card-done.webp" width="1180" height="417" alt="14時、残しました。おだやか・ひとりで・家事" loading="lazy" decoding="async" draggable="false"></figure></div></div>
     </article>
     <article class="sl">
-      <div class="tx"><h3><span class="nb">一言そえれば、</span><br><span class="nb">日記になる。</span></h3><p><span class="nb">40文字までの、</span><span class="nb">短い言葉で。</span></p></div>
-      <div class="pic"><div class="two"><figure class="cd word" style="--r:4.800"><img src="img/c4-word.webp" width="1248" height="260" alt="一言を書くところ。「けんたとランチ。また行きたい店」15/40" loading="lazy" decoding="async" draggable="false"></figure><figure class="cd ls" style="--r:1.219"><img src="img/c65-daylist.webp" width="1168" height="958" alt="その日の記録の一覧。11:07 つかれた「打ち合わせが長かった」、12:05 うれしい「けんたとランチ。また行きたい店」、13:12 おだやか「午後は落ち着いて進められた」" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:35.21%;top:55.32%;width:55.89%;height:7.76%"></i><i class="hl" style="left:32.95%;top:54.71%;width:65.34%;height:8.78%"></i></figure></div></div>
+      <div class="tx"><h3><span class="nb">一言そえれば、</span><br><span class="nb">日記になる。</span></h3></div>
+      <div class="pic"><figure class="cd" style="--r:1.008"><img src="img/c7-diary.webp" width="1200" height="1191" alt="「日記を見る」のマップ。12月16日、12時27分。わくわく、カフェ、けんたと食事。一言「けんたとランチ。また行きたい店」" loading="lazy" decoding="async" draggable="false"></figure></div>
     </article>
     <article class="sl">
-      <div class="tx"><h3><span class="nb">通知からも、</span><br><span class="nb">Apple Watchからも。</span></h3><p><span class="nb">アプリを</span><span class="nb">ひらかなくても、</span><span class="nb">記録できます。</span></p></div>
+      <div class="tx"><h3><span class="nb">通知からも、</span><br><span class="nb">Apple Watchからも。</span></h3></div>
       <div class="pic"><div class="wts"><div class="wa x"><div><div><img src="img/watch-1.jpg" width="300" height="367" alt="Apple Watchで気持ちを選ぶ画面" loading="lazy" decoding="async" draggable="false"></div></div></div><div class="wa y"><div><div><img src="img/watch-2.jpg" width="300" height="367" alt="Apple Watchで「うれしい」を残した画面" loading="lazy" decoding="async" draggable="false"></div></div></div></div></div>
     </article>
   </div>
@@ -466,53 +460,52 @@ html:not(.js) .ctl { display: none; }
 </section>
 
 <section id="an" class="show ngt" role="group" aria-roledescription="スライドショー" aria-labelledby="an-h">
-  <div class="hd"><h2 id="an-h">分析</h2><p class="ov">自分の気持ちから、こんなに見えてくる。</p></div>
+  <div class="hd"><h2 id="an-h">分析</h2></div>
   <div class="row" tabindex="0" role="group" aria-label="分析のスライド">
     <article class="sl">
-      <div class="tx"><h3><span class="nb">1週間の、</span><br><span class="nb">気分の波。</span></h3><p><span class="nb">この週は、</span><span class="nb">日曜の夕方が</span><span class="nb">いちばん高め。</span></p></div>
+      <div class="tx"><h3>1週間の気分の波</h3></div>
       <div class="pic" style="--g:rgba(255,170,140,.26)"><figure class="cd" style="--r:1.317"><img src="img/c64-wave.webp" width="1168" height="887" alt="1週間の気分の波。いちばん高めは日曜の夕方、家族と遊び。いちばん低めは月曜の夕方、ひとりで仕事（推定）。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:11.65%;top:28.07%;width:86.13%;height:55.47%"></i></figure></div>
     </article>
     <article class="sl">
-      <div class="tx"><h3><span class="nb">ふたつを、</span><br><span class="nb">掛け合わせる。</span></h3><p><span class="plus">Plus</span><span class="nb">家事は、</span><span class="nb">晴れなら高め、</span><span class="nb">雨なら低め。</span></p></div>
+      <div class="tx"><h3><span class="nb">テーマを掛け合わせる</span> <span class="plus">Plus</span></h3></div>
       <div class="pic" style="--g:rgba(255,130,100,.28)"><figure class="cd" style="--r:0.968"><img src="img/c64-cross.webp" width="1168" height="1206" alt="掛け合わせ。何してた×天気。家事は、晴れやくもりなら高め、雨や雪なら低め。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:14.55%;top:33.83%;width:83.04%;height:56.05%"></i></figure></div>
     </article>
     <article class="sl">
-      <div class="tx"><h3><span class="nb">よく眠った次の日は、</span><br><span class="nb">高め。</span></h3><p><span class="nb">ヘルスケアを</span><span class="nb">許可したとき。</span></p></div>
+      <div class="tx"><h3>睡眠と気分</h3></div>
       <div class="pic" style="--g:rgba(140,120,255,.38)"><div class="stk" style="--k:0.8151"><figure class="cd s1" style="--r:1.381"><img src="img/c6-sleepch.webp" width="1168" height="846" alt="この2週間の睡眠。長く眠った日ほど、次の日の気分は高めが多い。" loading="lazy" decoding="async" draggable="false"></figure><figure class="cd s2" style="--r:1.990"><img src="img/c64-sleep.webp" width="1168" height="587" alt="睡眠と、次の日の気分。長く眠った次の日は高め、短かった次の日は低め。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:64.90%;top:34.58%;width:32.88%;height:25.55%"></i><i class="l" style="left:43.84%;top:65.24%;width:20.55%;height:25.89%;--d:0.10s"></i></figure></div></div>
     </article>
     <article class="sl">
-      <div class="tx"><h3><span class="nb">スマホが長い日は、</span><br><span class="nb">低め。</span></h3><p><span class="nb">スクリーンタイムを</span><span class="nb">許可したとき。</span></p></div>
+      <div class="tx"><h3>スマホと気分</h3></div>
       <div class="pic" style="--g:rgba(90,200,170,.26)"><figure class="cd" style="--r:1.389"><img src="img/c64-smart2w.webp" width="1168" height="841" alt="この2週間のスマホの時間と、その日の気分。長く使った日は低め、短く使った日は高めが多い。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:15.58%;top:27.48%;width:82.26%;height:58.51%"></i></figure></div>
     </article>
     <article class="sl">
-      <div class="tx"><h3><span class="nb">気になったら、</span><br><span class="nb">AIに聞く。</span></h3><p><span class="nb">iPhoneの中で、</span><span class="nb">答えます。</span></p></div>
-      <div class="pic" style="--g:rgba(100,210,200,.26)"><img class="ask" src="img/c4-ask.webp" width="341" height="87" alt="質問「睡眠と関係ある？」" loading="lazy" decoding="async" draggable="false"><figure class="cd ai" style="--r:1.697"><img src="img/c6-ai.webp" width="1200" height="707" alt="答え。睡眠が短めの次の日は、気分が低めのことが多いです。いっしょに起きやすいだけで、理由とは限りません。記録はこのiPhoneから出ません。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:2.2%;top:24.6%;width:94.6%;height:5.4%"></i><i class="r" style="left:2.2%;top:38.2%;width:94.6%;height:5.4%;--d:0.10s"></i></figure><small><span class="nb">Apple Intelligenceがオンの、<wbr>対応iPhoneで。</span><span class="nb">一部はPlus。</span></small></div>
+      <div class="tx"><h3>AIに聞く</h3></div>
+      <div class="pic" style="--g:rgba(100,210,200,.26)"><img class="ask" src="img/c4-ask.webp" width="341" height="87" alt="質問「睡眠と関係ある？」" loading="lazy" decoding="async" draggable="false"><figure class="cd ai" style="--r:1.697"><img src="img/c6-ai.webp" width="1200" height="707" alt="答え。睡眠が短めの次の日は、気分が低めのことが多いです。いっしょに起きやすいだけで、理由とは限りません。記録はこのiPhoneから出ません。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:2.2%;top:24.6%;width:94.6%;height:5.4%"></i><i class="r" style="left:2.2%;top:38.2%;width:94.6%;height:5.4%;--d:0.10s"></i></figure></div>
     </article>
     <article class="sl">
-      <div class="tx"><h3><span class="nb">これからの予定に、</span><br><span class="nb">気分の予想。</span></h3><p><span class="nb">カレンダーをつないだとき。</span></p></div>
+      <div class="tx"><h3>予定の気分を予想</h3></div>
       <div class="pic" style="--g:rgba(110,160,255,.28)"><figure class="cd" style="--r:1.102"><img src="img/c65-plan.webp" width="1168" height="1060" alt="12月22日の予想。気分の流れのグラフと、定例ミーティングの気持ち。予定中しんどめ、予定後ごきげん寄り。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:17.30%;top:24.93%;width:81.16%;height:32.27%"></i></figure></div>
     </article>
   </div>
   <div class="ctl"></div>
-  <div class="more"><p>ほかにも、たくさん分析できます。</p><ul><li>誰と</li><li>何してた</li><li>場所</li><li>天気</li><li>時間帯</li><li>曜日</li><li>歩数</li><li>気温</li></ul></div>
+  <p class="more">ほかにも、たくさん分析できます。</p>
 </section>
 
 <section id="am" class="show ngt" role="group" aria-roledescription="スライドショー" aria-labelledby="am-h">
   <div class="hd"><h2 id="am-h">アニマ</h2></div>
   <div class="row" tabindex="0" role="group" aria-label="アニマのスライド">
     <article class="sl">
-      <div class="tx"><h3><span class="nb">あなたのそばに、</span><br><span class="nb">アニマ。</span></h3><p><span class="nb">アプリをひらくと、</span><span class="nb">いつもここに。</span></p></div>
+      <div class="tx"><h3><span class="nb">あなたのそばに、</span><br><span class="nb">アニマ。</span></h3></div>
       <div class="pic" style="--g:rgba(255,236,214,.3)"><figure class="am-hero am-arch"><div class="am-in"><img src="img/c4-am-hero.webp" width="820" height="1093" alt="草の丘にすわって空を見上げる、レッサーパンダのアニマ" loading="lazy" decoding="async" draggable="false"></div></figure></div>
     </article>
     <article class="sl">
-      <div class="tx s8"><h3><span class="nb">6つの質問で、</span><span class="nb">8種類から</span><br><span class="nb">あなたの子に会う。</span></h3><p><span class="nb">どの子に会うかは、</span><span class="nb">おたのしみ。</span></p></div>
+      <div class="tx"><h3><span class="nb">8種類から、</span><br><span class="nb">あなたの子に会う。</span></h3></div>
       <div class="pic" style="--g:rgba(255,236,214,.24)"><ul class="am-8"><li style="--d:0.00s"><img src="img/c4-am-redpanda.webp" width="560" height="700" alt="アニマのレッサーパンダ" loading="lazy" decoding="async" draggable="false">レッサーパンダ</li><li style="--d:0.03s"><img src="img/c4-am-cat.webp" width="560" height="700" alt="アニマのネコ" loading="lazy" decoding="async" draggable="false">ネコ</li><li style="--d:0.06s"><img src="img/c4-am-owl.webp" width="560" height="700" alt="アニマのフクロウ" loading="lazy" decoding="async" draggable="false">フクロウ</li><li style="--d:0.09s"><img src="img/c4-am-rabbit.webp" width="560" height="700" alt="アニマのウサギ" loading="lazy" decoding="async" draggable="false">ウサギ</li><li style="--d:0.12s"><img src="img/c4-am-dog.webp" width="560" height="700" alt="アニマのイヌ" loading="lazy" decoding="async" draggable="false">イヌ</li><li style="--d:0.15s"><img src="img/c4-am-squirrel.webp" width="560" height="700" alt="アニマのリス" loading="lazy" decoding="async" draggable="false">リス</li><li style="--d:0.18s"><img src="img/c4-am-wolf.webp" width="560" height="700" alt="アニマのオオカミ" loading="lazy" decoding="async" draggable="false">オオカミ</li><li style="--d:0.21s"><img src="img/c4-am-deer.webp" width="560" height="700" alt="アニマのシカ" loading="lazy" decoding="async" draggable="false">シカ</li></ul></div>
     </article>
     <article class="sl" data-t="5.6">
-      <div class="tx"><h3><span class="nb">あなたの個性で、</span><br><span class="nb">姿が変わる。</span></h3><p><span class="nb">記録と予定で、少しずつ。</span><br><span class="nb">どんな子になるかは、</span><span class="nb">あなた次第。</span></p></div>
+      <div class="tx"><h3><span class="nb">あなたの個性で、</span><br><span class="nb">姿が変わる。</span></h3></div>
       <div class="pic" style="--g:rgba(190,170,255,.28)"><div class="am-stage">
         <figure class="am-a am-arch"><div class="am-in"><img src="img/c4-am-hero.webp" width="820" height="1093" alt="はじめの姿のアニマ" loading="lazy" decoding="async" draggable="false"></div></figure>
-        <p class="am-why"><span>あなたの記録</span><span>あなたの予定</span></p>
         <svg class="am-ar" viewBox="0 0 90 100" aria-hidden="true"><path pathLength="1" d="M46.500 22C62 20.500 68.500 23 67.500 34"/><path pathLength="1" d="M62.500 29.500L67.400 35L73 30.300"/></svg>
         <figure class="am-b am-arch"><div class="am-in"><img class="am-halo" src="img/c4-am-halo.webp" width="410" height="546" alt="" loading="lazy" decoding="async" draggable="false"><img src="img/c4-am-q.webp" width="615" height="820" alt="黒いシルエットのアニマ。どんな姿になるかは、まだわからない" loading="lazy" decoding="async" draggable="false"><span class="am-q" aria-hidden="true">？</span></div></figure>
       </div></div>
@@ -525,19 +518,19 @@ html:not(.js) .ctl { display: none; }
   <div class="hd"><h2 id="kokoro-h">こころをのぞく <span class="plus">Plus</span></h2></div>
   <div class="row" tabindex="0" role="group" aria-label="こころをのぞくのスライド">
     <article class="sl" data-t="5.2">
-      <div class="tx"><h3><span class="nb">こころの負担も、</span><br><span class="nb">そっと見える。</span></h3><p><span class="nb">水の高さは、</span><span class="nb">こころの疲れの目安。</span></p></div>
+      <div class="tx"><h3><span class="nb">こころの負担も、</span><br><span class="nb">そっと見える。</span></h3></div>
       <div class="pic" style="--g:rgba(96,170,255,.4)"><figure class="cup"><video src="img/cup.mp4" poster="img/scr-sp-home.webp" width="780" height="1694" muted loop playsinline preload="none" aria-label="アプリの画面「こころのコップ」。コップの水がゆれている。半分より、少し下"></video></figure></div>
     </article>
     <article class="sl">
-      <div class="tx"><h3><span class="nb">負担の多い日も、</span><br><span class="nb">その内容も。</span></h3><p><span class="nb">この先の1週間、</span><span class="nb">いちばん多いのは、木曜。</span></p></div>
+      <div class="tx"><h3><span class="nb">負担の多い日も、</span><br><span class="nb">その内容も。</span></h3></div>
       <div class="pic" style="--g:rgba(150,140,255,.28)"><figure class="ko ko-week"><img src="img/c6-week.webp" width="1198" height="430" alt="アプリの画面「負担を、のぞいてみる」。今日から土曜までの負担の線で、木曜がいちばん高い" loading="lazy" decoding="async" draggable="false"><i style="left:8.7%;top:47.2%;--d:0.05s"></i><i style="left:22.5%;top:45.5%;--d:0.11s"></i><i style="left:36.2%;top:37.6%;--d:0.17s"></i><i style="left:50%;top:35.5%;--d:0.23s"></i><i style="left:63.7%;top:31.2%;--d:0.29s"></i><i style="left:77.4%;top:33.3%;--d:0.35s"></i><i style="left:91.2%;top:42.4%;--d:0.41s"></i></figure><figure class="ko ko-load"><img src="img/c4-load1.webp" width="1148" height="508" alt="つらい気持ちが多い：勉強の時間。勉強のとき10回に7回、ふだん10回に3回" loading="lazy" decoding="async" draggable="false"></figure></div>
     </article>
     <article class="sl" data-t="7.4">
-      <div class="tx"><h3><span class="nb">書いて、</span><br><span class="nb">手放す。</span></h3><p><span class="nb">ことばは、星空へ。</span></p></div>
+      <div class="tx"><h3><span class="nb">書いて、</span><br><span class="nb">手放す。</span></h3></div>
       <div class="pic" style="--g:rgba(170,150,255,.34)"><figure class="cd" id="memo-pic" style="--r:1.213"><img src="img/c5-memo.webp" width="1200" height="989" alt="アプリの画面「書いて、手放す」。メモと「手放す」ボタン" loading="lazy" decoding="async" draggable="false"><span class="ers" aria-hidden="true"><i style="top:0%;--d:1.30s"></i><i style="top:25.2%;--d:1.68s"></i><i style="top:51%;--d:2.06s"></i><i style="top:77.5%;--d:2.44s"></i></span><span class="me-btn" aria-hidden="true"><b></b><b></b></span></figure></div>
     </article>
     <article class="sl">
-      <div class="tx"><h3><span class="nb">メモは、あなたしか</span><br><span class="nb">読めません。</span></h3><p><span class="nb">分析には使いません。</span><span class="nb">Face IDで、鍵つき。</span></p></div>
+      <div class="tx"><h3><span class="nb">メモは、あなたしか</span><br><span class="nb">読めません。</span></h3></div>
       <div class="pic" style="--g:rgba(255,214,140,.14)"><img class="lk" src="img/c5-lock.webp" width="264" height="264" alt="鍵の印" loading="lazy" decoding="async"><figure class="ko me-card"><img src="img/c4-lock1.webp" width="1148" height="289" alt="これまでのメモ。日付の横に鍵の印" loading="lazy" decoding="async" draggable="false"></figure><figure class="ko me-card"><img src="img/c4-lock2.webp" width="1148" height="229" alt="これまでのメモ。日付の横に鍵の印" loading="lazy" decoding="async" draggable="false"></figure></div>
     </article>
   </div>
@@ -547,8 +540,10 @@ html:not(.js) .ctl { display: none; }
 <section id="end">
   <div class="w g2">
     <div class="safe">
-      <h2><span class="nb">記録は、</span><br><span class="nb">あなたのiPhoneの中に。</span></h2>
-      <p class="fact"><span class="nb">会員登録はありません。</span><span class="nb">作り手が記録を受け取る</span><span class="nb">サーバーもありません。</span><br><span class="nb">記録、予定、ヘルスケア、</span><span class="nb">スクリーンタイムのデータを、</span><span class="nb">広告に使うことはありません。</span></p>
+      <svg class="key" viewBox="0 0 64 72" aria-hidden="true"><path d="M18 32V21a14 14 0 0 1 28 0v11" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><rect x="7" y="30" width="50" height="38" rx="11" fill="currentColor"/><circle cx="32" cy="46" r="5" fill="#141f50"/><path d="M32 47v9" stroke="#141f50" stroke-width="5" stroke-linecap="round"/></svg>
+      <h2><span class="nb">気持ちも、一言も、</span><br><span class="nb">iPhoneの外には</span><br><span class="nb">送られません。</span></h2>
+      <ul><li>会員登録なし</li><li>作り手のサーバーなし</li><li>記録を広告に使わない</li></ul>
+      <p class="wt">あなたのApple Watchとのやりとりは、のぞきます。</p>
     </div>
     <div class="box price" id="price">
       <table>
@@ -634,7 +629,7 @@ html:not(.js) .ctl { display: none; }
 </details>
         <div class="ct" id="contact">
         <div><h3>お問い合わせ</h3><p class="mail"><a href="mailto:otabuchi1010@gmail.com">otabuchi1010@gmail.com</a></p></div>
-        <p>iPhoneの機種とiOSのバージョンを書いていただけると、早くお答えできます。気持ちの記録やメモは、送らなくて<span class="nb">大丈夫です。</span></p>
+        <p>iPhoneの機種とiOSのバージョンも書いてください。</p>
         </div>
       </div>
     </div>
@@ -654,7 +649,7 @@ html:not(.js) .ctl { display: none; }
     </ul></nav>
     <p>Kohsuke Miyazaki</p>
     <p><span class="nb">ポチッとデイズは医療機器ではなく、</span><span class="nb">診断や治療のための</span><span class="nb">ものではありません。</span></p>
-    <p><span class="nb">画面の中の記録や予定は見本です。</span><span class="nb">天気のデータは、Apple Weather。</span></p>
+    <p><span class="nb">画面の中の記録や予定は見本です。</span><span class="nb">AIは、Apple Intelligenceがオンの</span><span class="nb">対応iPhoneで使えます。</span><span class="nb">天気のデータは、Apple Weather。</span></p>
   </div>
 </footer>
 <script>
@@ -678,7 +673,7 @@ html:not(.js) .ctl { display: none; }
   var q = function (c) { return $('.' + c, sky); };
   var dayC = q('cd1'), sa = q('sa'), sb = q('sb'), sc = q('sc'), mw = q('mw');
   var hd = $('#hd'), theme = $('meta[name=theme-color]');
-  var VW = 0, VH = 0, from = [], to = [], P = 0, lastTop = '', cleared = {};
+  var VW = 0, VH = 0, pos = [], P = -1, T = -1, A = 0, t0 = 0, an = 0, lastTop = '', cleared = {};
 
   var show = function (e, o) { o = o < .004 ? 0 : o > .996 ? 1 : o; if (e._o === o) return; e._o = o; e.style.opacity = o.toFixed(3); e.style.visibility = o ? 'visible' : 'hidden'; };
   var layer = function (e, o) { o = o < .004 ? 0 : o > .996 ? 1 : o; if (e._o === o) return; e._o = o; e.style.opacity = o.toFixed(3); e.style.display = o ? 'block' : 'none'; };
@@ -687,16 +682,28 @@ html:not(.js) .ctl { display: none; }
 
   function measure() {
     VW = window.innerWidth; VH = sky.offsetHeight || window.innerHeight; /* Safariのバーが動いても変わらない高さ */
-    /* 空の時刻表：章の位置から決める */
-    var box = function (id) { return topOf(D.getElementById(id)); }, r = box('rec'), a = box('an'), m = box('am'), k = box('kokoro'), e = box('end'), H = VH;
-    [[r - H * .92, r - H * .18], [a - H * 1.2, a - H], [a - H, a - H * .82], [a - H * .82, a - H * .56], [m - H * .95, m - H * .6], [m - H * .6, m - H * .2], [k - H * .95, k - H * .6], [k - H * .6, k - H * .2], [e - H * .9, e - H * .3]].forEach(function (t, i) { from[i + 1] = t[0]; to[i + 1] = t[1]; });
-    P = -1; paint();
+    pos = ['rec', 'an', 'am', 'kokoro', 'end'].map(function (id) { return topOf(D.getElementById(id)); });
+    paint();
   }
 
+  /* 章に入ったら、空をいっきに変える（少しずつは変えない） */
+  var STEP = [1, 4, 6, 8, 9], FAST = 600;
   function paint() {
-    var y = Math.max(0, window.pageYOffset), p = 0, i, o = [1], solid = 0;
-    for (i = 1; i < N; i++) { var t = sm((y - from[i]) / Math.max(1, to[i] - from[i])); o[i] = t; p += t; if (t === 1) solid = i; }
-    if (Math.abs(p - P) < .0004) return;
+    var y = Math.max(0, window.pageYOffset), t = 0;
+    for (var i = 0; i < 5; i++) if (y + VH * (T >= STEP[i] ? .7 : .6) >= pos[i]) t = STEP[i];
+    if (t === T) return;
+    var first = T < 0; T = t;
+    if (first || still) { cancelAnimationFrame(an); an = 0; return render(t); }
+    A = P; t0 = 0; if (!an) an = requestAnimationFrame(step);
+  }
+  function step(now) {
+    if (!t0) t0 = now; var k = Math.min(1, (now - t0) / FAST);
+    render(A + (T - A) * (1 - Math.pow(1 - k, 3)));
+    an = k < 1 ? requestAnimationFrame(step) : 0;
+  }
+  function render(p) {
+    var i, o = [1], solid = 0;
+    for (i = 1; i < N; i++) { o[i] = cl(p - i + 1, 0, 1); if (o[i] === 1) solid = i; }
     P = p;
     for (i = 0; i < N; i++) layer(G[i], i < solid ? 0 : o[i]);
     show(dayC, at(p, [0, 1, 1, 1, 1.9, 0]));
@@ -897,7 +904,7 @@ html:not(.js) .ctl { display: none; }
     if (!IOk) { S.classList.add('shown'); state(true); return; }
     new IntersectionObserver(function (es) {
       var e = es[es.length - 1], vh = window.innerHeight, q = Math.max(e.intersectionRatio, e.intersectionRect.height / vh);
-      if (q >= (S.id === 'an' ? .58 : .3)) S.classList.add('shown'); else if (S.id === 'an' && q < .5 && e.boundingClientRect.top > 0) S.classList.remove('shown'); /* 空がまだ明るいあいだは、文字を出さない */
+      if (q >= .3) S.classList.add('shown');
       if (q >= .6) state(true); else if (q < .5) state(false);
       if (!e.isIntersecting && !stop && !calm) held(false);
     }, { threshold: [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1] }).observe(S);
