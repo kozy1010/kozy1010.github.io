@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#a1e7e0">
+<title>ポチッとデイズ（Pochit Days）｜気持ちを記録するiPhoneアプリ</title>
+<meta name="description" content="自分のこころを、深く知ろう。いまの感情をポチッと押すだけで、同時に日記も出来上がる。感情の傾向の分析、地図、気分予報、アニマまで、「オールインワン」のiPhoneアプリ「ポチッとデイズ」。">
+<link rel="canonical" href="https://pochitdays.com/">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://pochitdays.com/">
+<meta property="og:title" content="ポチッとデイズ｜自分のこころを、深く知ろう。">
+<meta property="og:description" content="同時に日記も出来上がる。することは、ポチッと押すだけ。iPhoneとApple Watchの「オールインワン」アプリです。">
+<meta property="og:image" content="https://pochitdays.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+/* ---------- 全体のきまり（どの章も、これだけを使う） ---------- */
+:root { color-scheme: light; --day: #23474f; --day2: #3f6068; --night: #fdf8ff; --night2: #cfd3ee; --rust: #ad3a16; --ease: cubic-bezier(.2,.7,.2,1); --sans: "SF Pro JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; }
+*, ::before, ::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: #a1e7e0; transition: background-color .55s cubic-bezier(.3,.3,.35,1); }
+body { margin: 0; position: relative; color: var(--day); font: 400 17px/1.8 var(--sans); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+@supports (overflow: clip) { body { overflow-x: clip; } }
+main { position: relative; z-index: 1; }
+img, svg, video { display: block; }
+img, video { max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:focus-visible, summary:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 6px; }
+.w { width: 100%; max-width: 1204px; margin-inline: auto; padding-inline: max(24px, env(safe-area-inset-left), env(safe-area-inset-right)); }
+.nb { display: inline-block; }
+:is(h1,h2,h3) { font-family: "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; }
+h2 { font-size: clamp(32px,8.6vw,60px); font-weight: 500; line-height: 1.4; letter-spacing: .02em; }
+.lead { font-size: 17px; line-height: 1.6; }
+@media (min-width: 900px) { .lead { font-size: 21px; } }
+h2 + .lead { margin-top: 20px; }
+.pn { position: relative; width: min(74vw,320px); padding: 10px; background: #fff; border-radius: 44px; box-shadow: 0 0 0 1px rgba(150,190,200,.35), 0 34px 70px -22px rgba(22,72,92,.42); }
+.pn > img, .pn > video, .pn > div { display: block; width: 100%; border-radius: 34px; overflow: hidden; }
+.plus { display: inline-block; padding: 3px 13px; border-radius: 99px; background: linear-gradient(100deg,#f7dfa2,#e9bd69); color: #3a2a08; font-size: 14px; font-weight: 600; line-height: 1.5; letter-spacing: .04em; vertical-align: middle; }
+.ngt .pn { background: rgba(255,255,255,.92); box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 34px 80px -18px rgba(2,4,26,.75); }
+
+
+/* ポチッとデイズ logotype. Height: --lg-h on any parent. Letters take the parent's color. */
+.lg{display:block;height:var(--lg-h,28px);width:auto;overflow:visible;flex:none}
+.lg-brand{display:inline-flex;align-items:center;gap:calc(var(--lg-h,28px)*.3);color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.lg-brand img{display:block;width:calc(var(--lg-h,28px)*1.22);height:auto;border-radius:23%}
+.lg-l,.lg-cap,.lg-acc{transform-box:fill-box;transform-origin:50% 100%}
+.lg-acc{transform-origin:50% 50%}
+.lg-cap{transition:transform .14s cubic-bezier(.3,0,.2,1)}
+a:active .lg-cap{transform:translateY(10px)}
+.lg-zu .lg-acc path{fill:var(--lg-mint,#059a7e)} /* on night: --lg-mint:#2cc9a8 */
+@media (prefers-reduced-motion:no-preference){
+  .lg-play .lg-cap{animation:lg-press .42s cubic-bezier(.3,0,.2,1) .1s}
+  .lg-play .lg-l:not(.lg-tsu){animation:lg-hop .44s cubic-bezier(.3,0,.3,1)}
+  .lg-play .lg-acc{animation:lg-pop .44s cubic-bezier(.3,0,.3,1)}
+  .lg-play .lg-chi,.lg-play .lg-to{animation-delay:.2s!important}
+  .lg-play .lg-po,.lg-play .lg-de,.lg-play .lg-po .lg-acc,.lg-play .lg-de .lg-acc{animation-delay:.24s!important}
+  .lg-play .lg-i{animation-delay:.28s!important}
+  .lg-play .lg-zu,.lg-play .lg-zu .lg-acc{animation-delay:.32s!important}
+}
+@keyframes lg-press{0%,100%{transform:none}38%{transform:translateY(11px)}74%{transform:translateY(-3px)}}
+@keyframes lg-hop{0%,100%{transform:none}40%{transform:translateY(-13px) scale(.97,1.04)}78%{transform:translateY(0) scale(1.04,.95)}}
+@keyframes lg-pop{0%,100%{transform:none}45%{transform:translateY(-5px) scale(1.22)}}
+/* ---------- 空 ---------- */
+#skw { position: absolute; z-index: 0; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+#sky { position: sticky; top: 0; width: 100%; height: 100vh; height: 100lvh; overflow: hidden; pointer-events: none; --fade: .55s cubic-bezier(.3,.3,.35,1); }
+#sky > * { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+#sky > .g { width: 10%; transform: scaleX(10.1); transform-origin: 0 0; opacity: 0; will-change: opacity; transition: opacity var(--fade); }
+#sky > .g:first-child { opacity: 1; }
+#sky .grain { background-size: 64px 64px; }
+#sky .st, #sky .mw, #sky .cl { transition: opacity var(--fade), visibility .55s; }
+#sky .st { opacity: 0; visibility: hidden; }
+#sky .st canvas { width: 100%; height: 100%; display: block; }
+#sky .mw { opacity: 0; visibility: hidden; }
+#sky .mw canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+#sky .cl svg { position: absolute; }
+#sky .k1 { width: 250px; left: calc(50% - 60px); top: 120px; opacity: .75; } #sky .k2 { width: 330px; right: -90px; top: 330px; opacity: .9; } #sky .k3 { width: 200px; left: -80px; top: 170px; opacity: .7; }
+
+/* 章と章のあいだ */
+#rec { margin-top: 24px; }
+#an, #nikki, #map, #am, #kokoro { margin-top: 104px; }
+#rec .ctl, #rec .tx, #rec .hd { transition: color .3s; } .nt #rec .tx, .nt #rec .hd { color: var(--night); } .nt #rec .ctl { color: var(--night); --bt: rgba(255,255,255,.2); --tr: rgba(255,255,255,.32); --bh: rgba(255,255,255,.5); }
+@media (min-width: 900px) { #rec { margin-top: 20px; } #an, #nikki, #map, #am, #kokoro { margin-top: 150px; } }
+html:not(.js) #hd { position: absolute; }
+#rec, #an, #nikki, #map, #am, #kokoro, #end .safe, #support, #price { scroll-margin-top: 68px; }
+@media (min-width: 761px) { #rec, #an, #nikki, #map, #am, #kokoro, #end .safe, #support, #price { scroll-margin-top: 92px; } }
+html:not(.js) :is(#an,#nikki,#map,#am,#kokoro) { padding-top: 72px; }
+html:not(.js) #end { padding-bottom: 44px; }
+html:not(.js) :is(#an,#nikki,#map,#am,#kokoro,#end,#ft) { margin-top: 0; background: #141f50; }
+
+
+/* ---------- ヘッダー ---------- */
+#hd { position: fixed; z-index: 20; left: 0; right: 0; top: 0; padding-top: env(safe-area-inset-top); color: var(--day); background-color: var(--st,#a1e7e0); transition: color .3s, background-color .55s cubic-bezier(.3,.3,.35,1); }
+#hd::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 26px; background-color: inherit; -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); pointer-events: none; }
+#hd.n { color: var(--night); --lg-mint: #2cc9a8; }
+#hd .w { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 56px; }
+#hd .logo { --lg-h: 24px; flex: none; display: block; padding: 10px 0; text-decoration: none; }
+#hd nav { display: flex; gap: 30px; font-size: 13px; white-space: nowrap; }
+#hd nav a { text-decoration: none; padding: 12px 0; }
+#hd nav a:hover { text-decoration: underline; }
+@media (max-width: 760px) { #hd nav { font-size: 12px; } #hd nav .s { display: none; } #hd nav { display: none; } }
+@media (max-width: 350px) { #hd .logo { --lg-h: 22px; } #hd nav { font-size: 12px; } }
+@media (min-width: 761px) { #hd .w { height: 64px; } #hd .logo { --lg-h: 27px; } }
+@media (min-width: 761px) and (max-width: 899px) { #hd nav { gap: 0 14px !important; } #hd nav a { font-size: 13px !important; margin-inline: 0 !important; } }
+
+/* ---------- 1 最初の画面 ---------- */
+#hero { position: relative; overflow-x: clip; padding: 96px 0 0; text-align: center; }
+#hero .gr { display: grid; gap: 36px; justify-items: center; }
+#hero .ey { font-size: 17px; font-weight: 600; letter-spacing: 0; line-height: 1.5; margin-bottom: 8px; }
+#hero h1 { font-size: clamp(36px,6.25vw,80px); font-weight: 600; line-height: 1.18; letter-spacing: 0; }
+#hero .lead { margin-top: 14px; }
+.get { display: inline-block; padding: 9px 22px; border-radius: 99px; background: #fff; color: var(--rust); font-size: 15px; font-weight: 600; line-height: 1.6; text-decoration: none; white-space: nowrap; box-shadow: 0 14px 30px -16px rgba(22,92,104,.45); }
+#end a.get, #hd a.get { color: var(--rust); }
+#hd nav { margin-left: auto; margin-right: 12px; }
+a.get:active { transform: scale(.96); }
+#hero .soon { margin-top: 22px; }
+#hd .get { flex: none; padding: 5px 15px; font-size: 13px; box-shadow: none; }
+#end .safe .get { margin-top: 30px; padding: 11px 28px; font-size: 16px; box-shadow: none; }
+@media (min-width: 900px) { #end .safe .get { margin-top: 40px; padding: 13px 34px; font-size: 18px; } }
+#hero .pn { width: min(62vw,260px); margin-bottom: 16px; padding: 8px; border-radius: 37px; } #hero .pn > video { border-radius: 29px; }
+#hero .bank { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 0; pointer-events: none; }
+#hero .bank svg { position: absolute; left: 50%; bottom: 0; width: max(900px,100%); transform: translateX(-50%); }
+#hero .bank::after { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 420px; background: linear-gradient(#fdffff, rgba(252,255,255,.72) 35%, rgba(250,254,255,0)); }
+@media (min-width: 900px) {
+  #hero { padding-top: 88px; text-align: left; }
+  #hero .gr { grid-template-columns: 1.12fr .88fr; align-items: center; justify-items: start; gap: 32px; }
+  #hero .pn { width: 300px; justify-self: center; padding: 9px; border-radius: 43px; } #hero .pn > video { border-radius: 34px; }
+  #hero .bank svg { width: max(1500px,100%); }
+}
+
+/* ---------- スライドショー（4つの章で同じもの） ---------- */
+.show { --cw: clamp(236px,70vw,300px); --gap: 20px; --gut: 24px; --fs: clamp(18px,5.2vw,21px); --mx: var(--cw); --ph: calc(var(--cw)*1.22); position: relative; z-index: 3; overflow-x: clip; }
+.show .hd { padding: 0 var(--gut) 26px; }
+.show h2 { display: inline-flex; align-items: center; gap: 12px; font-size: 32px; font-weight: 600; line-height: 1.22; letter-spacing: 0; white-space: nowrap; }
+#am h2 { flex-wrap: wrap; gap: 0; }
+.am-n { margin-left: -.46em; } .am-n span { letter-spacing: -.45em; }
+.plus { letter-spacing: .04em; }
+.row { display: flex; align-items: flex-start; gap: var(--gap); padding-left: var(--gut); scroll-padding-left: var(--gut); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; transition: opacity .3s; margin-bottom: -40px; padding-bottom: 58px; }
+.row::after { content: ""; flex: 0 0 calc(var(--gut) - var(--gap)); height: 1px; }
+.nudge .sl { animation: nudge .95s cubic-bezier(.45,0,.3,1); }
+@keyframes nudge { 0%,100% { transform: none; } 42% { transform: translate3d(-26px,0,0); } }
+.row::-webkit-scrollbar { display: none; }
+.row:focus-visible { outline: 3px solid currentColor; outline-offset: -5px; border-radius: 24px; }
+.row.fade { opacity: 0; }
+.row.grab { scroll-snap-type: none; cursor: grabbing; -webkit-user-select: none; user-select: none; }
+.sl { position: relative; flex: 0 0 var(--cw); min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.sl .tx { margin-bottom: 16px; }
+.sl .tx .nb { white-space: nowrap; }
+.sl h3 { font-size: var(--fs); font-weight: 600; line-height: 1.35; letter-spacing: .01em; }
+.sl .tx .plus { margin-left: 2px; padding: 2px 10px; font-size: 12px; }
+.pic { position: relative; display: grid; justify-items: start; }
+.pic::before { content: ""; position: absolute; z-index: 0; left: 50%; top: 50%; width: min(100%,820px); height: 100%; transform: translate(-50%,-50%); background: radial-gradient(closest-side,var(--g,transparent),transparent); }
+.pic img, .pic video { -webkit-user-drag: none; max-width: none; }
+
+.cd { position: relative; z-index: 1; width: var(--w); --w: min(var(--cw),var(--mx),calc(var(--ph)*var(--r))); border-radius: 7.4%/9%; }
+.cd::before { content: ""; position: absolute; z-index: -1; inset: 3% 2% 1%; border-radius: 40px; box-shadow: 0 16px 34px rgba(8,8,40,.42),0 6px 20px rgba(8,8,40,.28); }
+#rec .cd::before { box-shadow: 0 16px 34px rgba(22,72,92,.36),0 4px 16px rgba(22,72,92,.2); }
+.cd > img { width: 100%; }
+.cd i { position: absolute; display: none; background: #1c1c1e; }
+.cd i.r { transform-origin: 100% 50%; } .cd i.l { transform-origin: 0 50%; }
+.js .cd i { display: block; transition: transform .62s cubic-bezier(.3,.2,.2,1) calc(.06s + var(--d,0s)); }
+.js .seen .cd i { transform: scaleX(0); }
+.tap { position: absolute; z-index: 3; width: 20%; aspect-ratio: 1; margin: -10% 0 0 -10%; border-radius: 50%; pointer-events: none; opacity: 0; background: rgba(255,255,255,.55); box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
+
+/* 進みぐあい */
+.ctl { flex: none; position: relative; z-index: 5; padding: 0 var(--gut) 0 calc(var(--gut) - 5px); height: 44px; display: flex; align-items: center; gap: 12px; }
+html:not(.js) .ctl { display: none; }
+.ctl button { -webkit-appearance: none; appearance: none; margin: 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.ctl button:focus-visible { outline: 3px solid currentColor; outline-offset: 1px; border-radius: 12px; }
+.ctl .pp, .ctl .ar { flex: none; width: 44px; height: 44px; display: grid; place-items: center; }
+.ctl .pp span, .ctl .ar span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--bt,rgba(35,71,79,.12)); }
+.ctl svg { width: 14px; height: 14px; fill: currentColor; }
+.ctl .ar { display: none; } .ctl .segs + .ar { margin-left: auto; }
+.one .ctl { display: none; }
+.ctl .ar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ctl .b { display: none; } .held .ctl .b { display: block; } .held .ctl .a { display: none; }
+.segs { flex: 1; max-width: 330px; display: flex; }
+.segs button { flex: 1; height: 44px; display: flex; align-items: center; padding: 0 3px; }
+.segs span { flex: 1; height: 4px; border-radius: 4px; overflow: hidden; background: var(--tr,rgba(35,71,79,.22)); }
+.segs i { display: block; height: 100%; border-radius: 4px; background: currentColor; transform: translateX(-101%); }
+.segs .past i, .segs .is i { transform: none; }
+.live:not(.held) .segs .is i { animation: seg var(--t,4.6s) linear both; }
+.wait .segs .is i { animation-play-state: paused !important; }
+@keyframes seg { from { transform: translateX(-101%); } to { transform: none; } }
+.ngt { color: var(--night); --bt: rgba(255,255,255,.18); --tr: rgba(255,255,255,.32); }
+.js .show > * { transition: opacity .35s var(--ease); }
+.js:not(.nt) #an > * { opacity: 0; } /* 空がまだ明るいあいだは、文字を出さない */
+.js .show:not(.shown) > * { opacity: 0; }
+
+@media (max-width: 1203px) { .sl .tx .plus { margin-left: -2px; padding: 1px 7px; font-size: 11px; } }
+@media (max-width: 372px) { .show { --fs: 17px; --gut: 20px; } .show h2 { gap: 8px; font-size: 27px; } }
+@media (min-width: 600px) {
+  .show { --cw: 296px; --safe: max(44px,env(safe-area-inset-left),env(safe-area-inset-right)); --gut: max(var(--safe),calc((100% - 928px)/2)); --fs: 22px; }
+  .row::after { flex-basis: calc(max(var(--safe),100% - 928px) - var(--gap)); }
+  .show h2 { font-size: 40px; } .show .hd { padding-bottom: 34px; }
+}
+@media (min-width: 900px) {
+  .ctl .ar { display: grid; } .ctl button:hover span { background: var(--tr,rgba(35,71,79,.22)); } .segs button:hover span { background: var(--bh,rgba(35,71,79,.4)); }
+  .ngt { --bh: rgba(255,255,255,.5); }
+}
+@media (min-width: 1204px) {
+  .show { --cw: 372px; --gut: calc((100% - 1156px)/2); --fs: 28px; }
+  .row::after { flex-basis: calc(100% - 1156px - var(--gap)); }
+  .show h2 { font-size: 48px; } .show .hd { padding-bottom: 44px; }
+  .sl .tx { margin-bottom: 22px; } .sl .tx .plus { margin-left: -4px; padding: 2px 9px; font-size: 12px; }
+}
+
+#hero video { background: url(img/now-poster.webp) center/cover; } #diary video { background: url(img/diary-first.webp) center/cover; } .cup video { background: url(img/scr-sp-home.webp) center/cover; }
+.cd video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cd video, .cd .rd { border-radius: calc(var(--cw)*.075); }
+#diary { --ph: calc(var(--cw)*1.25); }
+
+/* ---------- 記録 ---------- */
+.two { position: relative; z-index: 1; display: grid; justify-items: center; }
+.two .cd2 { --w: min(var(--cw),var(--mx),calc(var(--ph)*.875)); }
+#rec .toast { margin-top: -26px; z-index: 2; --w: min(calc(100vw - 44px),calc(var(--mx)*.9),calc(var(--ph)*.8)); }
+#rec .toast::before { inset: 6% 3% 2%; }
+.wts { position: relative; z-index: 1; width: min(calc(100vw - 24px),calc(var(--ph)*.94),var(--mx),560px); aspect-ratio: 366/392; }
+.wa { position: absolute; width: 49%; }
+.wa.x { left: 0; top: 7%; } .wa.y { right: 0; top: 25%; }
+.wa::before { content: ""; position: absolute; left: 14%; right: 14%; top: -21%; bottom: -21%; border-radius: 34px; background: linear-gradient(90deg,#e3edf0,#fff 22%,#fff 78%,#dbe7eb); box-shadow: 0 16px 34px -10px rgba(22,72,92,.35); -webkit-mask-image: linear-gradient(transparent,#000 16%,#000 84%,transparent); mask-image: linear-gradient(transparent,#000 16%,#000 84%,transparent); }
+.wa::after { content: ""; position: absolute; right: -3.5%; top: 27%; width: 5%; height: 15%; border-radius: 5px; background: linear-gradient(#c3d0d5,#eef4f6 40%,#b7c6cc); }
+.wa > div { position: relative; padding: 5.5%; border-radius: 29%/25%; background: linear-gradient(135deg,#fff,#dfe9ed); box-shadow: 0 0 0 1px rgba(130,165,178,.45),0 24px 40px -14px rgba(22,72,92,.5); }
+.wa > div > div { background: #000; padding: 8% 6% 0; border-radius: 26%/22%; overflow: hidden; aspect-ratio: 300/352; }
+.wa img { width: 100%; }
+
+/* ---------- 分析 ---------- */
+.stk { position: relative; z-index: 1; display: grid; gap: 8px; justify-items: center; }
+.stk .cd { --w: min(var(--cw),var(--mx),calc((var(--ph) - 14px)*var(--k))); }
+#an .ai { --w: min(var(--cw),var(--mx),calc((var(--ph) - 150px)*1.697)); }
+.ask { position: relative; z-index: 2; width: calc(var(--cw)*.76); justify-self: end; margin: 0 0 12px; filter: drop-shadow(0 10px 22px rgba(8,8,40,.45)); }
+#an .more { padding: 12px var(--gut) 0; font-size: 15px; line-height: 1.6; }
+@media (min-width: 900px) { .stk { gap: 12px; } #an .more { font-size: 17px; } }
+
+/* ---------- アニマ ---------- */
+.am-arch { position: relative; z-index: 1; border-radius: 50% 50% 34px 34px/37.5% 37.5% 34px 34px; padding: 7px; background: rgba(255,255,255,.92); aspect-ratio: 3/4; box-shadow: 0 26px 60px -14px rgba(2,4,26,.7); }
+.am-in { position: relative; width: 100%; height: 100%; border-radius: 50% 50% 28px 28px/37.2% 37.2% 28px 28px; overflow: hidden; }
+.am-arch img { width: 100%; height: 100%; object-fit: cover; }
+.am-hero { width: min(var(--cw),calc(var(--ph)*.75)); }
+.am-8 { position: relative; z-index: 1; --c: min(calc((var(--cw) - 28px)/3),calc((var(--ph) - 18px)/3 - 25px)); width: min(var(--cw),calc(var(--c)*3 + 28px)); display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 0; }
+.am-8 li { width: 33.33%; display: grid; justify-items: center; font-size: clamp(11px,calc(var(--cw)*.041),14px); line-height: 20px; white-space: nowrap; }
+.am-8 img { width: var(--c); height: var(--c); object-fit: cover; border-radius: 50%; border: 3px solid rgba(255,255,255,.94); box-shadow: 0 10px 26px -8px rgba(2,4,26,.7); margin-bottom: 2px; }
+.am-stage { position: relative; z-index: 1; width: min(var(--cw),calc((var(--ph) - 38px)*.9),var(--mx),560px); aspect-ratio: 9/10; }
+.am-stage > * { position: absolute; }
+.am-a { left: 0; top: 0; width: 43%; }
+.am-b { right: 0; bottom: 0; width: 52.5%; }
+.am-ar { position: absolute; left: 4%; bottom: calc(100% + 9px); width: 52%; height: auto; overflow: visible; fill: none; stroke: #ffd995; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.am-ar path { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .42s cubic-bezier(.4,.1,.3,1) .05s; }
+.am-ar path + path { transition: stroke-dashoffset .16s ease-out .42s,opacity .05s .42s; }
+.am-b .am-in { background: radial-gradient(1.3px 1.3px at 18% 34%,#fff,transparent),radial-gradient(1px 1px at 76% 20%,#fff,transparent),radial-gradient(1.4px 1.4px at 62% 11%,#fff,transparent),radial-gradient(1px 1px at 34% 18%,#fff,transparent),radial-gradient(1.2px 1.2px at 86% 42%,#fff,transparent),linear-gradient(#1c2160,#4a4596 46%,#9a7fc4 74%,#e3aebb); }
+.am-b img { position: absolute; inset: 0; }
+.am-b .am-halo { filter: blur(5px); transition: opacity .5s .2s; }
+.am-q { position: absolute; left: 49%; top: 64.5%; font-weight: 600; font-size: calc(var(--cw)*.19); line-height: 1; color: #fff3d8; text-shadow: 0 0 14px rgba(255,220,150,.9),0 0 38px rgba(255,205,120,.75); transform: translate(-50%,-50%); transition: transform .4s cubic-bezier(.2,1.5,.4,1) .38s,opacity .2s .38s; }
+
+/* ---------- こころをのぞく ---------- */
+.cup { position: relative; z-index: 1; width: min(var(--cw),calc((var(--ph) - 8px)*.93),var(--mx),540px); aspect-ratio: .93; border-radius: 26px; overflow: hidden; background: #020205; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2),0 26px 60px rgba(4,6,32,.6); -webkit-mask-image: radial-gradient(#000,#000); }
+.cup video { position: absolute; max-width: none; width: 132%; left: -16%; top: 0; transform: translateY(-40.6%); }
+.cup::after { content: ""; position: absolute; inset: 0; border-radius: 26px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
+.ko { position: relative; z-index: 1; width: min(var(--cw),var(--mx),calc((var(--ph) - 40px)*1.2)); border-radius: 22px; background: #101012; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2),0 22px 50px rgba(4,6,32,.5); }
+.ko img { width: 100%; }
+.ko + .ko { margin-top: 12px; }
+.ko-load { padding: 8px 6px 12px; }
+.ko-week { overflow: hidden; }
+.ko-week i { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; opacity: 0; background: radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,226,160,.6) 22%,rgba(190,170,255,.28) 52%,rgba(190,170,255,0)); }
+.ers { position: absolute; left: 5.4%; width: 89.2%; top: 8.4%; height: 32.6%; display: none; }
+.ers i { position: absolute; display: block !important; left: 0; width: 103%; height: 22%; background: linear-gradient(90deg,#101012 96%,rgba(16,16,18,0)) !important; transform: scaleX(0); transform-origin: 0 50%; }
+.me-btn { position: absolute; left: 3.55%; width: 92.9%; top: 81.6%; height: 15%; }
+.me-btn b { position: absolute; inset: 0; border-radius: 99px; opacity: 0; }
+#kokoro canvas { position: absolute; left: 50%; top: 0; pointer-events: none; z-index: 4; transition: opacity .3s; opacity: 1 !important; }
+#kokoro canvas.out { opacity: 0 !important; }
+.lk { position: relative; z-index: 1; display: block; overflow: visible; width: min(29vw,150px,calc(var(--ph)*.3)); height: auto; aspect-ratio: 1; margin: 6px 0 22px; justify-self: center; border-radius: 50%; }
+.lk-r { opacity: 0; transform-origin: 132px 140px; }
+.lk-b { transform-origin: 132px 186px; }
+.key { overflow: visible; }
+.key .lk-b { transform-origin: 46px 124px; } .key .lk-r { transform-origin: 46px 78px; }
+@keyframes lk-s { 0%,30% { transform: translateY(-22px); animation-timing-function: cubic-bezier(.3,0,.4,1); } 46% { transform: translateY(-28px); animation-timing-function: cubic-bezier(.7,0,1,.6); } 57% { transform: translateY(3px); } 66%,100% { transform: none; } }
+@keyframes lk-b { 0%,56% { transform: none; } 61% { transform: translateY(5px) scale(1.05,.94); } 70% { transform: translateY(-3px) rotate(-4deg); } 80% { transform: rotate(3deg); } 90% { transform: rotate(-1deg); } 100% { transform: none; } }
+@keyframes lk-r { 0% { opacity: .95; transform: scale(.75); } 100% { opacity: 0; transform: scale(1.75); } }
+.me-card { padding: 9px 10px 13px; }
+
+/* 選ばれたスライドの動き */
+@media (prefers-reduced-motion: no-preference) {
+  .cur .tap { animation: rec-tap .78s ease-out .12s both; }
+  .js #rec .toast, .js .wa, .js .lk, .js .am-8 li { transition: transform .6s cubic-bezier(.2,1.2,.4,1) var(--d,.1s),opacity .4s ease var(--d,.1s); }
+  .js #rec .sl:not(.seen) .toast { transform: translateY(34px) scale(.94); opacity: 0; }
+  .js #rec .seen .toast { transition-delay: .3s; transition-duration: .45s; }
+  .js .sl:not(.seen) .wa { transform: translateY(26px); } .js .wa.y { --d: .18s; }
+  .js .sl:not(.seen) .am-8 li { transform: scale(.84); opacity: .35; }
+  .js .sl:not(.seen) .am-ar path { stroke-dashoffset: 1; } .js .sl:not(.seen) .am-ar path + path { opacity: 0; }
+  .js .sl:not(.seen) .am-q { transform: translate(-50%,-50%) scale(.4); opacity: 0; }
+  .js .sl:not(.seen) .am-halo { opacity: .3; }
+  .js .lk-s { transition: transform 0s .45s; }
+  .js .sl:not(.cur) .lk-s { transform: translateY(-22px); }
+  .js .key:not(.on) .lk-s { transform: translateY(-22px); }
+  .cur .lk-s, .on .lk-s { animation: lk-s .95s .3s both; }
+  .cur .lk-b, .on .lk-b { animation: lk-b .95s .3s both; }
+  .cur .lk-r, .on .lk-r { animation: lk-r .6s ease-out .84s; }
+  .js .sl:not(.seen) .lk { transform: scale(.7); opacity: .2; }
+  .cur .ko-week i { animation: ko-glint .5s ease-out var(--d) both; }
+  .cur .ko-week i:nth-of-type(5) { width: 92px; height: 92px; margin: -46px 0 0 -46px; animation: ko-keep 3.6s ease-in-out .55s infinite; }
+  .js .go .ers { display: block; } .go .ers i { animation: ers .97s linear var(--d) both; }
+  .js .ai, .js .s2 { transition: opacity .4s ease var(--e,.1s),transform .45s cubic-bezier(.2,.7,.2,1) var(--e,.1s); } .js .ai { --e: .35s; }
+  .js .ask { transition: opacity .3s,transform .4s cubic-bezier(.2,1.2,.4,1); }
+  .js .sl:not(.seen) .ask { opacity: 0; transform: scale(.9); } .js .sl:not(.seen) .ai { opacity: 0; transform: translateY(22px); } .js .sl:not(.seen) .s2 { transform: translateY(22px); }
+  .cur .me-btn b:nth-child(1) { background: rgba(255,255,255,.5); animation: me-press .7s ease-out .95s both; }
+  .cur .me-btn b:nth-child(2) { box-shadow: 0 0 0 2px rgba(255,240,205,.95),0 0 22px rgba(255,225,160,.8); animation: me-ring 1.2s cubic-bezier(.2,.7,.2,1) 1.1s both; }
+}
+@media (prefers-reduced-motion: reduce) { .ctl .pp { display: none; } .js .cd i { transition: none; } .cd i { display: none !important; } .am-ar path, .am-q, .am-halo { transition: none; } }
+@keyframes rec-tap { 0% { opacity: 0; transform: scale(1.25); } 26% { opacity: 1; transform: scale(.62); } 44% { opacity: .9; transform: scale(.7); } 100% { opacity: 0; transform: scale(1.45); } }
+@keyframes ko-glint { 0% { opacity: 0; transform: scale(.3); } 35% { opacity: 1; transform: scale(1.15); } 100% { opacity: 0; transform: scale(.8); } }
+@keyframes ko-keep { 0%,100% { opacity: 0; transform: scale(.7); } 40%,60% { opacity: .85; transform: scale(1.25); } }
+@keyframes ers { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes me-press { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes me-ring { 0% { opacity: 0; transform: none; } 12% { opacity: 1; } 70% { opacity: .25; } 100% { opacity: 0; transform: scale(1.045,1.5); } }
+
+/* ---------- おわり ---------- */
+#end { color: var(--night); padding: 104px 0 0; }
+#end .w { max-width: 1120px; }
+#end .g2 { display: grid; gap: 20px; grid-template-columns: minmax(0,1fr); }
+#end h2 { font-size: clamp(27px,8vw,32px); font-weight: 600; line-height: 1.28; letter-spacing: 0; text-align: center; }
+#end .safe { margin-bottom: 14px; padding: 44px 26px 46px; border-radius: 34px; background: rgba(13,18,56,.62); border: 1px solid rgba(206,216,255,.14); text-align: center; }
+#end .key { display: block; width: 52px; height: 70px; margin: 0 auto 22px; }
+#end .safe p { max-width: 17.5em; margin: 20px auto 0; font-size: 18px; font-weight: 600; line-height: 1.62; color: #a9afd6; word-break: auto-phrase; text-wrap: balance; }
+@media (max-width: 420px) { #end .safe h2 { font-size: min(32px, calc((100vw - 104px) / 9.1)); } }
+#end .safe b { font-weight: 600; color: #fff; }
+#end a { color: #b9ecf2; }
+#end .box { background: rgba(13,18,56,.62); border: 1px solid rgba(206,216,255,.2); border-radius: 26px; padding: 4px 18px; }
+#end h3 { font-size: 17px; font-weight: 600; line-height: 1.5; }
+#end table { width: 100%; border-collapse: collapse; line-height: 1.5; }
+#end caption { text-align: left; font-size: 18px; padding: 8px 0 5px; }
+#end th { font-weight: 400; text-align: left; font-size: 15px; padding: 7px 10px 7px 0; vertical-align: top; }
+#end td { text-align: right; font-size: 17px; line-height: 1.45; padding: 6px 0 7px; white-space: nowrap; }
+#end tr { border-top: 1px solid rgba(206,216,255,.2); }
+#end small { display: block; font-size: 13px; line-height: 1.5; color: var(--night2); }
+#end .note { font-size: 13.5px; line-height: 1.7; color: var(--night2); padding: 7px 0 8px; border-top: 1px solid rgba(206,216,255,.2); }
+#end .help p, #end .help li { font-size: 15px; line-height: 1.75; }
+#end .help p { margin-bottom: 10px; }
+#end .help ol { margin: 0 0 10px; padding-left: 1.5em; }
+#end .ct { border-top: 1px solid rgba(206,216,255,.2); padding: 10px 0 8px; }
+#end .ct div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 14px; }
+#end .ct h3 { font-size: 17px; }
+#end .help .mail { font-size: 16px; margin: 0; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+#end .help .ct p + p, #end .help .ct > p { font-size: 13.5px; line-height: 1.65; color: var(--night2); margin: 3px 0 0; }
+#end details { border-top: 1px solid rgba(206,216,255,.2); }
+#end .box > details:first-child { border-top: 0; }
+#end summary { cursor: pointer; padding: 10px 0; min-height: 44px; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 16px; line-height: 1.5; }
+#end .box > details > summary { font-size: 17px; min-height: 46px; padding: 8px 0; }
+#end summary::-webkit-details-marker { display: none; }
+#end summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: 0 5px 5px 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+#end details[open] > summary::after { transform: translateY(5px) rotate(225deg); }
+#end p, #end li, #ft p { word-break: auto-phrase; }
+#end strong { font-weight: 600; color: #ffe3a6; }
+@media (min-width: 900px) {
+  #end { padding-top: 150px; }
+  #end .g2 { grid-template-columns: 1fr 1fr; gap: 28px 48px; align-items: start; }
+  #end .safe { grid-column: 1/3; margin-bottom: 28px; padding: 76px 40px 80px; border-radius: 40px; } #end h2 { font-size: 48px; } #end .key { width: 68px; height: 92px; margin-bottom: 30px; } #end .safe p { max-width: 24em; margin-top: 28px; font-size: 24px; line-height: 1.55; }
+  #end .box { padding: 12px 26px; } #end th { font-size: 16px; } #end td { font-size: 20px; }
+}
+
+#ft { position: relative; z-index: 1; margin-top: 10px; color: var(--night); text-align: center; }
+#ft .sea { position: relative; height: max(174px, calc(9.4vw + 78px)); margin-top: -34px; overflow: hidden; }
+#ft .sea svg { position: absolute; left: 50%; }
+#ft .sea .b1 { width: max(1150px,108%); bottom: 56px; transform: translateX(-54%); }
+#ft .sea .b2 { width: max(1300px,114%); bottom: -3px; transform: translateX(-47%); }
+#ft .bt { margin-top: -1px; background: linear-gradient(#313d7c, #1b2456 60%); padding: 8px 24px calc(30px + env(safe-area-inset-bottom)); }
+#ft .logo { --lg-h: 34px; --lg-mint: #2cc9a8; display: flex; justify-content: center; }
+#ft ul { margin: 12px 0 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 28px; font-size: 16px; }
+#ft li a { display: inline-block; padding: 8px 0; color: #c9f1f5; }
+#ft p { font-size: 13.5px; color: #d9ddf4; line-height: 1.7; }
+/* 空は画面にくっつけておく（動かす計算をしないので、ずれない）。星と銀河は、上下のバーの後ろまで余裕をもって描く */
+#skw { overflow: clip; }
+#sky { overflow: visible; }
+#sky .st, #sky .mw, #sky .grain { top: -100px; height: calc(100% + 280px); }
+#hero h1 .nb { white-space: nowrap; }
+#hero h1 { font-size: clamp(28px, 9.4vw, 64px); }
+@media (min-width: 900px) { #hero h1 { font-size: min(58px, 4.5vw); } }
+#end .safe { background: none; border: 0; padding: 8px 0 26px; }
+#end .safe .get { margin-top: 0; }
+.soon { display: inline-block; margin-left: 2px; padding: 2px 10px; border-radius: 99px; border: 1px solid rgba(255,255,255,.45); color: #fff; font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: .04em; vertical-align: middle; }
+.hl2 { font-weight: 800; font-size: 1.16em; color: #23474f; padding: 0 4px; background: linear-gradient(transparent 58%,#ffe066 58%,#ffe066 92%,transparent 92%); }
+.hl2 b { color: #f5523f; font-weight: 800; }
+.aio { display: inline-block; margin: 18px 0 6px; line-height: 1.5; padding: 9px 22px; border-radius: 99px; background: #23474f; color: #fff; font-weight: 800; font-size: 17px; letter-spacing: .03em; box-shadow: 0 12px 26px -12px rgba(20,60,70,.6); }
+.aio span { color: #ffc94a; }
+.hd h2 { flex-wrap: wrap; row-gap: 0; }
+#map-h { display: block; white-space: normal; }
+@media (max-width: 1099px) { #hd nav .x { display: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="sk-c" viewBox="0 0 320 130"><path d="M58 126a44 44 0 0 1-6-87.600A62 62 0 0 1 160 26a52 52 0 0 1 82 26 38 38 0 0 1 24 74z"/></symbol>
+  <path id="sk-b" d="M0 130V84a70 70 0 0 1 108-28 92 92 0 0 1 160-8 66 66 0 0 1 104 30 80 80 0 0 1 130-14 104 104 0 0 1 186-14 72 72 0 0 1 112 26 86 86 0 0 1 148-18 98 98 0 0 1 176 2 66 66 0 0 1 104 20 84 84 0 0 1 144-18 76 76 0 0 1 128 24v44z"/>
+  <linearGradient id="sk-gn1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f9dd8"/><stop offset=".5" stop-color="#4c5a9e"/><stop offset="1" stop-color="#34417f"/></linearGradient>
+  <linearGradient id="sk-gn2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3bfee"/><stop offset=".45" stop-color="#5f6db2"/><stop offset="1" stop-color="#313d7c"/></linearGradient>
+</defs></svg>
+
+<div id="skw"><div id="sky" aria-hidden="true">
+  <div class="g" style="background:linear-gradient(#a1e7e0,#bdeaf0 45%,#d9f1fa 80%,#e6f6fb);box-shadow:0 -160px 0 #a1e7e0,0 160px 0 #e6f6fb"></div>
+  <div class="g" style="background:linear-gradient(#abdff5,#cdecf9 48%,#eaf8fd 85%,#f4fbfe);box-shadow:0 -160px 0 #abdff5,0 160px 0 #f4fbfe"></div>
+  <div class="g" style="background:linear-gradient(#1e2157,#332a69 34%,#5a3876 60%,#8b4670 80%,#a85466 93%,#a65a52);box-shadow:0 -160px 0 #1e2157,0 160px 0 #a65a52"></div>
+  <div class="g" style="background:linear-gradient(#0c133e,#16205a 55%,#2a3672 100%);box-shadow:0 -160px 0 #0c133e,0 160px 0 #2a3672"></div>
+  <div class="g" style="background:linear-gradient(#050820,#0a1137 50%,#152050 100%);box-shadow:0 -160px 0 #050820,0 160px 0 #152050"></div>
+  <div class="mw"><canvas></canvas><canvas></canvas></div>
+  <div class="st sa"><canvas></canvas></div><div class="st sb"><canvas></canvas></div><div class="st sc"><canvas></canvas></div>
+  <div class="cl cd1" style="fill:#fff">
+    <svg class="k1" viewBox="0 0 320 130"><use href="#sk-c"/></svg><svg class="k2" viewBox="0 0 320 130"><use href="#sk-c"/></svg><svg class="k3" viewBox="0 0 320 130"><use href="#sk-c"/></svg>
+  </div>
+  <div class="grain"></div>
+</div>
+
+
+</div>
+<header id="hd"><div class="w">
+  <a class="logo" href="#hero" aria-label="ポチッとデイズ"><svg class="lg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ポチッとデイズ" viewBox="-1 -10 716 116"><title>ポチッとデイズ</title><g id="lg-g">
+<g transform="translate(0 3) rotate(-5 52 50)"><g class="lg-l lg-po"><path fill="currentColor" d="M16.5 53C21.6 51.5 26.9 50.3 32.3 49.5C37.6 48.7 43.1 48.2 48.6 48C54 47.8 59.5 48 65 48.6C70.5 49.1 75.9 50 81.2 51.2A12.5 12.5 0 1 0 84 26.5C77.9 26.5 71.9 26.6 65.9 26.6C59.9 26.7 53.9 26.8 48 27C42 27.2 36 27.4 30.1 27.6C24.2 27.9 18.2 28.2 12.3 28.5A12.5 12.5 0 1 0 16.5 53ZM38.5 15.1C38.5 20.9 38.5 26.7 38.5 32.6C38.5 38.5 38.4 44.5 38.3 50.5C38.2 56.6 38 62.7 37.8 68.8C37.6 74.9 37.3 81.1 37 87.3A13 13 0 1 0 62.8 86C61.9 80 61.1 74 60.5 68C59.9 62.1 59.5 56.1 59.2 50.3C58.9 44.4 58.8 38.5 58.9 32.8C58.9 27 59.1 21.3 59.5 15.7A10.5 10.5 0 1 0 38.5 15.1ZM14.5 57.4C11.2 61.2 7.9 65 4.6 68.8A12.5 12.5 0 1 0 25.6 81.7C27.5 77.1 29.4 72.4 31.3 67.8A10 10 0 0 0 14.5 57.4ZM68 68.3C70.2 73 72.5 77.7 74.7 82.4A12.5 12.5 0 1 0 95 68.3C91.4 64.6 87.8 60.8 84.2 57.1A10 10 0 0 0 68 68.3Z"/><g class="lg-acc"><circle cx="95" cy="9" r="12" fill="#fff" stroke="#2a8cf0" stroke-width="9.5"/></g></g></g>
+<g transform="translate(111 -3) rotate(4 49 50)"><g class="lg-l lg-chi"><path fill="currentColor" d="M69.9 3.7C67.2 5.5 64.3 7.2 61 8.6C57.7 10.1 54.2 11.3 50.4 12.2C46.6 13.1 42.5 13.8 38.2 14.1C33.9 14.4 29.4 14.4 24.8 14A10 10 0 1 0 24.1 34C29.4 33.9 34.6 33.7 39.6 33.4C44.6 33.1 49.4 32.6 54.1 32C58.8 31.3 63.4 30.5 67.9 29.5C72.4 28.5 76.7 27.3 81 25.8A12.5 12.5 0 1 0 69.9 3.7ZM16.4 63C21.5 61.6 26.8 60.4 32.3 59.6C37.8 58.8 43.4 58.4 49.2 58.3C54.9 58.2 60.7 58.4 66.6 59.1C72.4 59.7 78.3 60.8 84.1 62.1A12.5 12.5 0 1 0 86.6 37.5C80.2 37.7 73.8 37.9 67.6 38C61.3 38.1 55 38.2 48.9 38.2C42.8 38.3 36.7 38.4 30.7 38.4C24.7 38.4 18.8 38.5 12.9 38.5A12.5 12.5 0 1 0 16.4 63ZM42.6 27.2C43.4 34.5 43.4 41 42.8 46.8C42.1 52.5 40.8 57.4 39 61.4C37.2 65.4 35 68.6 32.4 71.1C29.8 73.6 26.8 75.5 23.3 76.9A13 13 0 1 0 35.1 99.9C40.8 96.1 45.7 91.7 49.6 86.5C53.6 81.3 56.6 75.5 58.8 69.3C61 63 62.4 56.2 63.1 48.9C63.8 41.7 63.9 33.9 63.5 25.5A10.5 10.5 0 1 0 42.6 27.2Z"/></g></g>
+<g transform="translate(215 8)"><g class="lg-l lg-tsu"><rect class="lg-rim" y="11" width="90" height="84" rx="33" fill="#c43426"/><g class="lg-cap"><rect width="90" height="84" rx="33" fill="#f5523f"/><path fill="#fff" d="M13.2 34.8C14.3 38.6 15.3 42.3 16.3 46.1A8 8 0 1 0 31.3 40.6C29.6 37.1 28 33.6 26.4 30.1A7 7 0 0 0 13.2 34.8ZM35.1 29.2C35.8 33 36.5 36.7 37.1 40.4A8 8 0 1 0 52.5 36.2C51.2 32.7 49.9 29.1 48.6 25.6A7 7 0 0 0 35.1 29.2ZM61 30.7C61.4 34.9 61 38.4 60 41.5C59.1 44.6 57.5 47.1 55.4 49.4C53.2 51.6 50.4 53.6 46.7 55.2C43 56.7 38.5 57.8 33.2 58.3A8.8 8.8 0 1 0 36.1 75.5C42.4 73.9 48.1 72 53.2 69.5C58.3 67 62.8 64 66.5 60.2C70.2 56.4 73.2 52 75.2 47C77.3 42.1 78.5 36.6 79 30.7A9 9 0 1 0 61 30.7Z"/></g></g></g>
+<g transform="translate(312 15) rotate(3 36.1 50) scale(0.86)"><g class="lg-l lg-to"><path fill="currentColor" d="M14.8 19.6C15.8 22.1 16.7 24.6 17.6 27.1C18.5 29.5 19.4 31.9 20.3 34.3C21.2 36.6 22.1 38.9 23.1 41.1C24 43.3 25 45.4 26.1 47.5A10 10 0 1 0 43.6 37.9C42.9 36.6 42.2 35.2 41.6 33.7C41 32.1 40.6 30.4 40.2 28.6C39.9 26.7 39.7 24.8 39.6 22.8C39.5 20.8 39.6 18.7 39.9 16.6A13 13 0 1 0 14.8 19.6ZM70 16.6C61.4 19.4 53.4 22.3 46.1 25.5C38.8 28.6 32.2 32 26.4 35.9C20.7 39.9 15.7 44.3 11.9 49.9C8.3 55.4 6 62 6 69C6 76.5 8.8 84 13.8 89C18.9 94.1 25.3 96.7 31.9 98.2C38.5 99.7 45.6 100.1 53.1 99.9C60.7 99.7 68.6 99 76.8 97.9A13 13 0 1 0 71.8 72.4C64.7 74.2 57.8 75.5 51.7 76.1C45.6 76.7 40.2 76.6 36.3 75.9C32.5 75.2 30.3 74 29.4 73.2C28.5 72.3 28 71.8 28 69C28 66.5 28.6 64.6 30.2 62.3C31.8 60 34.6 57.4 38.7 54.8C42.8 52.3 48.2 49.8 54.6 47.6C61.1 45.4 68.5 43.4 76.6 41.7A13 13 0 1 0 70 16.6Z"/></g></g>
+<g transform="translate(389.2 1) rotate(-4 52 50)"><g class="lg-l lg-de"><path fill="currentColor" d="M26.9 33.3C29.3 32.5 31.7 31.9 34.1 31.5C36.6 31 39 30.8 41.4 30.8C43.8 30.7 46.2 30.9 48.4 31.2C50.6 31.5 52.6 31.9 54.5 32.5A12 12 0 1 0 56 9.2C53.7 9.6 51.2 9.9 48.7 10.2C46.2 10.5 43.5 10.6 40.9 10.8C38.2 10.9 35.5 10.9 32.7 10.8C30 10.7 27.2 10.4 24.5 10.1A12 12 0 1 0 26.9 33.3ZM16.4 64C21.5 62.6 26.8 61.4 32.4 60.6C37.9 59.8 43.6 59.4 49.4 59.3C55.3 59.2 61.2 59.4 67.2 60.1C73.1 60.7 79.2 61.8 85.1 63.2A12.5 12.5 0 1 0 87.6 38.5C81 38.7 74.5 38.9 68.1 39C61.7 39.1 55.4 39.2 49.2 39.2C42.9 39.3 36.8 39.3 30.7 39.4C24.7 39.4 18.8 39.5 12.9 39.5A12.5 12.5 0 1 0 16.4 64ZM41.6 51.6C42.2 55.4 42.2 58.8 41.7 61.7C41.2 64.6 40.3 66.9 39.1 68.9C37.8 70.9 36.2 72.6 34.2 74C32.2 75.4 29.7 76.6 26.6 77.4A13 13 0 1 0 37 101C41.5 98.1 45.5 94.9 49 91.2C52.5 87.6 55.3 83.5 57.5 79.1C59.6 74.7 61 69.9 61.8 65C62.6 60 62.8 54.9 62.5 49.4A10.5 10.5 0 1 0 41.6 51.6Z"/><g class="lg-acc"><path fill="#ffa514" d="M72.1 12.3C72.8 16.4 73.5 20.5 74.1 24.6A10 10 0 1 0 92.9 18.4C90.9 14.7 89 11 87.1 7.3A8 8 0 0 0 72.1 12.3Z"/><path fill="#ffa514" d="M94.1 7.3C94.8 11.4 95.5 15.5 96.1 19.6A10 10 0 1 0 114.9 13.4C112.9 9.7 111 6 109.1 2.3A8 8 0 0 0 94.1 7.3Z"/></g></g></g>
+<g transform="translate(498.2 4) rotate(4 44 50)"><g class="lg-l lg-i"><path fill="currentColor" d="M65 8C62.7 12.3 59.8 16.3 56.4 20.1C53 23.9 49 27.5 44.5 30.7C39.9 33.8 34.9 36.7 29.3 39C23.8 41.4 17.7 43.4 11.3 44.8A12.5 12.5 0 1 0 19.2 68.4C26.1 65.2 32.6 62 38.8 58.6C45.1 55.2 50.9 51.7 56.4 47.9C61.9 44.1 67.1 40.1 72 35.9C76.8 31.6 81.3 27 85.5 22.1A12.5 12.5 0 1 0 65 8ZM44 42.2C44.1 46.1 44.1 49.9 44 53.6C43.9 57.4 43.7 61.1 43.5 64.8C43.2 68.4 42.9 72 42.5 75.6C42.1 79.1 41.7 82.6 41.2 86A13 13 0 1 0 67 87.2C66.7 83.5 66.5 79.8 66.3 76.1C66 72.4 65.8 68.6 65.5 64.8C65.3 61 65 57.1 64.7 53.2C64.5 49.3 64.2 45.4 64 41.4A10 10 0 0 0 44 42.2Z"/></g></g>
+<g transform="translate(590.2 0) rotate(-3 56 50)"><g class="lg-l lg-zu"><path fill="currentColor" d="M19 35.3C22.9 34.7 26.8 34.2 30.8 33.8C34.8 33.3 38.8 33 42.9 32.7C46.9 32.5 51 32.4 55.2 32.3C59.3 32.3 63.4 32.3 67.6 32.5A10.5 10.5 0 1 0 67.6 11.5C63.4 11.7 59.2 11.8 55 11.8C50.8 11.9 46.6 11.8 42.5 11.7C38.3 11.7 34.2 11.5 30.1 11.3C26 11.1 22 10.9 18 10.5A12.5 12.5 0 1 0 19 35.3ZM57.7 20C56.4 26.7 54.4 33 51.7 38.7C49 44.4 45.7 49.5 41.8 54.2C37.8 58.9 33.2 63 28 66.6C22.7 70.2 16.8 73.3 10.3 75.9A13 13 0 1 0 21.7 99.2C29.1 94.7 35.8 89.9 41.9 84.6C48 79.3 53.4 73.5 58.1 67.3C62.8 61.1 66.8 54.4 70.2 47.3C73.5 40.2 76.1 32.6 78.2 24.6A10.5 10.5 0 1 0 57.7 20ZM48.1 69.7C50.6 71.1 53 72.7 55.4 74.4C57.7 76.1 59.9 78 62 80C64 82 66 84.2 67.8 86.5C69.7 88.8 71.4 91.2 72.9 93.7A13 13 0 1 0 92.2 76.9C89.4 74.6 86.6 72.4 83.8 70.3C81 68.1 78.2 66 75.4 64C72.6 62 69.7 60 66.9 58.1C64 56.2 61.2 54.3 58.3 52.5A10 10 0 1 0 48.1 69.7Z"/><g class="lg-acc"><path fill="#059a7e" d="M81.1 13.3C81.8 17.4 82.5 21.5 83.1 25.6A10 10 0 1 0 101.9 19.4C99.9 15.7 98 12 96.1 8.3A8 8 0 0 0 81.1 13.3Z"/><path fill="#059a7e" d="M103.1 8.3C103.8 12.4 104.5 16.5 105.1 20.6A10 10 0 1 0 123.9 14.4C121.9 10.7 120 7 118.1 3.3A8 8 0 0 0 103.1 8.3Z"/></g></g></g>
+</g></svg></a>
+  <nav aria-label="ページ"><a class="s" href="#rec">記録</a><a class="s" href="#an">分析</a><a class="s x" href="#nikki">日記</a><a class="s" href="#map">マップ</a><a class="s" href="#am">アニマ</a><a class="s" href="#kokoro">ストレス分析</a><a class="s" href="#support">サポート</a><a href="privacy.html">プライバシーポリシー</a></nav><span class="get ">近日公開</span>
+</div></header>
+
+<main>
+<section id="hero">
+  <div class="w gr">
+    <div>
+      <p class="ey" lang="en">Pochit Days</p>
+      <h1><span class="nb">自分のこころを、</span><br><span class="nb">深く知ろう。</span></h1>
+      <p class="lead"><span class="nb hl2">同時に<b>日記</b>も出来上がる。</span><br><span class="nb">することは、</span><span class="nb">ポチッと押すだけ。</span><br><span class="aio"><span>「オールインワン」</span>アプリです。</span></p>
+      <p class="soon"><span class="get ">App Storeで近日公開</span></p>
+    </div>
+    <div class="pn"><video src="img/now.mp4" poster="img/now-poster.webp" width="620" height="1346" muted loop playsinline preload="metadata" aria-label="ポチッとデイズの「いま」の画面。草原に座るレッサーパンダと、「感情を記録する」「予定を記録する」のボタン"></video></div>
+  </div>
+  <div class="bank" aria-hidden="true"><svg viewBox="0 0 1500 130" fill="#fdffff"><use href="#sk-b"/></svg></div>
+</section>
+
+<section id="rec" class="show" role="group" aria-roledescription="スライドショー" aria-labelledby="rec-h">
+  <div class="hd"><h2 id="rec-h"><span class="nb">今の自分の</span><span class="nb">感情を記録。</span></h2></div>
+  <div class="row" tabindex="0" role="group" aria-label="記録のスライド">
+    <article class="sl">
+      <div class="tx"><h3><span class="nb">ポチッと</span><br><span class="nb">1タップ。</span></h3></div>
+      <div class="pic"><div class="two"><figure class="cd cd2" style="--r:1.293;translate:-4% 0"><img src="img/c66-now.webp" width="1272" height="984" alt="「14時、いまどんな気持ち？」の画面。イライラ、ふあん、ふつう、わくわく、かなしい、つかれた、おだやか、うれしいの8つ" loading="lazy" decoding="async" draggable="false"><b class="tap" style="left:61.8%;top:79.5%"></b></figure><figure class="cd toast" style="--r:1.273;translate:7% 0"><img src="img/c65-who.webp" width="1272" height="999" alt="「誰と？」を選ぶ画面。ひとり、家族、同僚、上司、ゆうと、鈴木さん、友達" loading="lazy" decoding="async" draggable="false"></figure></div></div>
+    </article>
+    <article class="sl">
+      <div class="tx"><h3><span class="nb">通知バナーからも、</span><br><span class="nb">Apple Watchからも。</span></h3></div>
+      <div class="pic"><div class="wts"><div class="wa x"><div><div><img src="img/watch-1.jpg" width="300" height="367" alt="Apple Watchで気持ちを選ぶ画面" loading="lazy" decoding="async" draggable="false"></div></div></div><div class="wa y"><div><div><img src="img/watch-2.jpg" width="300" height="367" alt="Apple Watchで「うれしい」を残した画面" loading="lazy" decoding="async" draggable="false"></div></div></div></div></div>
+    </article>
+  </div>
+  <div class="ctl"></div>
+</section>
+
+<section id="an" class="show ngt" role="group" aria-roledescription="スライドショー" aria-labelledby="an-h">
+  <div class="hd"><h2 id="an-h"><span class="nb">感情の傾向を、</span><span class="nb">分析できる。</span></h2></div>
+  <div class="row" tabindex="0" role="group" aria-label="分析のスライド">
+    <article class="sl">
+      <div class="tx"><h3>気分の波を、ひと目で。</h3></div>
+      <div class="pic" style="--g:rgba(255,170,140,.26)"><figure class="cd" style="--r:1.317"><img src="img/c64-wave.webp" width="1168" height="887" alt="1週間の気分の波。いちばん高めは日曜の夕方、家族と遊び。いちばん低めは月曜の夕方、ひとりで仕事（推定）。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:11.65%;top:28.07%;width:86.13%;height:55.47%"></i></figure></div>
+    </article>
+    <article class="sl">
+      <div class="tx"><h3><span class="nb">テーマを掛け合わせる。</span> <span class="plus">Plus</span></h3></div>
+      <div class="pic" style="--g:rgba(255,130,100,.28)"><figure class="cd" style="--r:0.9756"><img src="img/c64-cross.webp" width="1200" height="1230" alt="掛け合わせ。何してた×天気。食事はどの天気でも高め。スマホは晴れの日に低め、くもりや雨・雪の日に高め。色が濃いほど、ふつうとの差が大きい。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:15.75%;top:34.63%;width:80.17%;height:53.58%"></i></figure></div>
+    </article>
+    <article class="sl">
+      <div class="tx"><h3>睡眠と気分を、並べる。</h3></div>
+      <div class="pic" style="--g:rgba(140,120,255,.38)"><div class="stk" style="--k:0.8151"><figure class="cd s1" style="--r:1.381"><img src="img/c6-sleepch.webp" width="1168" height="846" alt="この2週間の睡眠。長く眠った日ほど、次の日の気分は高めが多い。" loading="lazy" decoding="async" draggable="false"></figure><figure class="cd s2" style="--r:1.990"><img src="img/c64-sleep.webp" width="1168" height="587" alt="睡眠と、次の日の気分。長く眠った次の日は高め、短かった次の日は低め。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:64.90%;top:34.58%;width:32.88%;height:25.55%"></i><i class="l" style="left:43.84%;top:65.24%;width:20.55%;height:25.89%;--d:0.10s"></i></figure></div></div>
+    </article>
+    <article class="sl">
+      <div class="tx"><h3>スマホの時間と気分も。</h3></div>
+      <div class="pic" style="--g:rgba(90,200,170,.26)"><figure class="cd" style="--r:1.389"><img src="img/c64-smart2w.webp" width="1168" height="841" alt="この2週間のスマホの時間と、その日の気分。長く使った日は低め、短く使った日は高めが多い。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:15.58%;top:27.48%;width:82.26%;height:58.51%"></i></figure></div>
+    </article>
+    <article class="sl">
+      <div class="tx"><h3>気になったら、AIに聞く。</h3></div>
+      <div class="pic" style="--g:rgba(100,210,200,.26)"><img class="ask" src="img/c4-ask.webp" width="341" height="87" alt="質問「睡眠と関係ある？」" loading="lazy" decoding="async" draggable="false"><figure class="cd ai" style="--r:1.697"><img src="img/c6-ai.webp" width="1200" height="707" alt="答え。睡眠が短めの次の日は、気分が低めのことが多いです。いっしょに起きやすいだけで、理由とは限りません。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:2.2%;top:24.6%;width:94.6%;height:5.4%"></i><i class="r" style="left:2.2%;top:38.2%;width:94.6%;height:5.4%;--d:0.10s"></i></figure></div>
+    </article>
+    <article class="sl">
+      <div class="tx"><h3><span class="nb">将来の気分まで予想。</span><br><span class="nb">「気分予報」</span></h3></div>
+      <div class="pic" style="--g:rgba(110,160,255,.28)"><figure class="cd" style="--r:1.102"><img src="img/c65-plan.webp" width="1192" height="1080" alt="12月22日の予想。気分の流れのグラフと、定例ミーティングの気持ち。予定中しんどめ、予定後ごきげん寄り。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:17.30%;top:24.93%;width:81.16%;height:32.27%"></i></figure></div>
+    </article>
+  </div>
+  <div class="ctl"></div>
+  <p class="more">ほかにも、たくさん分析できます。</p>
+</section>
+
+<section id="nikki" class="show ngt" role="group" aria-roledescription="スライドショー" aria-labelledby="nikki-h">
+  <div class="hd"><h2 id="nikki-h"><span class="nb">今までの記録は、</span><span class="nb">日記になる。</span></h2></div>
+  <div class="row" tabindex="0" role="group" aria-label="日記のスライド">
+    <article class="sl" data-t="8.6">
+      <div class="tx"><h3><span class="nb">一言そえて、</span><br><span class="nb">1日をふりかえる。</span></h3></div>
+      <div class="pic"><figure class="cd" id="diary" style="--r:.8025"><video src="img/diary-day.mp4" poster="img/diary-day.webp" data-first="img/diary-first.webp" width="780" height="972" muted playsinline preload="none" aria-label="「日記を見る」のマップ。12月1日の道のりを、線が描いていく。朝はおだやか、昼はカフェで同僚と食事、うれしい。一言「けんたとランチ。また行きたい店」"></video></figure></div>
+    </article>
+    <article class="sl">
+      <div class="tx"><h3><span class="nb">カレンダーで、</span><br><span class="nb">ひと月を見わたす。</span></h3></div>
+      <div class="pic" style="--g:rgba(255,190,120,.26)"><figure class="cd" style="--r:1.188"><img src="img/c66-cal.webp" width="1200" height="1010" alt="カレンダー。12月の1日ごとに、天気と気温と、その日の気分の色が並ぶ" loading="lazy" decoding="async" draggable="false"></figure></div>
+    </article>
+  </div>
+  <div class="ctl"></div>
+</section>
+
+<section id="map" class="show ngt" role="group" aria-roledescription="スライドショー" aria-labelledby="map-h">
+  <div class="hd"><h2 id="map-h"><span class="nb">感情を地図で見ると、</span><br><span class="nb">知らなかった</span><span class="nb">気づきが見える。</span></h2></div>
+  <div class="row" tabindex="0" role="group" aria-label="マップのスライド">
+    <article class="sl">
+      <div class="tx"><h3><span class="nb">どこで、</span><br><span class="nb">どんな気持ちだったか。</span></h3></div>
+      <div class="pic" style="--g:rgba(255,140,100,.28)"><figure class="cd" style="--r:.5401"><img src="img/c11-map-mine.webp" width="1320" height="2444" alt="じぶんのマップ。この30日の気持ちが、渋谷や目黒のあたりに色で広がっている" loading="lazy" decoding="async" draggable="false"></figure></div>
+    </article>
+    <article class="sl">
+      <div class="tx"><h3><span class="nb">みんなの心模様も、</span><br><span class="nb">地図で見られる。</span> <span class="soon">近日公開</span></h3></div>
+      <div class="pic" style="--g:rgba(120,150,255,.3)"><figure class="cd" style="--r:.6471"><img src="img/c11-map-all.webp" width="1320" height="2040" alt="みんなのマップ。先週の気持ちを、約4km四方ごとにまとめて色で表示" loading="lazy" decoding="async" draggable="false"></figure></div>
+    </article>
+  </div>
+  <div class="ctl"></div>
+</section>
+
+<section id="am" class="show ngt" role="group" aria-roledescription="スライドショー" aria-labelledby="am-h">
+  <div class="hd"><h2 id="am-h"><span>あなたの個性を映す、</span><span class="am-n">「アニマ<span>」</span>。</span></h2></div>
+  <div class="row" tabindex="0" role="group" aria-label="アニマのスライド">
+    <article class="sl">
+      <div class="tx"><h3><span class="nb">アニマは、</span><br><span class="nb">十人十色。</span></h3></div>
+      <div class="pic" style="--g:rgba(255,236,214,.3)"><figure class="am-hero am-arch"><div class="am-in"><img src="img/c4-am-hero.webp" width="820" height="1093" alt="草の丘にすわって空を見上げる、レッサーパンダのアニマ" loading="lazy" decoding="async" draggable="false"></div></figure></div>
+    </article>
+    <article class="sl">
+      <div class="tx"><h3><span class="nb">ピッタリの子を</span><br><span class="nb">あなたに。</span></h3></div>
+      <div class="pic" style="--g:rgba(255,236,214,.24)"><ul class="am-8"><li style="--d:0.00s"><img src="img/c10-am-redpanda.webp" width="440" height="440" alt="アニマのレッサーパンダ" loading="lazy" decoding="async" draggable="false">レッサーパンダ</li><li style="--d:0.03s"><img src="img/c10-am-cat.webp" width="440" height="440" alt="アニマのネコ" loading="lazy" decoding="async" draggable="false">ネコ</li><li style="--d:0.06s"><img src="img/c10-am-owl.webp" width="440" height="440" alt="アニマのフクロウ" loading="lazy" decoding="async" draggable="false">フクロウ</li><li style="--d:0.09s"><img src="img/c10-am-rabbit.webp" width="440" height="440" alt="アニマのウサギ" loading="lazy" decoding="async" draggable="false">ウサギ</li><li style="--d:0.12s"><img src="img/c10-am-dog.webp" width="440" height="440" alt="アニマのイヌ" loading="lazy" decoding="async" draggable="false">イヌ</li><li style="--d:0.15s"><img src="img/c10-am-squirrel.webp" width="440" height="440" alt="アニマのリス" loading="lazy" decoding="async" draggable="false">リス</li><li style="--d:0.18s"><img src="img/c10-am-wolf.webp" width="440" height="440" alt="アニマのオオカミ" loading="lazy" decoding="async" draggable="false">オオカミ</li><li style="--d:0.21s"><img src="img/c10-am-deer.webp" width="440" height="440" alt="アニマのシカ" loading="lazy" decoding="async" draggable="false">シカ</li></ul></div>
+    </article>
+    <article class="sl" data-t="5.6">
+      <div class="tx"><h3><span class="nb">あなたの記録で、個性で、</span><br><span class="nb">姿が変わる。</span></h3></div>
+      <div class="pic" style="--g:rgba(190,170,255,.28)"><div class="am-stage">
+        <figure class="am-a am-arch"><div class="am-in"><img src="img/c4-am-hero.webp" width="820" height="1093" alt="はじめの姿のアニマ" loading="lazy" decoding="async" draggable="false"></div></figure>
+        <figure class="am-b am-arch"><svg class="am-ar" viewBox="0 0 52 32" aria-hidden="true"><path pathLength="1" d="M4 6.500C28 3 47.500 7 46 29.500"/><path pathLength="1" d="M38 22L45.900 30L54.500 23"/></svg><div class="am-in"><img class="am-halo" src="img/c4-am-halo.webp" width="410" height="546" alt="" loading="lazy" decoding="async" draggable="false"><img src="img/c4-am-q.webp" width="615" height="820" alt="黒いシルエットのアニマ。どんな姿になるかは、まだわからない" loading="lazy" decoding="async" draggable="false"><span class="am-q" aria-hidden="true">？</span></div></figure>
+      </div></div>
+    </article>
+    <article class="sl">
+      <div class="tx"><h3><span class="nb">その個性は、</span><br><span class="nb">共有できる。</span></h3></div>
+      <div class="pic" style="--g:rgba(190,150,255,.28)"><figure class="cd" style="--r:.7663"><img class="rd" src="img/c9-share.webp" width="1000" height="1305" alt="共有できる画像「いまのわたし」。あたたかさ、おだやか、安定の3つと、のんびり、人と過ごす、習慣、感情豊かのバランス" loading="lazy" decoding="async" draggable="false"></figure></div>
+    </article>
+  </div>
+  <div class="ctl"></div>
+</section>
+
+<section id="kokoro" class="show ngt" role="group" aria-roledescription="スライドショー" aria-labelledby="kokoro-h">
+  <div class="hd"><h2 id="kokoro-h">ストレス分析も。 <span class="plus">Plus</span></h2></div>
+  <div class="row" tabindex="0" role="group" aria-label="こころをのぞくのスライド">
+    <article class="sl" data-t="5.2">
+      <div class="tx"><h3><span class="nb">こころの負担が、</span><br><span class="nb">見える。</span></h3></div>
+      <div class="pic" style="--g:rgba(96,170,255,.4)"><figure class="cup"><video src="img/cup.mp4" poster="img/scr-sp-home.webp" width="780" height="1694" muted loop playsinline preload="none" aria-label="アプリの画面「こころのコップ」。コップの水がゆれている。半分より、少し下"></video></figure></div>
+    </article>
+    <article class="sl">
+      <div class="tx"><h3><span class="nb">いつ、負担が多いか。</span><br><span class="nb">それは、何か。</span></h3></div>
+      <div class="pic" style="--g:rgba(150,140,255,.28)"><figure class="ko ko-week"><img src="img/c6-week.webp" width="1198" height="430" alt="アプリの画面「負担を、のぞいてみる」。今日から土曜までの負担の線で、木曜がいちばん高い" loading="lazy" decoding="async" draggable="false"><i style="left:8.7%;top:47.2%;--d:0.05s"></i><i style="left:22.5%;top:45.5%;--d:0.11s"></i><i style="left:36.2%;top:37.6%;--d:0.17s"></i><i style="left:50%;top:35.5%;--d:0.23s"></i><i style="left:63.7%;top:31.2%;--d:0.29s"></i><i style="left:77.4%;top:33.3%;--d:0.35s"></i><i style="left:91.2%;top:42.4%;--d:0.41s"></i></figure><figure class="ko ko-load"><img src="img/c4-load1.webp" width="1148" height="508" alt="つらい気持ちが多い：勉強の時間。勉強のとき10回に7回、ふだん10回に3回" loading="lazy" decoding="async" draggable="false"></figure></div>
+    </article>
+    <article class="sl" data-t="7.4">
+      <div class="tx"><h3><span class="nb">書いて、</span><br><span class="nb">手放す。</span></h3></div>
+      <div class="pic" style="--g:rgba(170,150,255,.34)"><figure class="cd" id="memo-pic" style="--r:1.213"><img src="img/c5-memo.webp" width="1200" height="989" alt="アプリの画面「書いて、手放す」。メモと「手放す」ボタン" loading="lazy" decoding="async" draggable="false"><span class="ers" aria-hidden="true"><i style="top:0%;--d:1.30s"></i><i style="top:25.2%;--d:1.68s"></i><i style="top:51%;--d:2.06s"></i><i style="top:77.5%;--d:2.44s"></i></span><span class="me-btn" aria-hidden="true"><b></b><b></b></span></figure></div>
+    </article>
+    <article class="sl">
+      <div class="tx"><h3><span class="nb">鍵がかかるから、</span><br><span class="nb">ほかの人は見られません。</span></h3></div>
+      <div class="pic" style="--g:rgba(255,214,140,.14)"><svg class="lk" viewBox="0 0 264 264" role="img" aria-label="鍵の印"><defs><radialGradient id="lk-g"><stop stop-color="#463c2d"/><stop offset="1" stop-color="#2d271e"/></radialGradient></defs><circle cx="132" cy="132" r="130" fill="url(#lk-g)" stroke="#c3ab7f" stroke-width="4"/><circle class="lk-r" cx="132" cy="140" r="62" fill="none" stroke="#ffe1a8" stroke-width="5"/><g class="lk-b"><path class="lk-s" fill="none" stroke="#ffe1a8" stroke-width="12" d="M109 121V104.500a22.750 22.750 0 0 1 45.500 0V150"/><rect x="92" y="118.500" width="79" height="68" rx="11" fill="#ffe1a8"/><path fill="#3a3226" d="M131.700 139.500a8.500 8.500 0 0 1 4.600 15.600l2.200 11.400h-13.600l2.200-11.400a8.500 8.500 0 0 1 4.600-15.600Z"/></g></svg><figure class="ko me-card"><img src="img/c4-lock1.webp" width="1148" height="289" alt="これまでのメモ。日付の横に鍵の印" loading="lazy" decoding="async" draggable="false"></figure><figure class="ko me-card"><img src="img/c4-lock2.webp" width="1148" height="229" alt="これまでのメモ。日付の横に鍵の印" loading="lazy" decoding="async" draggable="false"></figure></div>
+    </article>
+  </div>
+  <div class="ctl"></div>
+</section>
+
+<section id="end">
+  <div class="w g2">
+    <div class="safe">
+      <span class="get ">App Storeで近日公開</span>
+    </div>
+    <div class="box price" id="price">
+      <table>
+        <caption>料金</caption>
+        <tr><th scope="row">アプリ<small>広告が表示されます</small></th><td>無料</td></tr>
+        <tr><th scope="row"><span class="nb">ポチッとデイズ</span> <span class="nb">Plus</span><small>はじめての方は1週間無料</small></th><td>月額360円<br>年額2,880円</td></tr>
+        <tr><th scope="row"><span class="nb">広告を</span><span class="nb">非表示にする</span><small>1回だけの購入</small></th><td>450円</td></tr>
+      </table>
+      <p class="note">2つは別々の商品です。Plusに入っても、<span class="nb">広告は表示されます。</span><span class="nb">くわしくは<a href="terms.html#plus">利用規約</a>へ。</span></p>
+    </div>
+    <div class="help" id="support">
+      <div class="box">
+<details>
+  <summary>サポート</summary>
+<details>
+  <summary>記録のしかた</summary>
+  <p>アプリを開いて、いまの気持ちを選びます。お知らせの通知を長押しすると、通知の中でも記録できます。</p>
+  <p>記録しなかった時間は、空いたままで<span class="nb">大丈夫です。</span></p>
+</details>
+<details>
+  <summary>お知らせの時間を変える</summary>
+  <p>アプリの「設定」→「お知らせ」で、時間帯と間隔を変えられます。</p>
+  <p>届かないときは、iPhoneの「設定」→「通知」→「ポチッとデイズ」で、通知が許可されているかを見てください。</p>
+</details>
+<details>
+  <summary>新しいiPhoneに移す</summary>
+  <ol>
+    <li>前のiPhoneで、「設定」→「データと引き継ぎ」→「引き継ぎファイルを書き出す」</li>
+    <li>AirDropや「ファイル」で、新しいiPhoneに送る</li>
+    <li>新しいiPhoneの同じ画面で読み込む</li>
+  </ol>
+  <p>鍵付きのメモも移すときは、書き出す前に、同じ画面で本人の確認をしてください。</p>
+  <p><strong>iPhoneをなくしたときに、こちらで元に戻すことは<span class="nb">できません。</span></strong>ときどき書き出しておくと<span class="nb">安心です。</span></p>
+</details>
+<details>
+  <summary>Plusを解約する</summary>
+  <p>iPhoneの「設定」→ 自分の名前 →「サブスクリプション」→「ポチッとデイズ Plus」から解約できます。アプリを消しただけでは、<span class="nb">解約になりません。</span></p>
+  <p><a href="https://support.apple.com/ja-jp/118428">Appleの案内</a></p>
+</details>
+<details>
+  <summary>記録を直す、消す</summary>
+  <p>「カレンダー」でその日を開き、記録を選びます。一言や場所などを直せます。選んだ気持ちは、あとから変えられません。</p>
+  <p>いまの時間の記録は、次の時間になると<span class="nb">消せます。</span></p>
+</details>
+<details>
+  <summary>Googleカレンダーをはずす</summary>
+  <p>「設定」→「カレンダー」→「はずす」。Googleへのアクセスも取り消されます。</p>
+  <p>記録とつながった予定の名前などは残ります。消すときは、「設定」→「データと引き継ぎ」→「すべてのデータを削除」を使います。</p>
+</details>
+<details>
+  <summary>購入を復元する</summary>
+  <p>買ったときと同じApple Accountで、アプリの「設定」にある「購入を復元」を押します。</p>
+</details>
+<details>
+  <summary>返金について</summary>
+  <p>お支払いはAppleが扱っています。<a href="https://support.apple.com/ja-jp/118223">Appleの返金の手続き</a>からお申し込みください。</p>
+</details>
+<details>
+  <summary>広告を報告する</summary>
+  <p>広告のそばに「広告について」があるときは、そこから「この広告を報告」を押します。</p>
+  <p>ないときは、広告の見出しか画面の写しを、下のメールアドレスに送ってください。</p>
+</details>
+<details>
+  <summary>データをすべて消す</summary>
+  <p>アプリの「設定」→「データと引き継ぎ」→「すべてのデータを削除」。もとに<span class="nb">戻せません。</span></p>
+  <p>Plusの解約は、別に必要です。</p>
+</details>
+<details>
+  <summary>「こころのコップ」などの目安について</summary>
+  <p>「こころのコップ」などの目安は、記録・予定・睡眠などから出しています。</p>
+  <p>心配なときは、医師に相談してください。</p>
+</details>
+</details>
+<details>
+  <summary>つらいときは</summary>
+  <p>話を聞いてもらえる窓口があります。<a href="https://www.mhlw.go.jp/mamorouyokokoro/">まもろうよ こころ（厚生労働省）</a></p>
+  <p>いますぐ身の危険を感じるときは、119番に連絡してください。</p>
+</details>
+<details>
+  <summary>Googleカレンダーをつなぐとき</summary>
+          <p>つなぐかどうかは自由です。読んだ予定は、アプリの中での表示、気分の予想、分析と目安、記録との結びつけ、「誰と」などの候補、予定のお知らせに使います。「天気」がオンのときは、天気を調べるため、予定の場所の名前をAppleの地図に送ります。</p>
+          <p>予定を追加するのは、あなたが「カレンダーに入れる」で決めたときだけです。<span class="nb">広告には使いません。</span><br><span class="nb">くわしくは<a href="privacy.html#google">Googleのデータの扱い</a>へ。</span></p>
+</details>
+        <div class="ct" id="contact">
+        <div><h3>お問い合わせ</h3><p class="mail"><a href="mailto:otabuchi1010@gmail.com">otabuchi1010@gmail.com</a></p></div>
+        <p>iPhoneの機種とiOSのバージョンも書いてください。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="ft">
+  <div class="sea" aria-hidden="true"><svg class="b1" viewBox="0 0 1500 130" fill="url(#sk-gn1)"><use href="#sk-b"/></svg><svg class="b2" viewBox="0 0 1500 130" fill="url(#sk-gn2)"><use href="#sk-b"/></svg></div>
+  <div class="bt">
+    <p class="logo"><svg class="lg" role="img" aria-label="ポチッとデイズ" viewBox="-1 -10 716 116"><use href="#lg-g"/></svg></p>
+    <nav aria-label="フッター"><ul>
+      <li><a href="#support">サポート</a></li>
+      <li><a href="privacy.html">プライバシーポリシー</a></li>
+      <li><a href="terms.html">利用規約</a></li>
+      <li><a href="privacy.html#google">Googleのデータの扱い</a></li>
+    </ul></nav>
+    <p>Kohsuke Miyazaki</p>
+    <p><span class="nb">ポチッとデイズは医療機器ではなく、</span><span class="nb">診断や治療のための</span><span class="nb">ものではありません。</span></p>
+    <p><span class="nb">画面の中の記録や予定は見本です。</span><span class="nb">AIは、Apple Intelligenceがオンの</span><span class="nb">対応iPhoneで使えます。</span><span class="nb">天気のデータは、Apple Weather。</span></p>
+  </div>
+</footer>
+<script>
+(function () {
+  'use strict';
+  var D = document, R = D.documentElement; 
+  var $ = function (s, r) { return (r || D).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || D).querySelectorAll(s)); };
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cl = function (v, a, b) { return v < a ? a : v > b ? b : v; }, sm = function (t) { t = cl(t, 0, 1); return t * t * (3 - 2 * t); };
+
+  var seen = function (el, th, on, off) {
+    if (!('IntersectionObserver' in window)) return on();
+    new IntersectionObserver(function (es) { es[es.length - 1].isIntersecting ? on() : off && off(); }, { threshold: th }).observe(el);
+  };
+
+  var key = $('#end .key');
+  if (key) { seen(key, .9, function () { key.classList.add('on'); }); seen(key, 0, function () {}, function () { key.classList.remove('on'); }); }
+
+  /* ---------- 空 ---------- */
+  var sky = $('#sky'), G = $$('.g', sky), N = G.length;
+  /* 空は5枚だけ。章が変わったら、いまの空から次の空へ、まっすぐ1回だけ溶かす（動きはCSSに任せる） */
+  var TOP = ['#a1e7e0', '#abdff5', '#1e2157', '#0c133e', '#050820'], BAR = ['#a1e7e0', '#e3f4fb', '#1e2157', '#0c133e', '#050820'];
+  var SKY = { cl: [1, 1, 0, 0, 0], sa: [0, 0, .5, 1, 1], sb: [0, 0, 0, .85, 1], sc: [0, 0, 0, .25, 1], mw: [0, 0, 0, 0, 1] };
+  var q = function (c) { return $('.' + c, sky); };
+  var dayC = q('cd1'), sa = q('sa'), sb = q('sb'), sc = q('sc'), mw = q('mw');
+  var hd = $('#hd'), theme = $('meta[name=theme-color]');
+  var VW = 0, VH = 0, pos = [], T = -1, tc = 0, cleared = {};
+
+  var show = function (e, o) { e.style.opacity = o; e.style.visibility = o ? 'visible' : 'hidden'; };
+  var topOf = function (e) { var y = 0; while (e) { y += e.offsetTop; e = e.offsetParent; } return y; };
+
+  function measure() {
+    VW = window.innerWidth; VH = sky.offsetHeight || window.innerHeight; /* Safariのバーが動いても変わらない高さ */
+    pos = ['rec', 'an', 'am', 'kokoro'].map(function (id) { return topOf(D.getElementById(id)); });
+    paint();
+  }
+
+  function paint() {
+    var y = Math.max(0, window.pageYOffset), t = 0, i;
+    for (i = 0; i < 4; i++) if (y + VH * (T > i ? .8 : .7) >= pos[i]) t = i + 1;
+    if (t === T) return; T = t;
+    for (i = 1; i < N; i++) G[i].style.opacity = i <= t ? 1 : 0;
+    show(dayC, SKY.cl[t]); show(sa, SKY.sa[t]); show(sb, SKY.sb[t]); show(sc, SKY.sc[t]); show(mw, SKY.mw[t]);
+    if (t > 1) setTimeout(function () { if (!cleared.s) { cleared.s = 1; stars(); } }, 600);
+    if (t > 2) setTimeout(function () { if (!cleared.m) { cleared.m = 1; milky(); } }, 650);
+    hd.classList.toggle('n', t > 1); R.classList.toggle('nt', t > 1); hd.style.setProperty('--st', TOP[t]);
+    clearTimeout(tc); tc = setTimeout(function () { theme.content = TOP[t]; }, 600); R.style.backgroundColor = BAR[t]; /* iPhoneのSafariは、この色を上下のバーに塗る */
+  }
+
+  /* 星 */
+  var rnd = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+  var HUE = ['255,255,255', '226,235,255', '205,220,255', '255,244,226', '255,232,214'];
+  function field(box, n, seed, lo, hi, amin, amax) {
+    var c = $('canvas', box), w = box.offsetWidth, h = box.offsetHeight, dp = Math.min(2, window.devicePixelRatio || 1), x = c.getContext('2d'), r = rnd(seed);
+    c.width = w * dp; c.height = h * dp; x.scale(dp, dp);
+    n = Math.round(n * Math.min(3.2, w * h / 330000));
+    for (var i = 0; i < n; i++) {
+      var px = r() * w, py = Math.pow(r(), 1.22) * h, m = Math.pow(r(), 3.2), rad = lo + (hi - lo) * m, a = amin + (amax - amin) * (.35 * r() + .65 * m), hu = HUE[Math.floor(Math.pow(r(), 1.3) * 5)];
+      if (rad > 1) { var g = x.createRadialGradient(px, py, 0, px, py, rad * 4.5); g.addColorStop(0, 'rgba(' + hu + ',' + a * .42 + ')'); g.addColorStop(1, 'rgba(' + hu + ',0)'); x.fillStyle = g; x.beginPath(); x.arc(px, py, rad * 4.5, 0, 7); x.fill(); }
+      x.fillStyle = 'rgba(' + hu + ',' + a + ')'; x.beginPath(); x.arc(px, py, rad, 0, 7); x.fill();
+    }
+  }
+  function stars() {
+    field(sa, 34, 11, .5, 1.35, .5, 1); field(sb, 90, 23, .35, 1.1, .3, .9); field(sc, 230, 37, .28, .85, .18, .72);
+  }
+  /* 天の川 */
+  var mk = 0;
+  function milky() {
+    var me = ++mk;
+    var cs = $$('canvas', mw), w = mw.offsetWidth, h = mw.offsetHeight, s = Math.sqrt(90000 / (w * h)), lw = Math.round(w * s), lh = Math.round(h * s), c = cs[0], x = c.getContext('2d'), im, r = rnd(5), T = [], i, j;
+    for (i = 0; i < 4096; i++) T[i] = r();
+    var ns = function (a, b) { var ia = Math.floor(a), ib = Math.floor(b), fa = a - ia, fb = b - ib; fa = fa * fa * (3 - 2 * fa); fb = fb * fb * (3 - 2 * fb); var g = function (p, q) { return T[(((p & 63) * 64) + (q & 63)) & 4095]; }; return (g(ia, ib) * (1 - fa) + g(ia + 1, ib) * fa) * (1 - fb) + (g(ia, ib + 1) * (1 - fa) + g(ia + 1, ib + 1) * fa) * fb; };
+    var fb = function (a, b, o) { var v = 0, m = .5, t = 0; while (o--) { v += ns(a, b) * m; t += m; m *= .52; a = a * 2.03 + 11.3; b = b * 2.03 + 7.7; } return v / t; };
+    var tall = h > w, ang = tall ? -1.12 : -.52, ca = Math.cos(ang), sa_ = Math.sin(ang), L = Math.sqrt(lw * lh), sg = tall ? .2 : .17, cx = lw * .52, cy = lh * .46;
+    c.width = lw; c.height = lh; im = x.createImageData(lw, lh);
+    var band = function (X, Y) { var u = ((X - cx) * ca + (Y - cy) * sa_) / L, v = (-(X - cx) * sa_ + (Y - cy) * ca) / L; v += .05 * Math.sin(u * 2.3 + .6) + (fb(u * 2.2 + 30, v * 2.2 + 9, 2) - .5) * .12; return [u, v]; };
+    var rows = function () {
+    if (me !== mk) return;
+    for (var end = Math.min(lh, j + 16); j < end; j++) for (i = 0; i < lw; i++) {
+      var b = band(i, j), u = b[0], v = b[1], e = Math.exp(-v * v / (sg * sg)), core = Math.exp(-v * v / (sg * sg * .16));
+      var cloud = fb(u * 4.2 + 3, v * 6.5 + 17, 5), rift = fb(u * 3.1 + 50, v * 9 + 4, 4), dk = sm((rift - .5) / .2) * Math.exp(-(v + .02) * (v + .02) / (sg * sg * .34));
+      var I = (e * (.16 + .62 * sm((cloud - .3) / .5)) + core * .3 * (.15 + sm((cloud - .25) / .5))) * (1 - .74 * dk), warm = core * cl(cloud * 1.4 - .25, 0, 1), k = (j * lw + i) * 4;
+      im.data[k] = 140 + 62 * warm; im.data[k + 1] = 166 + 44 * warm; im.data[k + 2] = 255; im.data[k + 3] = cl(I * 138 + r() * 1.5, 0, 118);
+    }
+    if (j < lh) return void setTimeout(rows, 12);
+    x.putImageData(im, 0, 0); setTimeout(dust, 30);
+    };
+    var dust = function () {
+    if (me !== mk) return;
+    var dp = Math.min(2, window.devicePixelRatio || 1), c2 = cs[1], y = c2.getContext('2d'); c2.width = w * dp; c2.height = h * dp; y.scale(dp, dp);
+    var n = Math.min(6500, Math.round(w * h / 110));
+    for (i = 0; i < n; i++) { var px = r() * w, py = r() * h, q2 = band(px * s, py * s)[1], den = Math.exp(-q2 * q2 / (sg * sg * .5)); if (r() > den) continue; var m = Math.pow(r(), 5); y.fillStyle = 'rgba(' + HUE[Math.floor(r() * 5)] + ',' + (.14 + .5 * r() * r() + .3 * m).toFixed(2) + ')'; y.beginPath(); y.arc(px, py, .28 + m * .75 + r() * .14, 0, 7); y.fill(); }
+    };
+    j = 0; setTimeout(rows, 30);
+  }
+  /* 色の段をなくす、ごく細かいざらつき */
+  (function () { var c = D.createElement('canvas'), x, im, i; c.width = c.height = 128; x = c.getContext('2d'); im = x.createImageData(128, 128); for (i = 0; i < 65536; i += 4) { im.data[i] = im.data[i + 1] = im.data[i + 2] = Math.random() < .5 ? 0 : 255; im.data[i + 3] = Math.random() * 4; } x.putImageData(im, 0, 0); q('grain').style.backgroundImage = 'url(' + c.toDataURL() + ')'; })();
+
+  /* ヘッダー：ロゴは、いつも左上に残る */
+  var tick = 0;
+  function head() { hd.classList.toggle('bar', window.pageYOffset > 30); }
+  window.addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(function () { tick = 0; paint(); head(); }); }, { passive: true });
+  var lw = 0, rz = 0, again = function () { clearTimeout(rz); rz = setTimeout(function () { var nw = window.innerWidth !== lw || sky.offsetHeight !== VH; lw = window.innerWidth; measure(); if (nw) { if (cleared.s) stars(); if (cleared.m) milky(); } }, 120); };
+  var resize = function () { if (window.innerWidth !== lw || sky.offsetHeight !== VH) again(); };
+  window.addEventListener('resize', resize); window.addEventListener('load', again); D.addEventListener('toggle', again, true);
+  if ('ResizeObserver' in window) new ResizeObserver(again).observe($('main'));
+  lw = window.innerWidth; measure(); head();
+  /* 夜の空は、ひまなときに先に描いておく */
+  var ready = function () { var go = function () { if (!cleared.s) { cleared.s = 1; stars(); } setTimeout(function () { if (!cleared.m) { cleared.m = 1; milky(); } }, 250); }; window.requestIdleCallback ? requestIdleCallback(go, { timeout: 3000 }) : setTimeout(go, 900); };
+  if (D.readyState === 'complete') ready(); else window.addEventListener('load', ready);
+
+  /* ---------- 動く画面 ---------- */
+  $$('#hero video').forEach(function (v) { v.muted = true; if (still) return; seen(v, .15, function () { var p = v.play(); p && p.catch(function () {}); }, function () { v.pause(); }); });
+  $('#hd .lg').classList.add('lg-play');
+
+})();
+</script>
+<script>
+/* スライドショー：4つの章で、同じしくみ */
+(function () {
+  'use strict';
+  var D = document, calm = matchMedia('(prefers-reduced-motion:reduce)').matches, IOk = 'IntersectionObserver' in window;
+  var $$ = function (s, r) { return [].slice.call(r.querySelectorAll(s)); };
+  var ICON = { p: '<span><svg class="a" viewBox="0 0 14 14"><rect x="2" y="1" width="3.6" height="12" rx="1.2"/><rect x="8.400" y="1" width="3.600" height="12" rx="1.2"/></svg><svg class="b" viewBox="0 0 14 14"><path d="M3.500 1.600v10.800a.8.8 0 0 0 1.200.7l8.600-5.400a.8.8 0 0 0 0-1.400L4.700.9a.8.8 0 0 0-1.200.7z"/></svg></span>', l: '<span><svg viewBox="0 0 18 18"><path d="M11.500 3L5.500 9l6 6"/></svg></span>', r: '<span><svg viewBox="0 0 18 18"><path d="M6.500 3l6 6-6 6"/></svg></span>' };
+
+  $$('.show', D).forEach(function (S) {
+    var row = S.querySelector('.row'), sl = $$('.sl', row), n = sl.length, RW = 0, X = [0], at = [], was = '', cur = -1, auto = null, raf = 0, live = false, stop = false, fading = 0, ended = false, nudged = calm;
+    var vids = $$('video', S); vids.forEach(function (v) { v.addEventListener('ended', function () { v._end = 1; }); });
+    var btn = function (c, html, label) { var b = D.createElement('button'); b.type = 'button'; b.className = c; b.innerHTML = html; b.setAttribute('aria-label', label); return b; };
+
+    /* 進みぐあい */
+    var ctl = S.querySelector('.ctl'), pp = btn('pp', ICON.p, '自動のスライドを止める'), segs = D.createElement('div'), L = btn('ar', ICON.l, '前のスライド'), R = btn('ar', ICON.r, '次のスライド');
+    segs.className = 'segs';
+    var sg = [];
+    function bars() {
+      segs.textContent = ''; S.classList.toggle('one', n < 2);
+      sg = X.map(function (x, i) { var on = sl.filter(function (s, k) { return shown(k, i); }), b = btn('', '<span><i></i></span>', (i + 1) + '：' + on.map(function (s) { return s.querySelector('h3').textContent.replace(/\s+/g, ''); }).join(' ')); b.style.setProperty('--t', Math.max.apply(0, on.map(function (s) { return +s.dataset.t || 4.6; })) + 's'); b.onclick = function () { hold(); go(i); }; segs.appendChild(b); return b; });
+    }
+    [pp, segs, L, R].forEach(function (e) { ctl.appendChild(e); });
+    L.onclick = function () { hold(); go(cur - 1); }; R.onclick = function () { hold(); go(cur + 1); };
+    pp.onclick = function () { stop = !S.classList.contains('held'); held(stop); };
+
+    function held(h) { S.classList.toggle('held', h); pp.setAttribute('aria-label', h ? '自動でスライドを進める' : '自動のスライドを止める'); }
+    function hold() { if (!S.classList.contains('held')) held(true); }
+    if (calm) held(true);
+
+    /* 止まる場所：カードの左はしがそろうところ。右はしまで見えたら、そこが最後 */
+    function size() {
+      RW = row.clientWidth; at = sl.map(function (s) { return s.offsetLeft - sl[0].offsetLeft; });
+      var max = row.scrollWidth - RW; X = [0];
+      if (max > 30) at.slice(1).forEach(function (x) { var v = Math.min(x, max); if (v - X[X.length - 1] > 30) X.push(v); });
+      was = RW + '/' + row.scrollWidth; n = X.length; bars(); cur = -1;
+    }
+    function shown(k, i) { return at[k] >= X[i] - 8 && at[k] + sl[k].offsetWidth <= X[i] + RW - sl[0].offsetLeft + 8; }
+    function near(x) { var b = 0; X.forEach(function (v, i) { if (Math.abs(v - x) < Math.abs(X[b] - x)) b = i; }); return b; }
+    size();
+
+    function play() {
+      sl.forEach(function (s, i) { var on = live && shown(i, cur); if (on && !s.classList.contains('cur')) { row._x = X[cur]; s.dispatchEvent(new Event('cur')); } s.classList.toggle('cur', on); if (on) s.classList.add('seen'); });
+      vids.forEach(function (v) { if (live && !calm && shown(sl.indexOf(v.closest('.sl')), cur)) { if (!v._on) { v._on = 1; v._end = 0; try { v.currentTime = 0; } catch (e) {} } if (v._end) return; v.muted = true; var p = v.play(); p && p.catch(function (e) { if (e && e.name === 'NotAllowedError' && v._p) { v._end = 1; v.poster = v._p; v.currentTime = Math.max(0, (v.duration || 5.5) - .05); } }); } else { v._on = 0; v.pause(); } });
+    }
+    function set(i) {
+      if (i === cur) return; cur = i; ended = false;
+      sg.forEach(function (b, k) { b.className = k < i ? 'past' : k === i ? 'is' : ''; k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
+      play();
+    }
+    function draw() {
+      raf = 0; var x = row.scrollLeft; set(near(x));
+      if (auto !== null && Math.abs(x - X[auto]) < 2) { auto = null; row.classList.remove('grab'); }
+    }
+    row.addEventListener('scroll', function () {
+      if (auto === null && !fading && Math.abs(row.scrollLeft - X[cur]) > 8 && row.clientWidth === RW) hold();
+      if (!raf) raf = requestAnimationFrame(draw);
+    }, { passive: true });
+
+    function jump(i) { auto = i; row.scrollTo({ left: X[i], behavior: 'instant' }); draw(); auto = null; }
+    function go(i) {
+      if (n < 2) return;
+      if (i < 0 || i >= n) { /* 端からは、巻き戻さずにふわっと */
+        i = (i + n) % n; if (fading) return; fading = 1; row.classList.add('fade');
+        return void setTimeout(function () { sl.forEach(function (s) { s.classList.remove('cur'); }); cur = -1; jump(i); row.classList.remove('fade'); fading = 0; }, calm ? 0 : 300);
+      }
+      auto = i; row.scrollTo({ left: X[i], behavior: calm ? 'instant' : 'smooth' });
+    }
+    segs.addEventListener('animationend', function (e) { if (e.animationName === 'seg' && live) { ended = true; if (!S.classList.contains('wait')) go(cur + 1); } });
+
+    /* となりの写真をさわると、そこへ */
+    var drag = false;
+    row.addEventListener('click', function (e) { var i = sl.indexOf(e.target.closest('.sl')); if (!drag && i >= 0 && !shown(i, cur)) { hold(); go(near(at[i])); } });
+
+    /* 横に動かすか、軽くたたいたら、あとは見る人のもの。たてに読み進めるだけの指は、数えない */
+    var fx = 0, fy = 0, ft = 0, fm = false, py = 0, pt = 0, busy = false;
+    addEventListener('scroll', function () { pt = performance.now(); }, { passive: true });
+    row.addEventListener('touchstart', function (e) { var f = e.touches[0]; fx = f.clientX; fy = f.clientY; ft = performance.now(); py = window.pageYOffset; fm = false; busy = ft - pt < 150; S.classList.add('wait'); }, { passive: true });
+    row.addEventListener('touchmove', function (e) { var f = e.touches[0], dx = Math.abs(f.clientX - fx), dy = Math.abs(f.clientY - fy); if (Math.max(dx, dy) > 10) { if (!fm && dx > dy) { auto = null; hold(); } fm = true; } }, { passive: true });
+    /* 指がはなれたあと：途中で止まっていたら、いちばん近いところへそろえて、また進める */
+    function settle(k) {
+      if (S.classList.contains('wait') || fading) return;
+      var x = row.scrollLeft, r = near(x);
+      setTimeout(function () {
+        if (S.classList.contains('wait') || fading) return;
+        if (Math.abs(row.scrollLeft - x) > 1) { if (k) settle(k - 1); return; }
+        if (Math.abs(x - X[r]) > 2) { go(r); if (k) setTimeout(function () { settle(k - 1); }, 600); return; }
+        auto = null;
+        if (ended && live && !S.classList.contains('held')) { ended = false; var b = sg[cur]; b.className = ''; void b.offsetWidth; b.className = 'is'; }
+      }, 90);
+    }
+    function up(tap) { return function (e) { if (e.touches.length) return; var quick = tap && !fm && !busy && performance.now() - ft < 300 && Math.abs(window.pageYOffset - py) < 6; setTimeout(function () { S.classList.remove('wait'); if (quick) hold(); settle(6); }, 150); }; }
+    row.addEventListener('touchend', up(true)); row.addEventListener('touchcancel', up(false));
+    row.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { auto = null; hold(); } }, { passive: true });
+    row.addEventListener('keydown', function (e) { var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (k) { e.preventDefault(); hold(); go(cur + k); } });
+    S.addEventListener('focusin', function (e) { if (!pp.contains(e.target)) hold(); });
+    /* マウスでつかんで動かす */
+    row.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button) return;
+      drag = false; hold(); var x0 = e.clientX, s0 = row.scrollLeft, lx = x0, lt = e.timeStamp, v = 0, mv = false;
+      var m = function (e) { if (!mv && Math.abs(e.clientX - x0) < 5) return; if (!mv) { mv = drag = true; auto = null; row.classList.add('grab'); } var dt = e.timeStamp - lt; if (dt > 0) v = (e.clientX - lx) / dt; lx = e.clientX; lt = e.timeStamp; row.scrollLeft = s0 - (e.clientX - x0); };
+      var u = function () { removeEventListener('pointermove', m); removeEventListener('pointerup', u); removeEventListener('pointercancel', u); if (!mv) return; var b = near(s0), q = (row.scrollLeft - s0) / sl[0].offsetWidth, t = v < -.35 || q > .3 ? b + 1 : v > .35 || q < -.3 ? b - 1 : b; if (near(row.scrollLeft) !== b) t = near(row.scrollLeft); t = Math.max(0, Math.min(n - 1, t)); go(t); setTimeout(function () { row.classList.remove('grab'); }, 900); };
+      addEventListener('pointermove', m); addEventListener('pointerup', u); addEventListener('pointercancel', u);
+    });
+    row.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    addEventListener('resize', function () { if (row.clientWidth !== RW) { var c = cur; size(); jump(Math.min(c, n - 1)); } });
+    draw(); addEventListener('load', function () { var k = row.clientWidth + '/' + row.scrollWidth; if (k !== was) { size(); draw(); } });
+
+    /* はじめて見えたとき、横に動くことを一度だけ知らせる */
+    function nudge() { if (nudged || n < 2 || RW >= 900) return; nudged = true; setTimeout(function () { if (!live || cur || S.classList.contains('held') || S.classList.contains('wait')) return; row.classList.add('nudge'); setTimeout(function () { row.classList.remove('nudge'); }, 1100); }, 1300); }
+
+    /* 見えているあいだだけ動く */
+    function state(on) { if (on === live) return; live = on; S.classList.toggle('live', on); play(); if (on) nudge(); }
+    if (!IOk) { S.classList.add('shown'); state(true); return; }
+    new IntersectionObserver(function (es) {
+      var e = es[es.length - 1], vh = window.innerHeight, q = Math.max(e.intersectionRatio, e.intersectionRect.height / vh);
+      if (q >= .3) S.classList.add('shown');
+      if (q >= .6) state(true); else if (q < .5) state(false);
+      if (!e.isIntersecting && !stop && !calm) held(false);
+    }, { threshold: [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1] }).observe(S);
+    var pre = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { pre.disconnect(); $$('img[loading=lazy]', S).forEach(function (i) { i.loading = 'eager'; }); if (!calm) vids.forEach(function (v) { v.preload = 'auto'; if (v.dataset.first) { v._p = v.poster; v.poster = v.dataset.first; } }); } }, { rootMargin: '120% 0px' }); pre.observe(S);
+  });
+
+  /* 手放す：メモの文字が光になって、星空へのぼる */
+  (function () {
+    if (calm) return;
+    var sec = D.getElementById('kokoro'), s = D.getElementById('memo-pic'), me = s.closest('.sl'), run = 0;
+    var P = [77,272,78,194,81,121,82,194,84,283,86,199,87,196,87,361,88,194,89,301,90,110,92,293,94,99,94,194,95,199,103,280,103,280,106,280,106,296,109,113,118,366,119,126,119,132,120,110,122,269,122,285,122,366,123,285,128,199,131,218,137,280,137,369,139,110,140,118,140,129,154,272,157,361,158,191,158,204,160,374,166,385,167,102,167,269,170,132,170,196,176,299,176,361,177,215,178,196,178,196,178,218,178,272,179,196,179,277,179,285,181,215,191,207,191,210,193,116,195,105,196,355,196,363,196,374,202,388,205,288,214,121,214,129,214,299,227,108,228,382,233,288,233,288,233,293,234,304,239,108,243,280,247,132,249,118,250,105,250,274,251,121,251,269,252,269,265,374,267,374,268,118,268,121,273,363,275,283,276,301,277,301,279,361,283,382,284,105,284,121,284,379,287,121,304,369,308,266,309,108,310,269,310,280,310,285,310,369,310,388,311,269,311,366,311,369,317,280,323,110,323,369,337,113,340,110,340,288,344,99,344,102,344,374,345,129,345,291,349,110,349,293,351,377,352,132,353,124,353,272,354,382,358,132,358,132,358,304,359,288,361,132,361,301,374,301,377,283,379,134,380,299,385,363,390,283,390,285,390,358,393,358,397,363,403,301,412,105,415,99,416,134,421,134,424,280,425,105,428,118,428,277,431,299,432,108,432,366,432,377,434,118,434,363,435,353,436,124,453,272,453,296,454,361,454,369,454,374,455,369,459,129,462,126,462,301,469,108,472,110,477,121,477,124,487,283,488,361,491,285,492,124,493,283,494,105,494,105,495,99,495,293,495,355,497,274,499,285,501,274,508,132,510,299,511,134,527,113,530,132,531,129,534,361,534,385,535,388,541,374,545,105,552,126,562,274,564,126,565,132,567,274,574,369,576,132,580,102,581,102,583,274,599,301,601,126,601,379,606,132,608,105,611,132,611,377,613,366,616,110,620,110,624,366,633,301,642,105,643,124,643,293,644,105,645,116,645,291,652,102,653,285,654,102,657,129,657,288,660,293,661,113,674,116,676,105,681,266,681,301,682,301,684,285,686,113,690,274,693,105,693,124,695,274,697,124,699,124,706,280,709,134,710,134,710,293,714,113,716,299,717,113,722,301,728,126,728,266,729,277,729,285,731,277,732,283,733,296,753,118,753,121,753,269,756,110,756,277,757,134,760,108,761,132,761,280,761,296,763,132,768,118,768,132,785,277,789,105,792,99,794,124,795,118,795,134,796,113,796,118,797,134,807,105,807,108,807,126,808,124,809,108,820,277,822,283,829,296,836,113,836,132,846,288,859,108,859,124,862,301,863,110,863,296,866,124,880,126,881,129], LN = function (y) { return y < 160 ? 0 : y < 240 ? 1 : y < 330 ? 2 : 3; };
+    var dot = function (c) { var d = D.createElement('canvas'); d.width = d.height = 48; var q = d.getContext('2d'), f = q.createRadialGradient(24, 24, 0, 24, 24, 24); f.addColorStop(0, '#fff'); f.addColorStop(.1, 'rgba(255,255,255,.9)'); f.addColorStop(.2, 'rgba(' + c + ',.3)'); f.addColorStop(.5, 'rgba(' + c + ',.07)'); f.addColorStop(1, 'rgba(' + c + ',0)'); q.fillStyle = f; q.fillRect(0, 0, 48, 48); return d; }, tint;
+    me.addEventListener('cur', function () {
+      var old = sec.querySelector('canvas'); if (old) old.remove(); var id = ++run; me.classList.remove('go'); void me.offsetWidth; me.classList.add('go'); tint = tint || [dot('255,222,150'), dot('190,205,255'), dot('225,190,255')];
+      var a = sec.getBoundingClientRect(), x0 = 0, y0 = 0, e = s, w = s.offsetWidth, h = s.offsetHeight; while (e && e !== me) { x0 += e.offsetLeft; y0 += e.offsetTop; e = e.offsetParent; }
+      y0 += me.parentNode.offsetTop; x0 += me.offsetLeft - (me.parentNode._x || 0);
+      var W = Math.min(a.width, 1300), top = Math.min(220, a.top + window.pageYOffset), H = top + y0 + h * .62, c = D.createElement('canvas'), k = Math.min(devicePixelRatio || 1, 2, Math.sqrt(3e6 / (W * H))), g = c.getContext('2d');
+      c.width = W * k; c.height = H * k; c.style.cssText = 'width:' + W + 'px;height:' + H + 'px;margin-left:' + -W / 2 + 'px;top:' + -top + 'px'; c.setAttribute('aria-hidden', 'true'); sec.appendChild(c); g.scale(k, k);
+      var tx = me.querySelector('.tx'), th = tx.offsetHeight, tt = top + me.parentNode.offsetTop + tx.offsetTop, M = [], R = Math.random, tl = x0 - (a.width - W) / 2; x0 = tl;
+      for (var i = 0; i < P.length; i += 2) { var X = x0 + P[i] / 1000 * w, Y = top + y0 + P[i + 1] / 1000 * h, m = (P[i] - 500) / 500; M.push({ x: X, y: Y, d: 1.3 + LN(P[i + 1]) * .38 + P[i] / 1000 * .95 + R() * .16, l: 2.6 + R() * 1.8, h: (Y - 20) * (.45 + R() * .6), s: (m * .75 + (R() - .5) * .9) * Math.min(W * .42, 300), z: R() < .1 ? 2.1 + R() : .7 + R() * .75, t: tint[i % 3 ? (R() < .5 ? 0 : 1) : 2], w: R() * 6.3, f: 1.6 + R() * 2.2, b: 14 + R() * 26 }); }
+      var t0 = 0, wide = a.width >= 900;
+      requestAnimationFrame(function fr(t) {
+        if (id !== run) return; if (!t0) t0 = t; t = (t - t0) / 1000; c.style.transform = 'translateX(' + ((me.parentNode._x || 0) - me.parentNode.scrollLeft) + 'px)'; g.clearRect(0, 0, W, H); g.globalCompositeOperation = 'lighter'; var alive = false;
+        for (var j = 0; j < M.length; j++) {
+          var p = M[j], q = (t - p.d) / p.l; if (q < 1) alive = true; if (t < p.d - .3 || q >= 1) continue;
+          var al, e = 0; if (q <= 0) al = Math.min(1, (t - p.d + .3) / .3) * .8; else { e = 1 - Math.pow(1 - q, 1.9); e = e * Math.min(1, q * 5) * (2 - Math.min(1, q * 5)); al = q < .6 ? .95 : .95 * (1 - (q - .6) / .4); }
+          al *= .78 + .22 * Math.sin(p.w + t * p.f * 3);
+          var z = (q <= 0 ? 3 : 3 + Math.min(1, q * 3) * 8.6) * p.z, x = p.x + p.s * e + Math.sin(p.w + t * p.f * .6) * p.b * e, y = p.y - p.h * e;
+          if (!wide && y > tt - 6 && y < tt + th + 6) al *= .28;
+          g.globalAlpha = al; g.drawImage(p.t, x - z, y - z, z * 2, z * 2);
+        }
+        if (!me.classList.contains('cur')) { c.classList.add('out'); setTimeout(function () { c.remove(); }, 320); return; }
+        if (alive) requestAnimationFrame(fr); else c.remove();
+      });
+    });
+  })();
+
+  /* サポートへの案内は、ひらいて見せる */
+  function open() { if (location.hash === '#support') { var d = D.querySelector('#support details'); if (d) d.open = true; } }
+  addEventListener('hashchange', open); open();
+  D.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href="#support"]'); if (a) D.querySelector('#support details').open = true; });
+})();
+</script>
+</body>
+</html>
