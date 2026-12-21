@@ -85,15 +85,15 @@ a:active .lg-cap{transform:translateY(10px)}
 
 /* 章と章のあいだ */
 #rec { margin-top: 24px; }
-#an, #am, #kokoro { margin-top: 104px; }
+#an, #map, #am, #kokoro { margin-top: 104px; }
 #rec .ctl, #rec .tx, #rec .hd { transition: color .3s; } .nt #rec .tx, .nt #rec .hd { color: var(--night); } .nt #rec .ctl { color: var(--night); --bt: rgba(255,255,255,.2); --tr: rgba(255,255,255,.32); --bh: rgba(255,255,255,.5); }
-@media (min-width: 900px) { #rec { margin-top: 20px; } #an, #am, #kokoro { margin-top: 150px; } }
+@media (min-width: 900px) { #rec { margin-top: 20px; } #an, #map, #am, #kokoro { margin-top: 150px; } }
 html:not(.js) #hd { position: absolute; }
-#rec, #an, #am, #kokoro, #end .safe, #support, #price { scroll-margin-top: 68px; }
-@media (min-width: 761px) { #rec, #an, #am, #kokoro, #end .safe, #support, #price { scroll-margin-top: 92px; } }
-html:not(.js) :is(#an,#am,#kokoro) { padding-top: 72px; }
+#rec, #an, #map, #am, #kokoro, #end .safe, #support, #price { scroll-margin-top: 68px; }
+@media (min-width: 761px) { #rec, #an, #map, #am, #kokoro, #end .safe, #support, #price { scroll-margin-top: 92px; } }
+html:not(.js) :is(#an,#map,#am,#kokoro) { padding-top: 72px; }
 html:not(.js) #end { padding-bottom: 44px; }
-html:not(.js) :is(#an,#am,#kokoro,#end,#ft) { margin-top: 0; background: #141f50; }
+html:not(.js) :is(#an,#map,#am,#kokoro,#end,#ft) { margin-top: 0; background: #141f50; }
 
 
 /* ---------- ヘッダー ---------- */
@@ -383,6 +383,7 @@ html:not(.js) .ctl { display: none; }
 @media (min-width: 900px) { #hero h1 { font-size: min(58px, 4.5vw); } }
 #end .safe { background: none; border: 0; padding: 8px 0 26px; }
 #end .safe .get { margin-top: 0; }
+.soon { display: inline-block; margin-left: 2px; padding: 2px 10px; border-radius: 99px; border: 1px solid rgba(255,255,255,.45); color: #fff; font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: .04em; vertical-align: middle; }
 </style>
 </head>
 <body>
@@ -419,7 +420,7 @@ html:not(.js) .ctl { display: none; }
 <g transform="translate(498.2 4) rotate(4 44 50)"><g class="lg-l lg-i"><path fill="currentColor" d="M65 8C62.7 12.3 59.8 16.3 56.4 20.1C53 23.9 49 27.5 44.5 30.7C39.9 33.8 34.9 36.7 29.3 39C23.8 41.4 17.7 43.4 11.3 44.8A12.5 12.5 0 1 0 19.2 68.4C26.1 65.2 32.6 62 38.8 58.6C45.1 55.2 50.9 51.7 56.4 47.9C61.9 44.1 67.1 40.1 72 35.9C76.8 31.6 81.3 27 85.5 22.1A12.5 12.5 0 1 0 65 8ZM44 42.2C44.1 46.1 44.1 49.9 44 53.6C43.9 57.4 43.7 61.1 43.5 64.8C43.2 68.4 42.9 72 42.5 75.6C42.1 79.1 41.7 82.6 41.2 86A13 13 0 1 0 67 87.2C66.7 83.5 66.5 79.8 66.3 76.1C66 72.4 65.8 68.6 65.5 64.8C65.3 61 65 57.1 64.7 53.2C64.5 49.3 64.2 45.4 64 41.4A10 10 0 0 0 44 42.2Z"/></g></g>
 <g transform="translate(590.2 0) rotate(-3 56 50)"><g class="lg-l lg-zu"><path fill="currentColor" d="M19 35.3C22.9 34.7 26.8 34.2 30.8 33.8C34.8 33.3 38.8 33 42.9 32.7C46.9 32.5 51 32.4 55.2 32.3C59.3 32.3 63.4 32.3 67.6 32.5A10.5 10.5 0 1 0 67.6 11.5C63.4 11.7 59.2 11.8 55 11.8C50.8 11.9 46.6 11.8 42.5 11.7C38.3 11.7 34.2 11.5 30.1 11.3C26 11.1 22 10.9 18 10.5A12.5 12.5 0 1 0 19 35.3ZM57.7 20C56.4 26.7 54.4 33 51.7 38.7C49 44.4 45.7 49.5 41.8 54.2C37.8 58.9 33.2 63 28 66.6C22.7 70.2 16.8 73.3 10.3 75.9A13 13 0 1 0 21.7 99.2C29.1 94.7 35.8 89.9 41.9 84.6C48 79.3 53.4 73.5 58.1 67.3C62.8 61.1 66.8 54.4 70.2 47.3C73.5 40.2 76.1 32.6 78.2 24.6A10.5 10.5 0 1 0 57.7 20ZM48.1 69.7C50.6 71.1 53 72.7 55.4 74.4C57.7 76.1 59.9 78 62 80C64 82 66 84.2 67.8 86.5C69.7 88.8 71.4 91.2 72.9 93.7A13 13 0 1 0 92.2 76.9C89.4 74.6 86.6 72.4 83.8 70.3C81 68.1 78.2 66 75.4 64C72.6 62 69.7 60 66.9 58.1C64 56.2 61.2 54.3 58.3 52.5A10 10 0 1 0 48.1 69.7Z"/><g class="lg-acc"><path fill="#059a7e" d="M81.1 13.3C81.8 17.4 82.5 21.5 83.1 25.6A10 10 0 1 0 101.9 19.4C99.9 15.7 98 12 96.1 8.3A8 8 0 0 0 81.1 13.3Z"/><path fill="#059a7e" d="M103.1 8.3C103.8 12.4 104.5 16.5 105.1 20.6A10 10 0 1 0 123.9 14.4C121.9 10.7 120 7 118.1 3.3A8 8 0 0 0 103.1 8.3Z"/></g></g></g>
 </g></svg></a>
-  <nav aria-label="ページ"><a class="s" href="#rec">記録</a><a class="s" href="#an">分析</a><a class="s" href="#am">アニマ</a><a class="s" href="#kokoro">こころをのぞく</a><a class="s" href="#support">サポート</a><a href="privacy.html">プライバシーポリシー</a></nav><span class="get ">近日公開</span>
+  <nav aria-label="ページ"><a class="s" href="#rec">記録</a><a class="s" href="#an">分析</a><a class="s" href="#map">マップ</a><a class="s" href="#am">アニマ</a><a class="s" href="#kokoro">こころをのぞく</a><a class="s" href="#support">サポート</a><a href="privacy.html">プライバシーポリシー</a></nav><span class="get ">近日公開</span>
 </div></header>
 
 <main>
@@ -489,6 +490,21 @@ html:not(.js) .ctl { display: none; }
   </div>
   <div class="ctl"></div>
   <p class="more">ほかにも、たくさん分析できます。</p>
+</section>
+
+<section id="map" class="show ngt" role="group" aria-roledescription="スライドショー" aria-labelledby="map-h">
+  <div class="hd"><h2 id="map-h">気持ちを、地図に。</h2></div>
+  <div class="row" tabindex="0" role="group" aria-label="マップのスライド">
+    <article class="sl">
+      <div class="tx"><h3><span class="nb">どこで、</span><br><span class="nb">どんな気持ちだったか。</span></h3></div>
+      <div class="pic" style="--g:rgba(255,140,100,.28)"><figure class="cd" style="--r:.5401"><img src="img/c11-map-mine.webp" width="1320" height="2444" alt="じぶんのマップ。この30日の気持ちが、渋谷や目黒のあたりに色で広がっている" loading="lazy" decoding="async" draggable="false"></figure></div>
+    </article>
+    <article class="sl">
+      <div class="tx"><h3><span class="nb">みんなの気持ちも、</span><br><span class="nb">地図に。</span> <span class="soon">近日公開</span></h3></div>
+      <div class="pic" style="--g:rgba(120,150,255,.3)"><figure class="cd" style="--r:.5401"><img src="img/c11-map-all.webp" width="1320" height="2444" alt="みんなのマップ。先週の気持ちを、約4km四方ごとにまとめて色で表示" loading="lazy" decoding="async" draggable="false"></figure></div>
+    </article>
+  </div>
+  <div class="ctl"></div>
 </section>
 
 <section id="am" class="show ngt" role="group" aria-roledescription="スライドショー" aria-labelledby="am-h">
