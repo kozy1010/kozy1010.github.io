@@ -97,16 +97,15 @@ html:not(.js) :is(#an,#am,#kokoro,#end,#ft) { margin-top: 0; background: #141f50
 
 
 /* ---------- ヘッダー ---------- */
-#hd { position: fixed; z-index: 20; left: 0; right: 0; top: 0; padding-top: env(safe-area-inset-top); color: var(--day); transition: color .3s; }
-#hd::before { content: ""; position: absolute; z-index: -1; inset: -140px 0 -20px; background-color: var(--st,#a1e7e0); -webkit-mask-image: linear-gradient(#000 calc(100% - 34px), transparent); mask-image: linear-gradient(#000 calc(100% - 34px), transparent); opacity: 0; transition: opacity .3s, background-color .55s cubic-bezier(.3,.3,.35,1); pointer-events: none; }
-#hd.bar::before { opacity: 1; }
+#hd { position: fixed; z-index: 20; left: 0; right: 0; top: 0; padding-top: env(safe-area-inset-top); color: var(--day); background-color: var(--st,#a1e7e0); transition: color .3s, background-color .55s cubic-bezier(.3,.3,.35,1); }
+#hd::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 26px; background-color: inherit; -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); pointer-events: none; }
 #hd.n { color: var(--night); --lg-mint: #2cc9a8; }
 #hd .w { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 56px; }
 #hd .logo { --lg-h: 24px; flex: none; display: block; padding: 10px 0; text-decoration: none; }
 #hd nav { display: flex; gap: 30px; font-size: 13px; white-space: nowrap; }
 #hd nav a { text-decoration: none; padding: 12px 0; }
 #hd nav a:hover { text-decoration: underline; }
-@media (max-width: 760px) { #hd nav { font-size: 12px; } #hd nav .s { display: none; } #hd nav { transition: opacity .3s, visibility .3s; } #hd.bar nav { opacity: 0; visibility: hidden; } }
+@media (max-width: 760px) { #hd nav { font-size: 12px; } #hd nav .s { display: none; } #hd nav { display: none; } }
 @media (max-width: 350px) { #hd .logo { --lg-h: 22px; } #hd nav { font-size: 12px; } }
 @media (min-width: 761px) { #hd .w { height: 64px; } #hd .logo { --lg-h: 27px; } }
 @media (min-width: 761px) and (max-width: 899px) { #hd nav { gap: 0 14px !important; } #hd nav a { font-size: 13px !important; margin-inline: 0 !important; } }
@@ -117,7 +116,14 @@ html:not(.js) :is(#an,#am,#kokoro,#end,#ft) { margin-top: 0; background: #141f50
 #hero .ey { font-size: 17px; font-weight: 600; letter-spacing: 0; line-height: 1.5; margin-bottom: 8px; }
 #hero h1 { font-size: clamp(36px,6.25vw,80px); font-weight: 600; line-height: 1.18; letter-spacing: 0; }
 #hero .lead { margin-top: 14px; }
-#hero .soon { display: inline-block; margin-top: 22px; padding: 9px 22px; border-radius: 99px; background: #fff; color: var(--rust); font-size: 15px; line-height: 1.6; box-shadow: 0 14px 30px -16px rgba(22,92,104,.45); }
+.get { display: inline-block; padding: 9px 22px; border-radius: 99px; background: #fff; color: var(--rust); font-size: 15px; font-weight: 600; line-height: 1.6; text-decoration: none; white-space: nowrap; box-shadow: 0 14px 30px -16px rgba(22,92,104,.45); }
+#end a.get, #hd a.get { color: var(--rust); }
+#hd nav { margin-left: auto; margin-right: 12px; }
+a.get:active { transform: scale(.96); }
+#hero .soon { margin-top: 22px; }
+#hd .get { flex: none; padding: 5px 15px; font-size: 13px; box-shadow: none; }
+#end .safe .get { margin-top: 30px; padding: 11px 28px; font-size: 16px; box-shadow: none; }
+@media (min-width: 900px) { #end .safe .get { margin-top: 40px; padding: 13px 34px; font-size: 18px; } }
 #hero .pn { width: min(62vw,260px); margin-bottom: 16px; padding: 8px; border-radius: 37px; } #hero .pn > video { border-radius: 29px; }
 #hero .bank { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 0; pointer-events: none; }
 #hero .bank svg { position: absolute; left: 50%; bottom: 0; width: max(900px,100%); transform: translateX(-50%); }
@@ -269,7 +275,7 @@ html:not(.js) .ctl { display: none; }
 .me-btn b { position: absolute; inset: 0; border-radius: 99px; opacity: 0; }
 #kokoro canvas { position: absolute; left: 50%; top: 0; pointer-events: none; z-index: 4; transition: opacity .3s; opacity: 1 !important; }
 #kokoro canvas.out { opacity: 0 !important; }
-.lk { position: relative; z-index: 1; display: block; overflow: visible; width: min(29vw,150px,calc(var(--ph)*.3)); height: auto; aspect-ratio: 1; margin: 6px 0 22px; justify-self: center; border-radius: 50%; box-shadow: 0 0 50px 10px rgba(255,214,140,.22); }
+.lk { position: relative; z-index: 1; display: block; overflow: visible; width: min(29vw,150px,calc(var(--ph)*.3)); height: auto; aspect-ratio: 1; margin: 6px 0 22px; justify-self: center; border-radius: 50%; }
 .lk-r { opacity: 0; transform-origin: 132px 140px; }
 .lk-b { transform-origin: 132px 186px; }
 .key { overflow: visible; }
@@ -368,14 +374,10 @@ html:not(.js) .ctl { display: none; }
 #ft ul { margin: 12px 0 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 28px; font-size: 16px; }
 #ft li a { display: inline-block; padding: 8px 0; color: #c9f1f5; }
 #ft p { font-size: 13.5px; color: #d9ddf4; line-height: 1.7; }
-/* 空はスクロールと同じだけ下へ動かす。固定の要素がないので、iPhoneのSafariのバーの後ろまで、いまの空が見える */
-@supports (animation-timeline: scroll()) {
-  #skw { overflow: clip; }
-  #sky { position: absolute; overflow: visible; animation: sk-go linear both; animation-timeline: scroll(root block); animation-range: 0px 30000px; }
-  #sky .mw canvas { -webkit-mask-image: linear-gradient(transparent, #000 130px, #000 calc(100% - 110px), transparent); mask-image: linear-gradient(transparent, #000 130px, #000 calc(100% - 110px), transparent); }
-  @media (max-width: 899px) { .js #hd { position: absolute; animation: sk-go linear both; animation-timeline: scroll(root block); animation-range: 0px 30000px; } }
-  @keyframes sk-go { from { transform: translate3d(0,0,0); } to { transform: translate3d(0,30000px,0); } }
-}
+/* 空は画面にくっつけておく（動かす計算をしないので、ずれない）。星と銀河は、上下のバーの後ろまで余裕をもって描く */
+#skw { overflow: clip; }
+#sky { overflow: visible; }
+#sky .st, #sky .mw, #sky .grain { top: -100px; height: calc(100% + 280px); }
 </style>
 </head>
 <body>
@@ -392,7 +394,6 @@ html:not(.js) .ctl { display: none; }
   <div class="g" style="background:linear-gradient(#1e2157,#332a69 34%,#5a3876 60%,#8b4670 80%,#a85466 93%,#a65a52);box-shadow:0 -160px 0 #1e2157,0 160px 0 #a65a52"></div>
   <div class="g" style="background:linear-gradient(#0c133e,#16205a 55%,#2a3672 100%);box-shadow:0 -160px 0 #0c133e,0 160px 0 #2a3672"></div>
   <div class="g" style="background:linear-gradient(#050820,#0a1137 50%,#152050 100%);box-shadow:0 -160px 0 #050820,0 160px 0 #152050"></div>
-  <div class="g" style="background:linear-gradient(#0c1437,#141f50 50%,#25326a 100%);box-shadow:0 -160px 0 #0c1437,0 160px 0 #25326a"></div>
   <div class="mw"><canvas></canvas><canvas></canvas></div>
   <div class="st sa"><canvas></canvas></div><div class="st sb"><canvas></canvas></div><div class="st sc"><canvas></canvas></div>
   <div class="cl cd1" style="fill:#fff">
@@ -413,7 +414,7 @@ html:not(.js) .ctl { display: none; }
 <g transform="translate(498.2 4) rotate(4 44 50)"><g class="lg-l lg-i"><path fill="currentColor" d="M65 8C62.7 12.3 59.8 16.3 56.4 20.1C53 23.9 49 27.5 44.5 30.7C39.9 33.8 34.9 36.7 29.3 39C23.8 41.4 17.7 43.4 11.3 44.8A12.5 12.5 0 1 0 19.2 68.4C26.1 65.2 32.6 62 38.8 58.6C45.1 55.2 50.9 51.7 56.4 47.9C61.9 44.1 67.1 40.1 72 35.9C76.8 31.6 81.3 27 85.5 22.1A12.5 12.5 0 1 0 65 8ZM44 42.2C44.1 46.1 44.1 49.9 44 53.6C43.9 57.4 43.7 61.1 43.5 64.8C43.2 68.4 42.9 72 42.5 75.6C42.1 79.1 41.7 82.6 41.2 86A13 13 0 1 0 67 87.2C66.7 83.5 66.5 79.8 66.3 76.1C66 72.4 65.8 68.6 65.5 64.8C65.3 61 65 57.1 64.7 53.2C64.5 49.3 64.2 45.4 64 41.4A10 10 0 0 0 44 42.2Z"/></g></g>
 <g transform="translate(590.2 0) rotate(-3 56 50)"><g class="lg-l lg-zu"><path fill="currentColor" d="M19 35.3C22.9 34.7 26.8 34.2 30.8 33.8C34.8 33.3 38.8 33 42.9 32.7C46.9 32.5 51 32.4 55.2 32.3C59.3 32.3 63.4 32.3 67.6 32.5A10.5 10.5 0 1 0 67.6 11.5C63.4 11.7 59.2 11.8 55 11.8C50.8 11.9 46.6 11.8 42.5 11.7C38.3 11.7 34.2 11.5 30.1 11.3C26 11.1 22 10.9 18 10.5A12.5 12.5 0 1 0 19 35.3ZM57.7 20C56.4 26.7 54.4 33 51.7 38.7C49 44.4 45.7 49.5 41.8 54.2C37.8 58.9 33.2 63 28 66.6C22.7 70.2 16.8 73.3 10.3 75.9A13 13 0 1 0 21.7 99.2C29.1 94.7 35.8 89.9 41.9 84.6C48 79.3 53.4 73.5 58.1 67.3C62.8 61.1 66.8 54.4 70.2 47.3C73.5 40.2 76.1 32.6 78.2 24.6A10.5 10.5 0 1 0 57.7 20ZM48.1 69.7C50.6 71.1 53 72.7 55.4 74.4C57.7 76.1 59.9 78 62 80C64 82 66 84.2 67.8 86.5C69.7 88.8 71.4 91.2 72.9 93.7A13 13 0 1 0 92.2 76.9C89.4 74.6 86.6 72.4 83.8 70.3C81 68.1 78.2 66 75.4 64C72.6 62 69.7 60 66.9 58.1C64 56.2 61.2 54.3 58.3 52.5A10 10 0 1 0 48.1 69.7Z"/><g class="lg-acc"><path fill="#059a7e" d="M81.1 13.3C81.8 17.4 82.5 21.5 83.1 25.6A10 10 0 1 0 101.9 19.4C99.9 15.7 98 12 96.1 8.3A8 8 0 0 0 81.1 13.3Z"/><path fill="#059a7e" d="M103.1 8.3C103.8 12.4 104.5 16.5 105.1 20.6A10 10 0 1 0 123.9 14.4C121.9 10.7 120 7 118.1 3.3A8 8 0 0 0 103.1 8.3Z"/></g></g></g>
 </g></svg></a>
-  <nav aria-label="ページ"><a class="s" href="#rec">記録</a><a class="s" href="#an">分析</a><a class="s" href="#am">アニマ</a><a class="s" href="#kokoro">こころをのぞく</a><a class="s" href="#support">サポート</a><a href="privacy.html">プライバシーポリシー</a></nav>
+  <nav aria-label="ページ"><a class="s" href="#rec">記録</a><a class="s" href="#an">分析</a><a class="s" href="#am">アニマ</a><a class="s" href="#kokoro">こころをのぞく</a><a class="s" href="#support">サポート</a><a href="privacy.html">プライバシーポリシー</a></nav><span class="get ">近日公開</span>
 </div></header>
 
 <main>
@@ -423,7 +424,7 @@ html:not(.js) .ctl { display: none; }
       <p class="ey" lang="en">Pochit Days</p>
       <h1><span class="nb">気持ちを、</span><br><span class="nb">1時間ごとに。</span></h1>
       <p class="lead"><span class="nb">気持ちを記録して、</span><span class="nb">ふりかえるアプリ。</span></p>
-      <p class="soon">App Storeで近日公開</p>
+      <p class="soon"><span class="get ">App Storeで近日公開</span></p>
     </div>
     <div class="pn"><video src="img/now.mp4" poster="img/now-poster.webp" width="620" height="1346" muted loop playsinline preload="metadata" aria-label="ポチッとデイズの「いま」の画面。草原に座るレッサーパンダと、「感情を記録する」「予定を記録する」のボタン"></video></div>
   </div>
@@ -540,6 +541,7 @@ html:not(.js) .ctl { display: none; }
       <svg class="key" viewBox="0 0 92 124" aria-hidden="true"><circle class="lk-r" cx="46" cy="78" r="44" fill="none" stroke="#ffb3a6" stroke-width="3"/><g class="lk-b"><path class="lk-s" d="M23 46V31a23 23 0 0 1 46 0v40" fill="none" stroke="#fff" stroke-width="10"/><g transform="translate(1 38)"><rect y="9" width="90" height="77" rx="30" fill="#c43426"/><rect width="90" height="79" rx="30" fill="#f5523f"/><g fill="#fff" transform="translate(0 -6)"><ellipse cx="19.5" cy="39" rx="7.4" ry="10.2" transform="rotate(-24 19.5 39)"/><ellipse cx="36" cy="24.5" rx="7.6" ry="11" transform="rotate(-7 36 24.5)"/><ellipse cx="54.5" cy="24.5" rx="7.6" ry="11" transform="rotate(7 54.5 24.5)"/><ellipse cx="71" cy="39" rx="7.4" ry="10.2" transform="rotate(24 71 39)"/><path d="M45.200 40C52 40 56 44.500 60.500 50C65.500 56 69 60 67.500 66C66 71.800 59.500 73 54.500 71.500C51 70.500 48.500 70 45.200 70C42 70 39.500 70.500 36 71.500C31 73 24.500 71.800 23 66C21.500 60 25 56 30 50C34.500 44.500 38.500 40 45.200 40Z"/></g></g></g></svg>
       <h2><span class="nb">あなたの気持ちは、</span><br><span class="nb">あなただけのもの。</span></h2>
       <p><span class="nb">使うのは、</span><span class="nb"><b>iPhoneに内蔵されたAI</b>。</span><span class="nb">分析も、</span><span class="nb">これからの予想も、</span><span class="nb">iPhoneの中で</span><span class="nb">行います。</span><b><span class="nb">気持ちも一言も、</span><span class="nb">外部に送られることは</span><span class="nb">ありません。</span></b></p>
+      <span class="get ">App Storeで近日公開</span>
     </div>
     <div class="box price" id="price">
       <table>
@@ -666,9 +668,9 @@ html:not(.js) .ctl { display: none; }
 
   /* ---------- 空 ---------- */
   var sky = $('#sky'), G = $$('.g', sky), N = G.length;
-  /* 空は6枚だけ。章が変わったら、いまの空から次の空へ、まっすぐ1回だけ溶かす（動きはCSSに任せる） */
-  var TOP = ['#a1e7e0', '#abdff5', '#1e2157', '#0c133e', '#050820', '#0c1437'], BAR = ['#a1e7e0', '#e3f4fb', '#1e2157', '#0c133e', '#050820', '#0c1437'];
-  var SKY = { cl: [1, 1, 0, 0, 0, 0], sa: [0, 0, .5, 1, 1, .6], sb: [0, 0, 0, .85, 1, .4], sc: [0, 0, 0, .25, 1, .25], mw: [0, 0, 0, 0, 1, 0] };
+  /* 空は5枚だけ。章が変わったら、いまの空から次の空へ、まっすぐ1回だけ溶かす（動きはCSSに任せる） */
+  var TOP = ['#a1e7e0', '#abdff5', '#1e2157', '#0c133e', '#050820'], BAR = ['#a1e7e0', '#e3f4fb', '#1e2157', '#0c133e', '#050820'];
+  var SKY = { cl: [1, 1, 0, 0, 0], sa: [0, 0, .5, 1, 1], sb: [0, 0, 0, .85, 1], sc: [0, 0, 0, .25, 1], mw: [0, 0, 0, 0, 1] };
   var q = function (c) { return $('.' + c, sky); };
   var dayC = q('cd1'), sa = q('sa'), sb = q('sb'), sc = q('sc'), mw = q('mw');
   var hd = $('#hd'), theme = $('meta[name=theme-color]');
@@ -679,13 +681,13 @@ html:not(.js) .ctl { display: none; }
 
   function measure() {
     VW = window.innerWidth; VH = sky.offsetHeight || window.innerHeight; /* Safariのバーが動いても変わらない高さ */
-    pos = ['rec', 'an', 'am', 'kokoro', 'end'].map(function (id) { return topOf(id === 'end' ? $('#end .safe') : D.getElementById(id)); });
+    pos = ['rec', 'an', 'am', 'kokoro'].map(function (id) { return topOf(D.getElementById(id)); });
     paint();
   }
 
   function paint() {
     var y = Math.max(0, window.pageYOffset), t = 0, i;
-    for (i = 0; i < 5; i++) if (y + VH * (T > i ? .8 : .7) >= pos[i]) t = i + 1;
+    for (i = 0; i < 4; i++) if (y + VH * (T > i ? .8 : .7) >= pos[i]) t = i + 1;
     if (t === T) return; T = t;
     for (i = 1; i < N; i++) G[i].style.opacity = i <= t ? 1 : 0;
     show(dayC, SKY.cl[t]); show(sa, SKY.sa[t]); show(sb, SKY.sb[t]); show(sc, SKY.sc[t]); show(mw, SKY.mw[t]);
