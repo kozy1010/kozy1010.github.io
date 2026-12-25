@@ -387,6 +387,8 @@ html:not(.js) .ctl { display: none; }
 #end .dev { padding-top: 14px; padding-bottom: 16px; } #end .dev h3 { font-size: 18px; font-weight: 400; } #end .dev .nm { margin: 6px 0 0; font-size: 24px; font-weight: 600; line-height: 1.35; } #end .dev p { font-size: 15px; line-height: 1.75; color: var(--night2); } #end .dev .nm { color: #fff; }
 #end details { border-top: 1px solid rgba(206,216,255,.2); }
 #end .box > details:first-child { border-top: 0; }
+#end .go { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 10px 0; color: #fff; font-size: 17px; line-height: 1.5; text-decoration: none; }
+#end .go::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 6px; border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg); }
 #end summary { cursor: pointer; padding: 10px 0; min-height: 44px; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 16px; line-height: 1.5; }
 #end .box > details > summary { font-size: 17px; min-height: 46px; padding: 8px 0; }
 #end summary::-webkit-details-marker { display: none; }
@@ -413,6 +415,9 @@ html:not(.js) .ctl { display: none; }
 #ft p { font-size: 13.5px; color: #d9ddf4; line-height: 1.7; }
 /* 空は画面にくっつけておく（動かす計算をしないので、ずれない）。星と銀河は、上下のバーの後ろまで余裕をもって描く */
 #skw { overflow: clip; }
+/* 下のバーの色：iPhoneのSafariは、画面の下にくっついた物の色を、はじめの1回だけ見て塗る。空ごとに別の線を出して、塗りなおさせる。バーが縮んだときだけ */
+#btm i { display: none; position: fixed; z-index: 0; left: 0; right: 0; bottom: 0; height: 8px; pointer-events: none; }
+@media (hover: hover) { #btm { display: none; } }
 #sky { overflow: visible; }
 #sky .st, #sky .mw, #sky .grain { top: -100px; height: calc(100% + 280px); }
 #hero h1 .nb { white-space: nowrap; }
@@ -469,6 +474,7 @@ video.off { display: none !important; }
 
 
 </div>
+<div id="btm" aria-hidden="true"><i style="background:#e6f6fb"></i><i style="background:#f4fbfe"></i><i style="background:#a65a52"></i><i style="background:#2a3672"></i><i style="background:#152050"></i></div>
 <header id="hd"><div class="w">
   <a class="logo" href="#hero" aria-label="ポチッとデイズ"><svg class="lg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ポチッとデイズ" viewBox="-1 -10 716 116"><title>ポチッとデイズ</title><g id="lg-g">
 <g transform="translate(0 3) rotate(-5 52 50)"><g class="lg-l lg-po"><path fill="currentColor" d="M16.5 53C21.6 51.5 26.9 50.3 32.3 49.5C37.6 48.7 43.1 48.2 48.6 48C54 47.8 59.5 48 65 48.6C70.5 49.1 75.9 50 81.2 51.2A12.5 12.5 0 1 0 84 26.5C77.9 26.5 71.9 26.6 65.9 26.6C59.9 26.7 53.9 26.8 48 27C42 27.2 36 27.4 30.1 27.6C24.2 27.9 18.2 28.2 12.3 28.5A12.5 12.5 0 1 0 16.5 53ZM38.5 15.1C38.5 20.9 38.5 26.7 38.5 32.6C38.5 38.5 38.4 44.5 38.3 50.5C38.2 56.6 38 62.7 37.8 68.8C37.6 74.9 37.3 81.1 37 87.3A13 13 0 1 0 62.8 86C61.9 80 61.1 74 60.5 68C59.9 62.1 59.5 56.1 59.2 50.3C58.9 44.4 58.8 38.5 58.9 32.8C58.9 27 59.1 21.3 59.5 15.7A10.5 10.5 0 1 0 38.5 15.1ZM14.5 57.4C11.2 61.2 7.9 65 4.6 68.8A12.5 12.5 0 1 0 25.6 81.7C27.5 77.1 29.4 72.4 31.3 67.8A10 10 0 0 0 14.5 57.4ZM68 68.3C70.2 73 72.5 77.7 74.7 82.4A12.5 12.5 0 1 0 95 68.3C91.4 64.6 87.8 60.8 84.2 57.1A10 10 0 0 0 68 68.3Z"/><g class="lg-acc"><circle cx="95" cy="9" r="12" fill="#fff" stroke="#2a8cf0" stroke-width="9.5"/></g></g></g>
@@ -479,7 +485,7 @@ video.off { display: none !important; }
 <g transform="translate(498.2 4) rotate(4 44 50)"><g class="lg-l lg-i"><path fill="currentColor" d="M65 8C62.7 12.3 59.8 16.3 56.4 20.1C53 23.9 49 27.5 44.5 30.7C39.9 33.8 34.9 36.7 29.3 39C23.8 41.4 17.7 43.4 11.3 44.8A12.5 12.5 0 1 0 19.2 68.4C26.1 65.2 32.6 62 38.8 58.6C45.1 55.2 50.9 51.7 56.4 47.9C61.9 44.1 67.1 40.1 72 35.9C76.8 31.6 81.3 27 85.5 22.1A12.5 12.5 0 1 0 65 8ZM44 42.2C44.1 46.1 44.1 49.9 44 53.6C43.9 57.4 43.7 61.1 43.5 64.8C43.2 68.4 42.9 72 42.5 75.6C42.1 79.1 41.7 82.6 41.2 86A13 13 0 1 0 67 87.2C66.7 83.5 66.5 79.8 66.3 76.1C66 72.4 65.8 68.6 65.5 64.8C65.3 61 65 57.1 64.7 53.2C64.5 49.3 64.2 45.4 64 41.4A10 10 0 0 0 44 42.2Z"/></g></g>
 <g transform="translate(590.2 0) rotate(-3 56 50)"><g class="lg-l lg-zu"><path fill="currentColor" d="M19 35.3C22.9 34.7 26.8 34.2 30.8 33.8C34.8 33.3 38.8 33 42.9 32.7C46.9 32.5 51 32.4 55.2 32.3C59.3 32.3 63.4 32.3 67.6 32.5A10.5 10.5 0 1 0 67.6 11.5C63.4 11.7 59.2 11.8 55 11.8C50.8 11.9 46.6 11.8 42.5 11.7C38.3 11.7 34.2 11.5 30.1 11.3C26 11.1 22 10.9 18 10.5A12.5 12.5 0 1 0 19 35.3ZM57.7 20C56.4 26.7 54.4 33 51.7 38.7C49 44.4 45.7 49.5 41.8 54.2C37.8 58.9 33.2 63 28 66.6C22.7 70.2 16.8 73.3 10.3 75.9A13 13 0 1 0 21.7 99.2C29.1 94.7 35.8 89.9 41.9 84.6C48 79.3 53.4 73.5 58.1 67.3C62.8 61.1 66.8 54.4 70.2 47.3C73.5 40.2 76.1 32.6 78.2 24.6A10.5 10.5 0 1 0 57.7 20ZM48.1 69.7C50.6 71.1 53 72.7 55.4 74.4C57.7 76.1 59.9 78 62 80C64 82 66 84.2 67.8 86.5C69.7 88.8 71.4 91.2 72.9 93.7A13 13 0 1 0 92.2 76.9C89.4 74.6 86.6 72.4 83.8 70.3C81 68.1 78.2 66 75.4 64C72.6 62 69.7 60 66.9 58.1C64 56.2 61.2 54.3 58.3 52.5A10 10 0 1 0 48.1 69.7Z"/><g class="lg-acc"><path fill="#059a7e" d="M81.1 13.3C81.8 17.4 82.5 21.5 83.1 25.6A10 10 0 1 0 101.9 19.4C99.9 15.7 98 12 96.1 8.3A8 8 0 0 0 81.1 13.3Z"/><path fill="#059a7e" d="M103.1 8.3C103.8 12.4 104.5 16.5 105.1 20.6A10 10 0 1 0 123.9 14.4C121.9 10.7 120 7 118.1 3.3A8 8 0 0 0 103.1 8.3Z"/></g></g></g>
 </g></svg></a>
-  <nav aria-label="ページ"><a class="s" href="#rec">記録</a><a class="s" href="#an">分析</a><a class="s x" href="#map">地図</a><a class="s" href="#am">アニマ</a><a class="s" href="#kokoro">ストレス分析</a><a class="s" href="#support">サポート</a><a href="privacy.html">プライバシーポリシー</a></nav><span class="get ">近日公開</span>
+  <nav aria-label="ページ"><a class="s" href="#rec">記録</a><a class="s" href="#an">分析</a><a class="s x" href="#map">地図</a><a class="s" href="#am">アニマ</a><a class="s" href="#kokoro">ストレス分析</a><a class="s" href="support.html">サポート</a><a href="privacy.html">プライバシーポリシー</a></nav><span class="get ">近日公開</span>
 </div></header>
 
 <main>
@@ -632,67 +638,7 @@ video.off { display: none !important; }
     </div>
     <div class="help" id="support">
       <div class="box">
-<details>
-  <summary>サポート</summary>
-<details>
-  <summary>記録のしかた</summary>
-  <p>アプリを開いて、いまの気持ちを選びます。お知らせの通知を長押しすると、通知の中でも記録できます。</p>
-  <p>記録しなかった時間は、空いたままで<span class="nb">大丈夫です。</span></p>
-</details>
-<details>
-  <summary>お知らせの時間を変える</summary>
-  <p>アプリの「設定」→「お知らせ」で、時間帯と間隔を変えられます。</p>
-  <p>届かないときは、iPhoneの「設定」→「通知」→「ポチッとデイズ」で、通知が許可されているかを見てください。</p>
-</details>
-<details>
-  <summary>新しいiPhoneに移す</summary>
-  <ol>
-    <li>前のiPhoneで、「設定」→「データと引き継ぎ」→「引き継ぎファイルを書き出す」</li>
-    <li>AirDropや「ファイル」で、新しいiPhoneに送る</li>
-    <li>新しいiPhoneの同じ画面で読み込む</li>
-  </ol>
-  <p>鍵付きのメモも移すときは、書き出す前に、同じ画面で本人の確認をしてください。</p>
-  <p><strong>iPhoneをなくしたときに、こちらで元に戻すことは<span class="nb">できません。</span></strong>ときどき書き出しておくと<span class="nb">安心です。</span></p>
-</details>
-<details>
-  <summary>Plusを解約する</summary>
-  <p>iPhoneの「設定」→ 自分の名前 →「サブスクリプション」→「ポチッとデイズ Plus」から解約できます。アプリを消しただけでは、<span class="nb">解約になりません。</span></p>
-  <p><a href="https://support.apple.com/ja-jp/118428">Appleの案内</a></p>
-</details>
-<details>
-  <summary>記録を直す、消す</summary>
-  <p>「カレンダー」でその日を開き、記録を選びます。一言や場所などを直せます。選んだ気持ちは、あとから変えられません。</p>
-  <p>いまの時間の記録は、次の時間になると<span class="nb">消せます。</span></p>
-</details>
-<details>
-  <summary>Googleカレンダーをはずす</summary>
-  <p>「設定」→「カレンダー」→「はずす」。Googleへのアクセスも取り消されます。</p>
-  <p>記録とつながった予定の名前などは残ります。消すときは、「設定」→「データと引き継ぎ」→「すべてのデータを削除」を使います。</p>
-</details>
-<details>
-  <summary>購入を復元する</summary>
-  <p>買ったときと同じApple Accountで、アプリの「設定」にある「購入を復元」を押します。</p>
-</details>
-<details>
-  <summary>返金について</summary>
-  <p>お支払いはAppleが扱っています。<a href="https://support.apple.com/ja-jp/118223">Appleの返金の手続き</a>からお申し込みください。</p>
-</details>
-<details>
-  <summary>広告を報告する</summary>
-  <p>広告のそばに「広告について」があるときは、そこから「この広告を報告」を押します。</p>
-  <p>ないときは、広告の見出しか画面の写しを、下のメールアドレスに送ってください。</p>
-</details>
-<details>
-  <summary>データをすべて消す</summary>
-  <p>アプリの「設定」→「データと引き継ぎ」→「すべてのデータを削除」。もとに<span class="nb">戻せません。</span></p>
-  <p>Plusの解約は、別に必要です。</p>
-</details>
-<details>
-  <summary>「こころのコップ」などの目安について</summary>
-  <p>「こころのコップ」などの目安は、記録・予定・睡眠などから出しています。</p>
-  <p>心配なときは、医師に相談してください。</p>
-</details>
-</details>
+<a class="go" href="support.html">使い方とサポート</a>
 <details>
   <summary>つらいときは</summary>
   <p>話を聞いてもらえる窓口があります。<a href="https://www.mhlw.go.jp/mamorouyokokoro/">まもろうよ こころ（厚生労働省）</a></p>
@@ -722,7 +668,7 @@ video.off { display: none !important; }
   <div class="bt">
     <p class="logo"><svg class="lg" role="img" aria-label="ポチッとデイズ" viewBox="-1 -10 716 116"><use href="#lg-g"/></svg></p>
     <nav aria-label="フッター"><ul>
-      <li><a href="#support">サポート</a></li>
+      <li><a href="support.html">サポート</a></li>
       <li><a href="privacy.html">プライバシーポリシー</a></li>
       <li><a href="terms.html">利用規約</a></li>
       <li><a href="privacy.html#google">Googleのデータの扱い</a></li>
@@ -756,7 +702,7 @@ video.off { display: none !important; }
   var q = function (c) { return $('.' + c, sky); };
   var dayC = q('cd1'), sa = q('sa'), sb = q('sb'), sc = q('sc'), mw = q('mw');
   var hd = $('#hd'), theme = $('meta[name=theme-color]');
-  var VW = 0, VH = 0, pos = [], T = -1, tc = 0, cleared = {};
+  var btm = $$('#btm i'), LN = -1, VW = 0, VH = 0, pos = [], T = -1, tc = 0, cleared = {};
 
   var show = function (e, o) { e.style.opacity = o; e.style.visibility = o ? 'visible' : 'hidden'; };
   var topOf = function (e) { var y = 0; while (e) { y += e.offsetTop; e = e.offsetParent; } return y; };
@@ -767,6 +713,7 @@ video.off { display: none !important; }
     paint();
   }
 
+  function line() { var n = window.innerHeight > VH - 12 ? T : -1; if (n !== LN) { LN = n; btm.forEach(function (e, i) { e.style.display = i === n ? 'block' : 'none'; }); } }
   function paint() {
     var y = Math.max(0, window.pageYOffset), t = 0, i;
     for (i = 0; i < 4; i++) if (y + VH * (T > i ? .8 : .7) >= pos[i]) t = i + 1;
@@ -776,7 +723,7 @@ video.off { display: none !important; }
     if (t > 1) setTimeout(function () { if (!cleared.s) { cleared.s = 1; stars(); } }, 600);
     if (t > 2) setTimeout(function () { if (!cleared.m) { cleared.m = 1; milky(); } }, 650);
     hd.classList.toggle('n', t > 1); R.classList.toggle('nt', t > 1); hd.style.setProperty('--st', TOP[t]);
-    clearTimeout(tc); tc = setTimeout(function () { theme.content = TOP[t]; }, 600); R.style.backgroundColor = BAR[t]; /* iPhoneのSafariは、この色を上下のバーに塗る */
+    clearTimeout(tc); tc = setTimeout(function () { theme.content = TOP[t]; }, 600); R.style.backgroundColor = BAR[t]; line(); /* iPhoneのSafariは、この色を上下のバーに塗る */
   }
 
   /* 星 */
@@ -831,9 +778,9 @@ video.off { display: none !important; }
   /* ヘッダー：ロゴは、いつも左上に残る */
   var tick = 0;
   function head() { hd.classList.toggle('bar', window.pageYOffset > 30); }
-  window.addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(function () { tick = 0; paint(); head(); }); }, { passive: true });
+  window.addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(function () { tick = 0; paint(); line(); head(); }); }, { passive: true });
   var lw = 0, rz = 0, again = function () { clearTimeout(rz); rz = setTimeout(function () { var nw = window.innerWidth !== lw || sky.offsetHeight !== VH; lw = window.innerWidth; measure(); if (nw) { if (cleared.s) stars(); if (cleared.m) milky(); } }, 120); };
-  var resize = function () { if (window.innerWidth !== lw || sky.offsetHeight !== VH) again(); };
+  var resize = function () { line(); if (window.innerWidth !== lw || sky.offsetHeight !== VH) again(); };
   window.addEventListener('resize', resize); window.addEventListener('load', again); D.addEventListener('toggle', again, true);
   if ('ResizeObserver' in window) new ResizeObserver(again).observe($('main'));
   lw = window.innerWidth; measure(); head();
@@ -1123,10 +1070,6 @@ video.off { display: none !important; }
     });
   })();
 
-  /* サポートへの案内は、ひらいて見せる */
-  function open() { if (location.hash === '#support') { var d = D.querySelector('#support details'); if (d) d.open = true; } }
-  addEventListener('hashchange', open); open();
-  D.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href="#support"]'); if (a) D.querySelector('#support details').open = true; });
 })();
 </script>
 </body>

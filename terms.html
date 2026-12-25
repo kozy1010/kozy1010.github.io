@@ -18,7 +18,7 @@
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; background: #a1e7e0; }
-body { margin: 0; background: #fff; color: var(--ink); font: 1rem/1.9 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; overflow-wrap: anywhere; overflow-x: hidden; }
+body { margin: 0; background: #a1e7e0; color: var(--ink); font: 1rem/1.9 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; overflow-wrap: anywhere; overflow-x: hidden; }
 img, svg { display: block; }
 a { color: var(--link); text-underline-offset: 4px; text-decoration-thickness: 1px; }
 a:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; border-radius: 6px; }
@@ -36,7 +36,7 @@ h3 { font-size: 1.05rem; margin: 28px 0 4px; }
 p { margin: 8px 0; }
 ul, ol { margin: 8px 0; padding-left: 1.4em; }
 li { margin: 6px 0; }
-main { padding-bottom: 72px; }
+main { display: flow-root; padding-bottom: 72px; background: #fff; box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); }
 .lead { margin: 4px 0; font-weight: 500; }
 .box { background: #e9f8f7; border-radius: 24px; padding: 14px 24px; margin: 12px 0 20px; }
 dl { margin: 12px 0; }
@@ -46,7 +46,7 @@ footer { position: relative; background: #e3f6f6; text-align: center; }
 .peek { position: relative; height: 168px; overflow: hidden; }
 .peek .head { position: absolute; left: 50%; top: 10px; width: 170px; transform: translateX(-50%); }
 .hill { overflow: visible; position: absolute; left: 50%; bottom: -2px; width: max(1500px, 110%); transform: translateX(-52.67%); fill: #fff; }
-.foot { position: relative; margin-top: -1px; background: #fff; padding: 10px 20px 48px; }
+.foot { position: relative; margin-top: -1px; background: #fff; box-shadow: 0 200px 0 #fff; padding: 10px 20px 48px; }
 nav ul { list-style: none; padding: 0; margin: 12px 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 30px; }
 nav a { display: inline-block; padding: 8px 0; }
 .foot p { font-size: .9rem; color: var(--soft); }
@@ -206,7 +206,7 @@ nav a { display: inline-block; padding: 8px 0; }
   <nav aria-label="ページ">
     <ul>
       <li><a href="index.html">ポチッとデイズ</a></li>
-      <li><a href="index.html#support">サポート</a></li>
+      <li><a href="support.html">サポート</a></li>
       <li><a href="privacy.html">プライバシーポリシー</a></li>
     </ul>
   </nav>
