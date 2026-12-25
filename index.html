@@ -85,15 +85,15 @@ a:active .lg-cap{transform:translateY(10px)}
 
 /* 章と章のあいだ */
 #rec { margin-top: 24px; }
-#an, #nikki, #map, #am, #kokoro { margin-top: 104px; }
+#an, #map, #am, #kokoro { margin-top: 104px; }
 #rec .ctl, #rec .tx, #rec .hd { transition: color .3s; } .nt #rec .tx, .nt #rec .hd { color: var(--night); } .nt #rec .ctl { color: var(--night); --bt: rgba(255,255,255,.2); --tr: rgba(255,255,255,.32); --bh: rgba(255,255,255,.5); }
-@media (min-width: 900px) { #rec { margin-top: 20px; } #an, #nikki, #map, #am, #kokoro { margin-top: 150px; } }
+@media (min-width: 900px) { #rec { margin-top: 20px; } #an, #map, #am, #kokoro { margin-top: 150px; } }
 html:not(.js) #hd { position: absolute; }
-#rec, #an, #nikki, #map, #am, #kokoro, #end .safe, #support, #price { scroll-margin-top: 68px; }
-@media (min-width: 761px) { #rec, #an, #nikki, #map, #am, #kokoro, #end .safe, #support, #price { scroll-margin-top: 92px; } }
-html:not(.js) :is(#an,#nikki,#map,#am,#kokoro) { padding-top: 72px; }
+#rec, #an, #map, #am, #kokoro, #end .safe, #support, #price { scroll-margin-top: 68px; }
+@media (min-width: 761px) { #rec, #an, #map, #am, #kokoro, #end .safe, #support, #price { scroll-margin-top: 92px; } }
+html:not(.js) :is(#an,#map,#am,#kokoro) { padding-top: 72px; }
 html:not(.js) #end { padding-bottom: 44px; }
-html:not(.js) :is(#an,#nikki,#map,#am,#kokoro,#end,#ft) { margin-top: 0; background: #141f50; }
+html:not(.js) :is(#an,#map,#am,#kokoro,#end,#ft) { margin-top: 0; background: #141f50; }
 
 
 /* ---------- ヘッダー ---------- */
@@ -140,7 +140,7 @@ a.get:active { transform: scale(.96); }
 .show .hd { padding: 0 var(--gut) 26px; }
 .show h2 { display: inline-flex; align-items: center; gap: 12px; font-size: 32px; font-weight: 600; line-height: 1.22; letter-spacing: 0; white-space: nowrap; }
 #am h2 { flex-wrap: wrap; gap: 0; }
-.am-n { margin-left: -.46em; } .am-n span { letter-spacing: -.45em; }
+.am-n { margin-left: -.46em; text-spacing-trim: space-all; } .am-n span { letter-spacing: -.45em; }
 .plus { letter-spacing: .04em; }
 .row { display: flex; align-items: flex-start; gap: var(--gap); padding-left: var(--gut); scroll-padding-left: var(--gut); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; transition: opacity .3s; margin-bottom: -40px; padding-bottom: 58px; }
 .row::after { content: ""; flex: 0 0 calc(var(--gut) - var(--gap)); height: 1px; }
@@ -162,12 +162,34 @@ a.get:active { transform: scale(.96); }
 .cd { position: relative; z-index: 1; width: var(--w); --w: min(var(--cw),var(--mx),calc(var(--ph)*var(--r))); border-radius: 7.4%/9%; }
 .cd::before { content: ""; position: absolute; z-index: -1; inset: 3% 2% 1%; border-radius: 40px; box-shadow: 0 16px 34px rgba(8,8,40,.42),0 6px 20px rgba(8,8,40,.28); }
 #rec .cd::before { box-shadow: 0 16px 34px rgba(22,72,92,.36),0 4px 16px rgba(22,72,92,.2); }
-.cd > img { width: 100%; }
+.cd > img { width: 100%; border-radius: calc(var(--cw)*.075); }
 .cd i { position: absolute; display: none; background: #1c1c1e; }
 .cd i.r { transform-origin: 100% 50%; } .cd i.l { transform-origin: 0 50%; }
 .js .cd i { display: block; transition: transform .62s cubic-bezier(.3,.2,.2,1) calc(.06s + var(--d,0s)); }
 .js .seen .cd i { transform: scaleX(0); }
 .tap { position: absolute; z-index: 3; width: 20%; aspect-ratio: 1; margin: -10% 0 0 -10%; border-radius: 50%; pointer-events: none; opacity: 0; background: rgba(255,255,255,.55); box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
+
+/* 地図：じぶんとみんなの切り替え（最初は、みんな） */
+#map { position: relative; z-index: 3; }
+.mp { width: min(100%,1204px); margin: 0 auto; padding: 0 24px; }
+.mp h2 { font-size: 32px; font-weight: 600; line-height: 1.22; letter-spacing: 0; }
+.mp-c { display: grid; margin: 16px 0 22px; font-size: clamp(18px,5.2vw,21px); font-weight: 600; line-height: 1.35; letter-spacing: .01em; }
+.mp-c p { grid-area: 1/1; margin: 0; }
+.mp-b { width: min(100%,340px); margin: 0 auto; }
+.mp-f { position: relative; aspect-ratio: 1320/2028; border-radius: 28px; overflow: hidden; isolation: isolate; box-shadow: 0 16px 34px rgba(8,8,40,.42),0 6px 20px rgba(8,8,40,.28); }
+.mp-f img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; -webkit-user-drag: none; }
+.mp-c [data-m=mine], .mp-f [data-m=mine], .mine .mp-c [data-m=all], .mine .mp-f [data-m=all] { opacity: 0; } .mine .mp-c [data-m=mine], .mine .mp-f [data-m=mine] { opacity: 1; }
+.js .mp-c p, .js .mp-f img { transition: opacity .35s var(--ease); }
+.mp-s { position: relative; display: flex; margin-bottom: 14px; padding: 4px; border-radius: 26px; background: rgba(12,16,44,.6); box-shadow: 0 0 0 1px rgba(255,255,255,.2); }
+html:not(.js) .mp-s { display: none; }
+.mp-s i { position: absolute; left: 4px; top: 4px; bottom: 4px; width: calc(50% - 4px); border-radius: 22px; background: #fff; transform: translateX(100%); transition: transform .3s cubic-bezier(.3,.9,.3,1); }
+.mine .mp-s i { transform: none; }
+.mp-s button { -webkit-appearance: none; appearance: none; position: relative; flex: 1; height: 44px; margin: 0; padding: 0; border: 0; border-radius: 22px; background: none; color: #fff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: color .2s; }
+.mp-s button[aria-pressed=true] { color: #1c2350; }
+.mp-s button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (min-width: 761px) { .mp h2 { font-size: 40px; } .mp-c { font-size: 22px; } }
+@media (min-width: 900px) { .mp { display: grid; grid-template-columns: 1fr 380px; gap: 48px; align-items: center; } .mp h2 { font-size: 48px; } .mp-c { margin: 26px 0 0; font-size: 28px; } .mp-b { width: 380px; } }
+@media (prefers-reduced-motion: reduce) { .js .mp-c p, .js .mp-f img, .mp-s i { transition: none; } }
 
 /* 進みぐあい */
 .ctl { flex: none; position: relative; z-index: 5; padding: 0 var(--gut) 0 calc(var(--gut) - 5px); height: 44px; display: flex; align-items: center; gap: 12px; }
@@ -321,7 +343,7 @@ html:not(.js) .ctl { display: none; }
 @keyframes me-ring { 0% { opacity: 0; transform: none; } 12% { opacity: 1; } 70% { opacity: .25; } 100% { opacity: 0; transform: scale(1.045,1.5); } }
 
 /* ---------- おわり ---------- */
-#end { color: var(--night); padding: 104px 0 0; }
+#end { color: var(--night); padding: 104px 0 34px; }
 #end .w { max-width: 1120px; }
 #end .g2 { display: grid; gap: 20px; grid-template-columns: minmax(0,1fr); }
 #end h2 { font-size: clamp(27px,8vw,32px); font-weight: 600; line-height: 1.28; letter-spacing: 0; text-align: center; }
@@ -348,6 +370,7 @@ html:not(.js) .ctl { display: none; }
 #end .ct h3 { font-size: 17px; }
 #end .help .mail { font-size: 16px; margin: 0; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 #end .help .ct p + p, #end .help .ct > p { font-size: 13.5px; line-height: 1.65; color: var(--night2); margin: 3px 0 0; }
+#end .dev { padding-top: 14px; padding-bottom: 16px; } #end .dev h3 { font-size: 18px; font-weight: 400; } #end .dev .nm { margin: 6px 0 0; font-size: 24px; font-weight: 600; line-height: 1.35; } #end .dev p { font-size: 15px; line-height: 1.75; color: var(--night2); } #end .dev .nm { color: #fff; }
 #end details { border-top: 1px solid rgba(206,216,255,.2); }
 #end .box > details:first-child { border-top: 0; }
 #end summary { cursor: pointer; padding: 10px 0; min-height: 44px; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 16px; line-height: 1.5; }
@@ -361,7 +384,7 @@ html:not(.js) .ctl { display: none; }
   #end { padding-top: 150px; }
   #end .g2 { grid-template-columns: 1fr 1fr; gap: 28px 48px; align-items: start; }
   #end .safe { grid-column: 1/3; margin-bottom: 28px; padding: 76px 40px 80px; border-radius: 40px; } #end h2 { font-size: 48px; } #end .key { width: 68px; height: 92px; margin-bottom: 30px; } #end .safe p { max-width: 24em; margin-top: 28px; font-size: 24px; line-height: 1.55; }
-  #end .box { padding: 12px 26px; } #end th { font-size: 16px; } #end td { font-size: 20px; }
+  #end .help { grid-row: span 2; } #end .g2 { grid-template-rows: auto auto 1fr; } #end .box { padding: 12px 26px; } #end .dev { padding: 18px 26px 20px; } #end th { font-size: 16px; } #end td { font-size: 20px; }
 }
 
 #ft { position: relative; z-index: 1; margin-top: 10px; color: var(--night); text-align: center; }
@@ -428,7 +451,7 @@ html:not(.js) .ctl { display: none; }
 <g transform="translate(498.2 4) rotate(4 44 50)"><g class="lg-l lg-i"><path fill="currentColor" d="M65 8C62.7 12.3 59.8 16.3 56.4 20.1C53 23.9 49 27.5 44.5 30.7C39.9 33.8 34.9 36.7 29.3 39C23.8 41.4 17.7 43.4 11.3 44.8A12.5 12.5 0 1 0 19.2 68.4C26.1 65.2 32.6 62 38.8 58.6C45.1 55.2 50.9 51.7 56.4 47.9C61.9 44.1 67.1 40.1 72 35.9C76.8 31.6 81.3 27 85.5 22.1A12.5 12.5 0 1 0 65 8ZM44 42.2C44.1 46.1 44.1 49.9 44 53.6C43.9 57.4 43.7 61.1 43.5 64.8C43.2 68.4 42.9 72 42.5 75.6C42.1 79.1 41.7 82.6 41.2 86A13 13 0 1 0 67 87.2C66.7 83.5 66.5 79.8 66.3 76.1C66 72.4 65.8 68.6 65.5 64.8C65.3 61 65 57.1 64.7 53.2C64.5 49.3 64.2 45.4 64 41.4A10 10 0 0 0 44 42.2Z"/></g></g>
 <g transform="translate(590.2 0) rotate(-3 56 50)"><g class="lg-l lg-zu"><path fill="currentColor" d="M19 35.3C22.9 34.7 26.8 34.2 30.8 33.8C34.8 33.3 38.8 33 42.9 32.7C46.9 32.5 51 32.4 55.2 32.3C59.3 32.3 63.4 32.3 67.6 32.5A10.5 10.5 0 1 0 67.6 11.5C63.4 11.7 59.2 11.8 55 11.8C50.8 11.9 46.6 11.8 42.5 11.7C38.3 11.7 34.2 11.5 30.1 11.3C26 11.1 22 10.9 18 10.5A12.5 12.5 0 1 0 19 35.3ZM57.7 20C56.4 26.7 54.4 33 51.7 38.7C49 44.4 45.7 49.5 41.8 54.2C37.8 58.9 33.2 63 28 66.6C22.7 70.2 16.8 73.3 10.3 75.9A13 13 0 1 0 21.7 99.2C29.1 94.7 35.8 89.9 41.9 84.6C48 79.3 53.4 73.5 58.1 67.3C62.8 61.1 66.8 54.4 70.2 47.3C73.5 40.2 76.1 32.6 78.2 24.6A10.5 10.5 0 1 0 57.7 20ZM48.1 69.7C50.6 71.1 53 72.7 55.4 74.4C57.7 76.1 59.9 78 62 80C64 82 66 84.2 67.8 86.5C69.7 88.8 71.4 91.2 72.9 93.7A13 13 0 1 0 92.2 76.9C89.4 74.6 86.6 72.4 83.8 70.3C81 68.1 78.2 66 75.4 64C72.6 62 69.7 60 66.9 58.1C64 56.2 61.2 54.3 58.3 52.5A10 10 0 1 0 48.1 69.7Z"/><g class="lg-acc"><path fill="#059a7e" d="M81.1 13.3C81.8 17.4 82.5 21.5 83.1 25.6A10 10 0 1 0 101.9 19.4C99.9 15.7 98 12 96.1 8.3A8 8 0 0 0 81.1 13.3Z"/><path fill="#059a7e" d="M103.1 8.3C103.8 12.4 104.5 16.5 105.1 20.6A10 10 0 1 0 123.9 14.4C121.9 10.7 120 7 118.1 3.3A8 8 0 0 0 103.1 8.3Z"/></g></g></g>
 </g></svg></a>
-  <nav aria-label="ページ"><a class="s" href="#rec">記録</a><a class="s" href="#an">分析</a><a class="s x" href="#nikki">日記</a><a class="s" href="#am">アニマ</a><a class="s" href="#kokoro">ストレス分析</a><a class="s" href="#support">サポート</a><a href="privacy.html">プライバシーポリシー</a></nav><span class="get ">近日公開</span>
+  <nav aria-label="ページ"><a class="s" href="#rec">記録</a><a class="s" href="#an">分析</a><a class="s x" href="#map">地図</a><a class="s" href="#am">アニマ</a><a class="s" href="#kokoro">ストレス分析</a><a class="s" href="#support">サポート</a><a href="privacy.html">プライバシーポリシー</a></nav><span class="get ">近日公開</span>
 </div></header>
 
 <main>
@@ -456,6 +479,14 @@ html:not(.js) .ctl { display: none; }
       <div class="tx"><h3><span class="nb">通知バナーからも、</span><br><span class="nb">Apple Watchからも。</span></h3></div>
       <div class="pic"><div class="wts"><div class="wa x"><div><div><img src="img/watch-1.jpg" width="300" height="367" alt="Apple Watchで気持ちを選ぶ画面" loading="lazy" decoding="async" draggable="false"></div></div></div><div class="wa y"><div><div><img src="img/watch-2.jpg" width="300" height="367" alt="Apple Watchで「うれしい」を残した画面" loading="lazy" decoding="async" draggable="false"></div></div></div></div></div>
     </article>
+    <article class="sl" data-t="8.6">
+      <div class="tx"><h3><span class="nb">日記にもなる。</span><br><span class="nb">一言そえて、ふりかえる。</span></h3></div>
+      <div class="pic"><figure class="cd" id="diary" style="--r:.8025"><video src="img/diary-day.mp4" poster="img/diary-day.webp" data-first="img/diary-first.webp" width="780" height="972" muted playsinline preload="none" aria-label="「日記を見る」のマップ。12月1日の道のりを、線が描いていく。朝はおだやか、昼はカフェで同僚と食事、うれしい。一言「けんたとランチ。また行きたい店」"></video></figure></div>
+    </article>
+    <article class="sl">
+      <div class="tx"><h3><span class="nb">カレンダーで、</span><br><span class="nb">ひと月を見わたす。</span></h3></div>
+      <div class="pic" style="--g:rgba(255,190,120,.26)"><figure class="cd" style="--r:1.188"><img src="img/c66-cal.webp" width="1200" height="1010" alt="カレンダー。12月の1日ごとに、天気と気温と、その日の気分の色が並ぶ" loading="lazy" decoding="async" draggable="false"></figure></div>
+    </article>
   </div>
   <div class="ctl"></div>
 </section>
@@ -480,14 +511,6 @@ html:not(.js) .ctl { display: none; }
       <div class="pic" style="--g:rgba(90,200,170,.26)"><figure class="cd" style="--r:1.389"><img src="img/c64-smart2w.webp" width="1168" height="841" alt="この2週間のスマホの時間と、その日の気分。長く使った日は低め、短く使った日は高めが多い。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:15.58%;top:27.48%;width:82.26%;height:58.51%"></i></figure></div>
     </article>
     <article class="sl">
-      <div class="tx"><h3><span class="nb">場所ごとの気持ちも、</span><br><span class="nb">地図で見られる。</span></h3></div>
-      <div class="pic" style="--g:rgba(255,140,100,.28)"><figure class="cd" style="--r:.5401"><img src="img/c11-map-mine.webp" width="1320" height="2444" alt="じぶんのマップ。この30日の気持ちが、渋谷や目黒のあたりに色で広がっている" loading="lazy" decoding="async" draggable="false"></figure></div>
-    </article>
-    <article class="sl">
-      <div class="tx"><h3><span class="nb">みんなの心模様も、</span><br><span class="nb">地図で見られる。</span> <span class="soon">近日公開</span></h3></div>
-      <div class="pic" style="--g:rgba(120,150,255,.3)"><figure class="cd" style="--r:.6471"><img src="img/c11-map-all.webp" width="1320" height="2040" alt="みんなのマップ。先週の気持ちを、約4km四方ごとにまとめて色で表示" loading="lazy" decoding="async" draggable="false"></figure></div>
-    </article>
-    <article class="sl">
       <div class="tx"><h3>気になったら、AIに聞く。</h3></div>
       <div class="pic" style="--g:rgba(100,210,200,.26)"><img class="ask" src="img/c4-ask.webp" width="341" height="87" alt="質問「睡眠と関係ある？」" loading="lazy" decoding="async" draggable="false"><figure class="cd ai" style="--r:1.697"><img src="img/c6-ai.webp" width="1200" height="707" alt="答え。睡眠が短めの次の日は、気分が低めのことが多いです。いっしょに起きやすいだけで、理由とは限りません。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:2.2%;top:24.6%;width:94.6%;height:5.4%"></i><i class="r" style="left:2.2%;top:38.2%;width:94.6%;height:5.4%;--d:0.10s"></i></figure></div>
     </article>
@@ -500,19 +523,20 @@ html:not(.js) .ctl { display: none; }
   <p class="more">ほかにも、たくさん分析できます。</p>
 </section>
 
-<section id="nikki" class="show ngt" role="group" aria-roledescription="スライドショー" aria-labelledby="nikki-h">
-  <div class="hd"><h2 id="nikki-h"><span class="nb">今までの記録は、</span><span class="nb">日記になる。</span></h2></div>
-  <div class="row" tabindex="0" role="group" aria-label="日記のスライド">
-    <article class="sl" data-t="8.6">
-      <div class="tx"><h3><span class="nb">一言そえて、</span><br><span class="nb">1日をふりかえる。</span></h3></div>
-      <div class="pic"><figure class="cd" id="diary" style="--r:.8025"><video src="img/diary-day.mp4" poster="img/diary-day.webp" data-first="img/diary-first.webp" width="780" height="972" muted playsinline preload="none" aria-label="「日記を見る」のマップ。12月1日の道のりを、線が描いていく。朝はおだやか、昼はカフェで同僚と食事、うれしい。一言「けんたとランチ。また行きたい店」"></video></figure></div>
-    </article>
-    <article class="sl">
-      <div class="tx"><h3><span class="nb">カレンダーで、</span><br><span class="nb">ひと月を見わたす。</span></h3></div>
-      <div class="pic" style="--g:rgba(255,190,120,.26)"><figure class="cd" style="--r:1.188"><img src="img/c66-cal.webp" width="1200" height="1010" alt="カレンダー。12月の1日ごとに、天気と気温と、その日の気分の色が並ぶ" loading="lazy" decoding="async" draggable="false"></figure></div>
-    </article>
+<section id="map" class="ngt" aria-labelledby="map-h">
+  <div class="mp">
+    <div class="mp-t">
+      <h2 id="map-h"><span class="nb">感情を、</span><span class="nb">地図で見る。</span></h2>
+      <div class="mp-c" aria-live="polite"><p data-m="all"><span class="nb">みんなの心模様が、</span><span class="nb">見える。</span> <span class="soon">近日公開</span></p><p data-m="mine" aria-hidden="true"><span class="nb">地図で見ることで、</span><span class="nb">気づかなかったことが</span><span class="nb">見えてくる。</span></p></div>
+    </div>
+    <div class="mp-b">
+      <div class="mp-s" role="group" aria-label="地図の切り替え"><i aria-hidden="true"></i><button type="button" data-m="mine" aria-pressed="false">じぶん</button><button type="button" data-m="all" aria-pressed="true">みんな</button></div>
+      <div class="mp-f">
+        <img data-m="all" src="img/c12-map-all.webp" width="1320" height="2028" alt="みんなのマップ。先週の気持ちを、場所ごとにまとめて色で表示" loading="lazy" decoding="async" draggable="false">
+        <img data-m="mine" src="img/c12-map-mine.webp" width="1320" height="2028" alt="じぶんのマップ。いままでの気持ちが、渋谷や目黒のあたりに色で広がっている" loading="lazy" decoding="async" draggable="false" aria-hidden="true">
+      </div>
+    </div>
   </div>
-  <div class="ctl"></div>
 </section>
 
 <section id="am" class="show ngt" role="group" aria-roledescription="スライドショー" aria-labelledby="am-h">
@@ -652,10 +676,14 @@ html:not(.js) .ctl { display: none; }
           <p>予定を追加するのは、あなたが「カレンダーに入れる」で決めたときだけです。<span class="nb">広告には使いません。</span><br><span class="nb">くわしくは<a href="privacy.html#google">Googleのデータの扱い</a>へ。</span></p>
 </details>
         <div class="ct" id="contact">
-        <div><h3>お問い合わせ</h3><p class="mail"><a href="mailto:otabuchi1010@gmail.com">otabuchi1010@gmail.com</a></p></div>
+        <div><h3>お問い合わせ</h3><p class="mail"><a href="mailto:support@pochitdays.com">support@pochitdays.com</a></p></div>
         <p>iPhoneの機種とiOSのバージョンも書いてください。</p>
         </div>
       </div>
+    </div>
+    <div class="box dev" id="dev">
+      <h3>開発者</h3>
+      <p class="nm" lang="en">Kohsuke Miyazaki</p>
     </div>
   </div>
 </section>
@@ -798,6 +826,15 @@ html:not(.js) .ctl { display: none; }
   var D = document, calm = matchMedia('(prefers-reduced-motion:reduce)').matches, IOk = 'IntersectionObserver' in window;
   var $$ = function (s, r) { return [].slice.call(r.querySelectorAll(s)); };
   var ICON = { p: '<span><svg class="a" viewBox="0 0 14 14"><rect x="2" y="1" width="3.6" height="12" rx="1.2"/><rect x="8.400" y="1" width="3.600" height="12" rx="1.2"/></svg><svg class="b" viewBox="0 0 14 14"><path d="M3.500 1.600v10.800a.8.8 0 0 0 1.200.7l8.600-5.400a.8.8 0 0 0 0-1.400L4.700.9a.8.8 0 0 0-1.200.7z"/></svg></span>', l: '<span><svg viewBox="0 0 18 18"><path d="M11.500 3L5.500 9l6 6"/></svg></span>', r: '<span><svg viewBox="0 0 18 18"><path d="M6.500 3l6 6-6 6"/></svg></span>' };
+
+  (function () {
+    var mp = D.querySelector('.mp'), bs = $$('.mp-s button', mp);
+    bs.forEach(function (b) { b.onclick = function () {
+      var m = b.dataset.m; mp.classList.toggle('mine', m === 'mine');
+      bs.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      $$('.mp-c p, .mp-f img', mp).forEach(function (e) { e.dataset.m === m ? e.removeAttribute('aria-hidden') : e.setAttribute('aria-hidden', 'true'); });
+    }; });
+  })();
 
   $$('.show', D).forEach(function (S) {
     var row = S.querySelector('.row'), sl = $$('.sl', row), n = sl.length, RW = 0, X = [0], at = [], was = '', cur = -1, auto = null, raf = 0, live = false, stop = false, fading = 0, ended = false, nudged = calm;
