@@ -5,16 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#a1e7e0">
-<title>ポチッとデイズ（Pochit Days）｜気持ちを記録するiPhoneアプリ</title>
+<title>ポチッとデイズ（Pochit Days）｜自分の心を深く知れる日記アプリ</title>
 <meta name="description" content="自分のこころを、深く知ろう。いまの感情をポチッと押すだけで、同時に日記も出来上がる。感情の傾向の分析、地図、気分予報、アニマまで。iPhoneアプリ「ポチッとデイズ」。">
 <link rel="canonical" href="https://pochitdays.com/">
-<link rel="icon" type="image/png" href="img/icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ポチッとデイズ","alternateName":["Pochit Days","pochitdays.com"],"url":"https://pochitdays.com/"}</script>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:url" content="https://pochitdays.com/">
-<meta property="og:title" content="ポチッとデイズ｜自分のこころを、深く知ろう。">
+<meta property="og:title" content="ポチッとデイズ｜自分のこころを深く知ろう">
 <meta property="og:description" content="同時に日記も出来上がる。することは、ポチッと押すだけ。iPhoneとApple Watchで使えます。">
+<meta property="og:site_name" content="ポチッとデイズ">
 <meta property="og:image" content="https://pochitdays.com/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -409,6 +412,8 @@ html:not(.js) .ctl { display: none; }
 .soon { display: inline-block; margin-left: 2px; padding: 2px 10px; border-radius: 99px; border: 1px solid rgba(255,255,255,.45); color: #fff; font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: .04em; vertical-align: middle; }
 .hl2 { font-weight: 800; font-size: 1.16em; color: #23474f; padding: 0 4px; background: linear-gradient(transparent 58%,#ffe066 58%,#ffe066 92%,transparent 92%); }
 .hl2 b { color: #f5523f; font-weight: 800; }
+#rec .row { margin-top: -22px; padding-top: 22px; } #rec-h { column-gap: 0; }
+.uw { margin-top: -.384em; vertical-align: bottom; padding-bottom: .24em; font-size: 1.22em; font-weight: 800; line-height: 1.25; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9C40 3.5 92 2.5 197 5.5M34 12C80 8.5 120 8 168 9.5' fill='none' stroke='%23ff7a66' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") 0 100%/100% .3em no-repeat; }
 .aio { display: inline-block; margin: 18px 0 6px; line-height: 1.5; padding: 9px 22px; border-radius: 99px; background: #23474f; color: #fff; font-weight: 800; font-size: 17px; letter-spacing: .03em; box-shadow: 0 12px 26px -12px rgba(20,60,70,.6); }
 .aio span { color: #ffc94a; }
 .hd h2 { flex-wrap: wrap; row-gap: 0; }
@@ -459,8 +464,8 @@ html:not(.js) .ctl { display: none; }
   <div class="w gr">
     <div>
       <p class="ey" lang="en">Pochit Days</p>
-      <h1><span class="nb">自分のこころを、</span><br><span class="nb">深く知ろう。</span></h1>
-      <p class="lead"><span class="nb hl2">同時に<b>日記</b>も出来上がる。</span><span class="pt"><span class="nb">することは、</span><span class="nb">ポチッと押すだけ。</span></span></p>
+      <h1><span class="nb">自分のこころを</span><br><span class="nb">深く知ろう</span></h1>
+      <p class="lead"><span class="nb hl2">同時に<b>日記</b>も出来上がる</span><span class="pt"><span class="nb">することは</span><span class="nb">ポチッと押すだけ</span></span></p>
       <p class="soon"><span class="get ">App Storeで近日公開</span></p>
     </div>
     <div class="pn"><video src="img/now.mp4" poster="img/now-poster.webp" width="620" height="1346" muted loop playsinline preload="metadata" aria-label="ポチッとデイズの「いま」の画面。草原に座るレッサーパンダと、「感情を記録する」「予定を記録する」のボタン"></video></div>
@@ -469,22 +474,22 @@ html:not(.js) .ctl { display: none; }
 </section>
 
 <section id="rec" class="show" role="group" aria-roledescription="スライドショー" aria-labelledby="rec-h">
-  <div class="hd"><h2 id="rec-h"><span class="nb">今の自分の</span><span class="nb">感情を記録。</span></h2></div>
+  <div class="hd"><h2 id="rec-h"><span class="nb">今の自分の</span><span class="nb">感情を記録</span></h2></div>
   <div class="row" tabindex="0" role="group" aria-label="記録のスライド">
     <article class="sl">
-      <div class="tx"><h3><span class="nb">ポチッと</span><br><span class="nb">1タップ。</span></h3></div>
+      <div class="tx"><h3><span class="nb">ポチッと</span><br><span class="nb">1タップ</span></h3></div>
       <div class="pic"><div class="two"><figure class="cd cd2" style="--r:1.293;translate:-4% 0"><img src="img/c66-now.webp" width="1272" height="984" alt="「14時、いまどんな気持ち？」の画面。イライラ、ふあん、ふつう、わくわく、かなしい、つかれた、おだやか、うれしいの8つ" loading="lazy" decoding="async" draggable="false"><b class="tap" style="left:61.8%;top:79.5%"></b></figure><figure class="cd toast" style="--r:1.273;translate:7% 0"><img src="img/c65-who.webp" width="1272" height="999" alt="「誰と？」を選ぶ画面。ひとり、家族、同僚、上司、ゆうと、鈴木さん、友達" loading="lazy" decoding="async" draggable="false"></figure></div></div>
     </article>
     <article class="sl">
-      <div class="tx"><h3><span class="nb">通知バナーからも、</span><br><span class="nb">Apple Watchからも。</span></h3></div>
+      <div class="tx"><h3><span class="nb">通知バナーからも</span><br><span class="nb">Apple Watchからも</span></h3></div>
       <div class="pic"><div class="wts"><div class="wa x"><div><div><img src="img/watch-1.jpg" width="300" height="367" alt="Apple Watchで気持ちを選ぶ画面" loading="lazy" decoding="async" draggable="false"></div></div></div><div class="wa y"><div><div><img src="img/watch-2.jpg" width="300" height="367" alt="Apple Watchで「うれしい」を残した画面" loading="lazy" decoding="async" draggable="false"></div></div></div></div></div>
     </article>
     <article class="sl" data-t="8.6">
-      <div class="tx"><h3><span class="nb">日記にもなる。</span><br><span class="nb">一言そえて、ふりかえる。</span></h3></div>
+      <div class="tx"><h3 class="big"><span class="nb uw">日記にもなる</span><br><span class="nb">一言そえてふりかえる</span></h3></div>
       <div class="pic"><figure class="cd" id="diary" style="--r:.8025"><video src="img/diary-day.mp4" poster="img/diary-day.webp" data-first="img/diary-first.webp" width="780" height="972" muted playsinline preload="none" aria-label="「日記を見る」のマップ。12月1日の道のりを、線が描いていく。朝はおだやか、昼はカフェで同僚と食事、うれしい。一言「けんたとランチ。また行きたい店」"></video></figure></div>
     </article>
     <article class="sl">
-      <div class="tx"><h3><span class="nb">カレンダーで、</span><br><span class="nb">ひと月を見わたす。</span></h3></div>
+      <div class="tx"><h3><span class="nb">カレンダーで</span><br><span class="nb">ひと月を見わたす</span></h3></div>
       <div class="pic" style="--g:rgba(255,190,120,.26)"><figure class="cd" style="--r:1.188"><img src="img/c66-cal.webp" width="1200" height="1010" alt="カレンダー。12月の1日ごとに、天気と気温と、その日の気分の色が並ぶ" loading="lazy" decoding="async" draggable="false"></figure></div>
     </article>
   </div>
@@ -492,42 +497,42 @@ html:not(.js) .ctl { display: none; }
 </section>
 
 <section id="an" class="show ngt" role="group" aria-roledescription="スライドショー" aria-labelledby="an-h">
-  <div class="hd"><h2 id="an-h"><span class="nb">感情の傾向を、</span><span class="nb">分析できる。</span></h2></div>
+  <div class="hd"><h2 id="an-h"><span class="nb">感情の傾向を</span><span class="nb">分析できる</span></h2></div>
   <div class="row" tabindex="0" role="group" aria-label="分析のスライド">
     <article class="sl">
-      <div class="tx"><h3>気分の波を、ひと目で。</h3></div>
+      <div class="tx"><h3>気分の波をひと目で</h3></div>
       <div class="pic" style="--g:rgba(255,170,140,.26)"><figure class="cd" style="--r:1.317"><img src="img/c64-wave.webp" width="1168" height="887" alt="1週間の気分の波。いちばん高めは日曜の夕方、家族と遊び。いちばん低めは月曜の夕方、ひとりで仕事（推定）。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:11.65%;top:28.07%;width:86.13%;height:55.47%"></i></figure></div>
     </article>
     <article class="sl">
-      <div class="tx"><h3><span class="nb">テーマを掛け合わせる。</span> <span class="plus">Plus</span></h3></div>
+      <div class="tx"><h3><span class="nb">テーマを掛け合わせる</span> <span class="plus">Plus</span></h3></div>
       <div class="pic" style="--g:rgba(255,130,100,.28)"><figure class="cd" style="--r:0.9756"><img src="img/c64-cross.webp" width="1200" height="1230" alt="掛け合わせ。何してた×天気。食事はどの天気でも高め。スマホは晴れの日に低め、くもりや雨・雪の日に高め。色が濃いほど、ふつうとの差が大きい。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:15.75%;top:34.63%;width:80.17%;height:53.58%"></i></figure></div>
     </article>
     <article class="sl">
-      <div class="tx"><h3>睡眠と気分を、並べる。</h3></div>
+      <div class="tx"><h3>睡眠と気分を並べる</h3></div>
       <div class="pic" style="--g:rgba(140,120,255,.38)"><div class="stk" style="--k:0.8151"><figure class="cd s1" style="--r:1.381"><img src="img/c6-sleepch.webp" width="1168" height="846" alt="この2週間の睡眠。長く眠った日ほど、次の日の気分は高めが多い。" loading="lazy" decoding="async" draggable="false"></figure><figure class="cd s2" style="--r:1.990"><img src="img/c64-sleep.webp" width="1168" height="587" alt="睡眠と、次の日の気分。長く眠った次の日は高め、短かった次の日は低め。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:64.90%;top:34.58%;width:32.88%;height:25.55%"></i><i class="l" style="left:43.84%;top:65.24%;width:20.55%;height:25.89%;--d:0.10s"></i></figure></div></div>
     </article>
     <article class="sl">
-      <div class="tx"><h3>スマホの時間と気分も。</h3></div>
+      <div class="tx"><h3>スマホの時間と気分も</h3></div>
       <div class="pic" style="--g:rgba(90,200,170,.26)"><figure class="cd" style="--r:1.389"><img src="img/c64-smart2w.webp" width="1168" height="841" alt="この2週間のスマホの時間と、その日の気分。長く使った日は低め、短く使った日は高めが多い。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:15.58%;top:27.48%;width:82.26%;height:58.51%"></i></figure></div>
     </article>
     <article class="sl">
-      <div class="tx"><h3>気になったら、AIに聞く。</h3></div>
+      <div class="tx"><h3>気になったらAIに聞く</h3></div>
       <div class="pic" style="--g:rgba(100,210,200,.26)"><img class="ask" src="img/c4-ask.webp" width="341" height="87" alt="質問「睡眠と関係ある？」" loading="lazy" decoding="async" draggable="false"><figure class="cd ai" style="--r:1.697"><img src="img/c6-ai.webp" width="1200" height="707" alt="答え。睡眠が短めの次の日は、気分が低めのことが多いです。いっしょに起きやすいだけで、理由とは限りません。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:2.2%;top:24.6%;width:94.6%;height:5.4%"></i><i class="r" style="left:2.2%;top:38.2%;width:94.6%;height:5.4%;--d:0.10s"></i></figure></div>
     </article>
     <article class="sl">
-      <div class="tx"><h3><span class="nb">将来の気分まで予想。</span><br><span class="nb">「気分予報」</span></h3></div>
+      <div class="tx"><h3><span class="nb">将来の気分まで予想</span><br><span class="nb">「気分予報」</span></h3></div>
       <div class="pic" style="--g:rgba(110,160,255,.28)"><figure class="cd" style="--r:1.102"><img src="img/c65-plan.webp" width="1192" height="1080" alt="12月22日の予想。気分の流れのグラフと、定例ミーティングの気持ち。予定中しんどめ、予定後ごきげん寄り。" loading="lazy" decoding="async" draggable="false"><i class="r" style="left:17.30%;top:24.93%;width:81.16%;height:32.27%"></i></figure></div>
     </article>
   </div>
   <div class="ctl"></div>
-  <p class="more">ほかにも、たくさん分析できます。</p>
+  <p class="more">ほかにもたくさん分析できます</p>
 </section>
 
 <section id="map" class="ngt" aria-labelledby="map-h">
   <div class="mp">
     <div class="mp-t">
-      <h2 id="map-h"><span class="nb">感情を、</span><span class="nb">地図で見る。</span></h2>
-      <div class="mp-c" aria-live="polite"><p data-m="all"><span class="nb">みんなの心模様が、</span><span class="nb">見える。</span> <span class="soon">近日公開</span></p><p data-m="mine" aria-hidden="true"><span class="nb">地図で見ることで、</span><span class="nb">気づかなかったことが</span><span class="nb">見えてくる。</span></p></div>
+      <h2 id="map-h"><span class="nb">感情を</span><span class="nb">地図で見る</span></h2>
+      <div class="mp-c" aria-live="polite"><p data-m="all"><span class="nb">みんなの心模様が</span><span class="nb">見える</span> <span class="soon">近日公開</span></p><p data-m="mine" aria-hidden="true"><span class="nb">地図で見ることで</span><span class="nb">気づかなかったことが</span><span class="nb">見えてくる</span></p></div>
     </div>
     <div class="mp-b">
       <div class="mp-s" role="group" aria-label="地図の切り替え"><i aria-hidden="true"></i><button type="button" data-m="mine" aria-pressed="false">じぶん</button><button type="button" data-m="all" aria-pressed="true">みんな</button></div>
@@ -540,25 +545,25 @@ html:not(.js) .ctl { display: none; }
 </section>
 
 <section id="am" class="show ngt" role="group" aria-roledescription="スライドショー" aria-labelledby="am-h">
-  <div class="hd"><h2 id="am-h"><span>あなたの個性を映す、</span><span class="am-n">「アニマ<span>」</span>。</span></h2></div>
+  <div class="hd"><h2 id="am-h"><span>あなたの個性を映す</span><span class="am-n">「アニマ<span>」</span></span></h2></div>
   <div class="row" tabindex="0" role="group" aria-label="アニマのスライド">
     <article class="sl">
-      <div class="tx"><h3><span class="nb">アニマは、</span><br><span class="nb">十人十色。</span></h3></div>
+      <div class="tx"><h3><span class="nb">アニマは</span><br><span class="nb">十人十色</span></h3></div>
       <div class="pic" style="--g:rgba(255,236,214,.3)"><figure class="am-hero am-arch"><div class="am-in"><img src="img/c4-am-hero.webp" width="820" height="1093" alt="草の丘にすわって空を見上げる、レッサーパンダのアニマ" loading="lazy" decoding="async" draggable="false"></div></figure></div>
     </article>
     <article class="sl">
-      <div class="tx"><h3><span class="nb">ピッタリの子を</span><br><span class="nb">あなたに。</span></h3></div>
+      <div class="tx"><h3><span class="nb">ピッタリの子を</span><br><span class="nb">あなたに</span></h3></div>
       <div class="pic" style="--g:rgba(255,236,214,.24)"><ul class="am-8"><li style="--d:0.00s"><img src="img/c10-am-redpanda.webp" width="440" height="440" alt="アニマのレッサーパンダ" loading="lazy" decoding="async" draggable="false">レッサーパンダ</li><li style="--d:0.03s"><img src="img/c10-am-cat.webp" width="440" height="440" alt="アニマのネコ" loading="lazy" decoding="async" draggable="false">ネコ</li><li style="--d:0.06s"><img src="img/c10-am-owl.webp" width="440" height="440" alt="アニマのフクロウ" loading="lazy" decoding="async" draggable="false">フクロウ</li><li style="--d:0.09s"><img src="img/c10-am-rabbit.webp" width="440" height="440" alt="アニマのウサギ" loading="lazy" decoding="async" draggable="false">ウサギ</li><li style="--d:0.12s"><img src="img/c10-am-dog.webp" width="440" height="440" alt="アニマのイヌ" loading="lazy" decoding="async" draggable="false">イヌ</li><li style="--d:0.15s"><img src="img/c10-am-squirrel.webp" width="440" height="440" alt="アニマのリス" loading="lazy" decoding="async" draggable="false">リス</li><li style="--d:0.18s"><img src="img/c10-am-wolf.webp" width="440" height="440" alt="アニマのオオカミ" loading="lazy" decoding="async" draggable="false">オオカミ</li><li style="--d:0.21s"><img src="img/c10-am-deer.webp" width="440" height="440" alt="アニマのシカ" loading="lazy" decoding="async" draggable="false">シカ</li></ul></div>
     </article>
     <article class="sl" data-t="5.6">
-      <div class="tx"><h3><span class="nb">あなたの記録で、個性で、</span><br><span class="nb">姿が変わる。</span></h3></div>
+      <div class="tx"><h3><span class="nb">あなたの記録と個性で</span><br><span class="nb">姿が変わる</span></h3></div>
       <div class="pic" style="--g:rgba(190,170,255,.28)"><div class="am-stage">
         <figure class="am-a am-arch"><div class="am-in"><img src="img/c4-am-hero.webp" width="820" height="1093" alt="はじめの姿のアニマ" loading="lazy" decoding="async" draggable="false"></div></figure>
         <figure class="am-b am-arch"><svg class="am-ar" viewBox="0 0 52 32" aria-hidden="true"><path pathLength="1" d="M4 6.500C28 3 47.500 7 46 29.500"/><path pathLength="1" d="M38 22L45.900 30L54.500 23"/></svg><div class="am-in"><img class="am-halo" src="img/c4-am-halo.webp" width="410" height="546" alt="" loading="lazy" decoding="async" draggable="false"><img src="img/c4-am-q.webp" width="615" height="820" alt="黒いシルエットのアニマ。どんな姿になるかは、まだわからない" loading="lazy" decoding="async" draggable="false"><span class="am-q" aria-hidden="true">？</span></div></figure>
       </div></div>
     </article>
     <article class="sl">
-      <div class="tx"><h3><span class="nb">その個性は、</span><br><span class="nb">共有できる。</span></h3></div>
+      <div class="tx"><h3><span class="nb">その個性は</span><br><span class="nb">共有できる</span></h3></div>
       <div class="pic" style="--g:rgba(190,150,255,.28)"><figure class="cd" style="--r:.7663"><img class="rd" src="img/c9-share.webp" width="1000" height="1305" alt="共有できる画像「いまのわたし」。あたたかさ、おだやか、安定の3つと、のんびり、人と過ごす、習慣、感情豊かのバランス" loading="lazy" decoding="async" draggable="false"></figure></div>
     </article>
   </div>
@@ -566,22 +571,22 @@ html:not(.js) .ctl { display: none; }
 </section>
 
 <section id="kokoro" class="show ngt" role="group" aria-roledescription="スライドショー" aria-labelledby="kokoro-h">
-  <div class="hd"><h2 id="kokoro-h">ストレス分析も。 <span class="plus">Plus</span></h2></div>
+  <div class="hd"><h2 id="kokoro-h">ストレス分析も <span class="plus">Plus</span></h2></div>
   <div class="row" tabindex="0" role="group" aria-label="こころをのぞくのスライド">
     <article class="sl" data-t="5.2">
-      <div class="tx"><h3><span class="nb">こころの負担が、</span><br><span class="nb">見える。</span></h3></div>
+      <div class="tx"><h3><span class="nb">こころの負担が</span><br><span class="nb">見える</span></h3></div>
       <div class="pic" style="--g:rgba(96,170,255,.4)"><figure class="cup"><video src="img/cup.mp4" poster="img/scr-sp-home.webp" width="780" height="1694" muted loop playsinline preload="none" aria-label="アプリの画面「こころのコップ」。コップの水がゆれている。半分より、少し下"></video></figure></div>
     </article>
     <article class="sl">
-      <div class="tx"><h3><span class="nb">いつ、負担が多いか。</span><br><span class="nb">それは、何か。</span></h3></div>
+      <div class="tx"><h3><span class="nb">いつ負担が多いか</span><br><span class="nb">それは何か</span></h3></div>
       <div class="pic" style="--g:rgba(150,140,255,.28)"><figure class="ko ko-week"><img src="img/c6-week.webp" width="1198" height="430" alt="アプリの画面「負担を、のぞいてみる」。今日から土曜までの負担の線で、木曜がいちばん高い" loading="lazy" decoding="async" draggable="false"><i style="left:8.7%;top:47.2%;--d:0.05s"></i><i style="left:22.5%;top:45.5%;--d:0.11s"></i><i style="left:36.2%;top:37.6%;--d:0.17s"></i><i style="left:50%;top:35.5%;--d:0.23s"></i><i style="left:63.7%;top:31.2%;--d:0.29s"></i><i style="left:77.4%;top:33.3%;--d:0.35s"></i><i style="left:91.2%;top:42.4%;--d:0.41s"></i></figure><figure class="ko ko-load"><img src="img/c4-load1.webp" width="1148" height="508" alt="つらい気持ちが多い：勉強の時間。勉強のとき10回に7回、ふだん10回に3回" loading="lazy" decoding="async" draggable="false"></figure></div>
     </article>
     <article class="sl" data-t="7.4">
-      <div class="tx"><h3><span class="nb">書いて、</span><br><span class="nb">手放す。</span></h3></div>
+      <div class="tx"><h3><span class="nb">書いて</span><br><span class="nb">手放す</span></h3></div>
       <div class="pic" style="--g:rgba(170,150,255,.34)"><figure class="cd" id="memo-pic" style="--r:1.213"><img src="img/c5-memo.webp" width="1200" height="989" alt="アプリの画面「書いて、手放す」。メモと「手放す」ボタン" loading="lazy" decoding="async" draggable="false"><span class="ers" aria-hidden="true"><i style="top:0%;--d:1.30s"></i><i style="top:25.2%;--d:1.68s"></i><i style="top:51%;--d:2.06s"></i><i style="top:77.5%;--d:2.44s"></i></span><span class="me-btn" aria-hidden="true"><b></b><b></b></span></figure></div>
     </article>
     <article class="sl">
-      <div class="tx"><h3><span class="nb">鍵がかかるから、</span><br><span class="nb">ほかの人は見られません。</span></h3></div>
+      <div class="tx"><h3><span class="nb">鍵がかかるから</span><br><span class="nb">ほかの人は見られません</span></h3></div>
       <div class="pic" style="--g:rgba(255,214,140,.14)"><svg class="lk" viewBox="0 0 264 264" role="img" aria-label="鍵の印"><defs><radialGradient id="lk-g"><stop stop-color="#463c2d"/><stop offset="1" stop-color="#2d271e"/></radialGradient></defs><circle cx="132" cy="132" r="130" fill="url(#lk-g)" stroke="#c3ab7f" stroke-width="4"/><circle class="lk-r" cx="132" cy="140" r="62" fill="none" stroke="#ffe1a8" stroke-width="5"/><g class="lk-b"><path class="lk-s" fill="none" stroke="#ffe1a8" stroke-width="12" d="M109 121V104.500a22.750 22.750 0 0 1 45.500 0V150"/><rect x="92" y="118.500" width="79" height="68" rx="11" fill="#ffe1a8"/><path fill="#3a3226" d="M131.700 139.500a8.500 8.500 0 0 1 4.600 15.600l2.200 11.400h-13.600l2.200-11.400a8.500 8.500 0 0 1 4.600-15.600Z"/></g></svg><figure class="ko me-card"><img src="img/c4-lock1.webp" width="1148" height="289" alt="これまでのメモ。日付の横に鍵の印" loading="lazy" decoding="async" draggable="false"></figure><figure class="ko me-card"><img src="img/c4-lock2.webp" width="1148" height="229" alt="これまでのメモ。日付の横に鍵の印" loading="lazy" decoding="async" draggable="false"></figure></div>
     </article>
   </div>
@@ -847,7 +852,7 @@ html:not(.js) .ctl { display: none; }
     var sg = [];
     function bars() {
       segs.textContent = ''; S.classList.toggle('one', n < 2);
-      sg = X.map(function (x, i) { var on = sl.filter(function (s, k) { return shown(k, i); }), b = btn('', '<span><i></i></span>', (i + 1) + '：' + on.map(function (s) { return s.querySelector('h3').textContent.replace(/\s+/g, ''); }).join(' ')); b.style.setProperty('--t', Math.max.apply(0, on.map(function (s) { return +s.dataset.t || 4.6; })) + 's'); b.onclick = function () { hold(); go(i); }; segs.appendChild(b); return b; });
+      sg = X.map(function (x, i) { var on = sl.filter(function (s, k) { return shown(k, i); }), b = btn('', '<span><i></i></span>', (i + 1) + '：' + on.map(function (s) { return s.querySelector('h3').innerHTML.replace(/<br[^>]*>/g, ' ').replace(/<[^>]+>/g, '').trim(); }).join(' ')); b.style.setProperty('--t', Math.max.apply(0, on.map(function (s) { return +s.dataset.t || 4.6; })) + 's'); b.onclick = function () { hold(); go(i); }; segs.appendChild(b); return b; });
     }
     [pp, segs, L, R].forEach(function (e) { ctl.appendChild(e); });
     L.onclick = function () { hold(); go(cur - 1); }; R.onclick = function () { hold(); go(cur + 1); };
