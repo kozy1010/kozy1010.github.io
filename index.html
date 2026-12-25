@@ -18,11 +18,22 @@
 <meta property="og:title" content="ポチッとデイズ｜自分のこころを深く知ろう">
 <meta property="og:description" content="同時に日記も出来上がる。することは、ポチッと押すだけ。iPhoneとApple Watchで使えます。">
 <meta property="og:site_name" content="ポチッとデイズ">
-<meta property="og:image" content="https://pochitdays.com/img/og.jpg">
+<meta property="og:image" content="https://pochitdays.com/img/pochitdays-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script>document.documentElement.classList.add("js")</script>
+<script>
+(function (R) {
+  R.classList.add('js');
+  /* オープニング：ページを開いたときだけ。もどってきたとき、章への直リンク、動きを減らす設定では、出さない */
+  try {
+    var n = performance.getEntriesByType('navigation')[0];
+    if (location.hash || (n && n.type === 'back_forward') || (document.referrer && new URL(document.referrer).host === location.host && !(n && n.type === 'reload')) || matchMedia('(prefers-reduced-motion: reduce)').matches || !R.animate) return;
+    R.classList.add('op');
+    addEventListener('load', function () { setTimeout(function () { if (!window.opening) R.classList.remove('op'); }, 2500); });
+  } catch (e) {}
+})(document.documentElement);
+</script>
 <style>
 /* ---------- 全体のきまり（どの章も、これだけを使う） ---------- */
 :root { color-scheme: light; --day: #23474f; --day2: #3f6068; --night: #fdf8ff; --night2: #cfd3ee; --rust: #ad3a16; --ease: cubic-bezier(.2,.7,.2,1); --sans: "SF Pro JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; }
@@ -45,7 +56,7 @@ h2 { font-size: clamp(32px,8.6vw,60px); font-weight: 500; line-height: 1.4; lett
 @media (min-width: 900px) { .lead { font-size: 21px; } }
 h2 + .lead { margin-top: 20px; }
 .pn { position: relative; width: min(74vw,320px); padding: 10px; background: #fff; border-radius: 44px; box-shadow: 0 0 0 1px rgba(150,190,200,.35), 0 34px 70px -22px rgba(22,72,92,.42); }
-.pn > img, .pn > video, .pn > div { display: block; width: 100%; border-radius: 34px; overflow: hidden; }
+.pn > img, .pn > video, .pn > div { display: block; height: auto; width: 100%; border-radius: 34px; overflow: hidden; }
 .plus { display: inline-block; padding: 3px 13px; border-radius: 99px; background: linear-gradient(100deg,#f7dfa2,#e9bd69); color: #3a2a08; font-size: 14px; font-weight: 600; line-height: 1.5; letter-spacing: .04em; vertical-align: middle; }
 .ngt .pn { background: rgba(255,255,255,.92); box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 34px 80px -18px rgba(2,4,26,.75); }
 
@@ -127,14 +138,14 @@ a.get:active { transform: scale(.96); }
 #hd .get { flex: none; padding: 5px 15px; font-size: 13px; box-shadow: none; }
 #end .safe .get { margin-top: 30px; padding: 11px 28px; font-size: 16px; box-shadow: none; }
 @media (min-width: 900px) { #end .safe .get { margin-top: 40px; padding: 13px 34px; font-size: 18px; } }
-#hero .pn { width: min(62vw,260px); margin-bottom: 16px; padding: 8px; border-radius: 37px; } #hero .pn > video { border-radius: 29px; }
+#hero .pn { width: min(62vw,260px); margin-bottom: 16px; padding: 8px; border-radius: 37px; } #hero .pn > :is(video,img) { border-radius: 29px; }
 #hero .bank { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 0; pointer-events: none; }
 #hero .bank svg { position: absolute; left: 50%; bottom: 0; width: max(900px,100%); transform: translateX(-50%); }
 #hero .bank::after { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 420px; background: linear-gradient(#fdffff, rgba(252,255,255,.72) 35%, rgba(250,254,255,0)); }
 @media (min-width: 900px) {
   #hero { padding-top: 88px; text-align: left; }
   #hero .gr { grid-template-columns: 1.12fr .88fr; align-items: center; justify-items: start; gap: 32px; }
-  #hero .pn { width: 300px; justify-self: center; padding: 9px; border-radius: 43px; } #hero .pn > video { border-radius: 34px; }
+  #hero .pn { width: 300px; justify-self: center; padding: 9px; border-radius: 43px; } #hero .pn > :is(video,img) { border-radius: 34px; }
   #hero .bank svg { width: max(1500px,100%); }
 }
 
@@ -238,7 +249,7 @@ html:not(.js) .ctl { display: none; }
 }
 
 #hero video { background: url(img/now-poster.webp) center/cover; } #diary video { background: url(img/diary-first.webp) center/cover; } .cup video { background: url(img/scr-sp-home.webp) center/cover; }
-.cd video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cd :is(video,.mv) { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cd video, .cd .rd { border-radius: calc(var(--cw)*.075); }
 #diary { --ph: calc(var(--cw)*1.25); }
 
@@ -286,7 +297,7 @@ html:not(.js) .ctl { display: none; }
 
 /* ---------- こころをのぞく ---------- */
 .cup { position: relative; z-index: 1; width: min(var(--cw),calc((var(--ph) - 8px)*.93),var(--mx),540px); aspect-ratio: .93; border-radius: 26px; overflow: hidden; background: #020205; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2),0 26px 60px rgba(4,6,32,.6); -webkit-mask-image: radial-gradient(#000,#000); }
-.cup video { position: absolute; max-width: none; width: 132%; left: -16%; top: 0; transform: translateY(-40.6%); }
+.cup :is(video,.mv) { position: absolute; height: auto; max-width: none; width: 132%; left: -16%; top: 0; transform: translateY(-40.6%); }
 .cup::after { content: ""; position: absolute; inset: 0; border-radius: 26px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
 .ko { position: relative; z-index: 1; width: min(var(--cw),var(--mx),calc((var(--ph) - 40px)*1.2)); border-radius: 22px; background: #101012; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2),0 22px 50px rgba(4,6,32,.5); }
 .ko img { width: 100%; }
@@ -409,7 +420,7 @@ html:not(.js) .ctl { display: none; }
 @media (min-width: 900px) { #hero h1 { font-size: min(58px, 4.5vw); } }
 #end .safe { background: none; border: 0; padding: 8px 0 26px; }
 #end .safe .get { margin-top: 0; }
-.soon { display: inline-block; margin-left: 2px; padding: 2px 10px; border-radius: 99px; border: 1px solid rgba(255,255,255,.45); color: #fff; font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: .04em; vertical-align: middle; }
+.mp-c .soon { display: inline-block; margin-left: 2px; padding: 2px 10px; border-radius: 99px; border: 1px solid rgba(255,255,255,.45); color: #fff; font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: .04em; vertical-align: middle; }
 .hl2 { font-weight: 800; font-size: 1.16em; color: #23474f; padding: 0 4px; background: linear-gradient(transparent 58%,#ffe066 58%,#ffe066 92%,transparent 92%); }
 .hl2 b { color: #f5523f; font-weight: 800; }
 #rec .row { margin-top: -22px; padding-top: 22px; } #rec-h { column-gap: 0; }
@@ -420,6 +431,18 @@ html:not(.js) .ctl { display: none; }
 #map-h { display: block; white-space: normal; }
 @media (max-width: 1099px) { #hd nav .x { display: none; } }
 .lead .pt { display: block; margin: 22px 0 8px; }
+video.off { display: none !important; }
+/* オープニング：ならんだ気持ちから1つを指でタップすると、その目と口が「ッ」になり、文字がひらいて、左上におさまる */
+.op #hd .w > *, .op #hero .gr > * { opacity: 0; } .op #sky .k1 { transform: translate3d(34px,-26px,0); } .op #sky .k2 { transform: translate3d(-34px,150px,0); } .op #sky .k3 { transform: translate3d(26px,-62px,0); }
+#op { position: absolute; z-index: 30; left: 0; top: 0; width: 100%; overflow: hidden; pointer-events: none; contain: strict; }
+#op .l { position: absolute; left: 0; top: 0; transform-origin: 0 0; color: var(--day); }
+#op .l svg { display: block; width: 100%; height: auto; overflow: visible; }
+#op .r, #op .sh { position: absolute; opacity: 0; }
+#op .r { border-radius: 37%; border: 1.5px solid #fff; background: rgba(255,255,255,.16); }
+#op .sh { background: radial-gradient(closest-side, rgba(20,74,92,.38), rgba(20,74,92,0)); }
+#op .q { position: absolute; left: 0; right: 0; text-align: center; font-size: clamp(23px,6.4vw,34px); font-weight: 700; line-height: 1.4; color: var(--day); }
+#op .h { position: absolute; transform-origin: 32% 4%; opacity: 0; filter: drop-shadow(0 8px 10px rgba(22,72,92,.28)); }
+#op .b { position: absolute; will-change: transform; opacity: 0; } #op .b svg, #op .h svg { display: block; width: 100%; height: 100%; overflow: visible; }
 </style>
 </head>
 <body>
@@ -468,7 +491,7 @@ html:not(.js) .ctl { display: none; }
       <p class="lead"><span class="nb hl2">同時に<b>日記</b>も出来上がる</span><span class="pt"><span class="nb">することは</span><span class="nb">ポチッと押すだけ</span></span></p>
       <p class="soon"><span class="get ">App Storeで近日公開</span></p>
     </div>
-    <div class="pn"><video src="img/now.mp4" poster="img/now-poster.webp" width="620" height="1346" muted loop playsinline preload="metadata" aria-label="ポチッとデイズの「いま」の画面。草原に座るレッサーパンダと、「感情を記録する」「予定を記録する」のボタン"></video></div>
+    <div class="pn"><video src="img/now.mp4" data-mv="img/now-move.webp" poster="img/now-poster.webp" width="620" height="1346" muted loop playsinline preload="metadata" aria-label="ポチッとデイズの「いま」の画面。草原に座るレッサーパンダと、「感情を記録する」「予定を記録する」のボタン"></video></div>
   </div>
   <div class="bank" aria-hidden="true"><svg viewBox="0 0 1500 130" fill="#fdffff"><use href="#sk-b"/></svg></div>
 </section>
@@ -486,7 +509,7 @@ html:not(.js) .ctl { display: none; }
     </article>
     <article class="sl" data-t="8.6">
       <div class="tx"><h3 class="big"><span class="nb uw">日記にもなる</span><br><span class="nb">一言そえてふりかえる</span></h3></div>
-      <div class="pic"><figure class="cd" id="diary" style="--r:.8025"><video src="img/diary-day.mp4" poster="img/diary-day.webp" data-first="img/diary-first.webp" width="780" height="972" muted playsinline preload="none" aria-label="「日記を見る」のマップ。12月1日の道のりを、線が描いていく。朝はおだやか、昼はカフェで同僚と食事、うれしい。一言「けんたとランチ。また行きたい店」"></video></figure></div>
+      <div class="pic"><figure class="cd" id="diary" style="--r:.8025"><video src="img/diary-day.mp4" data-mv="img/diary-move.webp" data-once poster="img/diary-day.webp" data-first="img/diary-first.webp" width="780" height="972" muted playsinline preload="none" aria-label="「日記を見る」のマップ。12月1日の道のりを、線が描いていく。朝はおだやか、昼はカフェで同僚と食事、うれしい。一言「けんたとランチ。また行きたい店」"></video></figure></div>
     </article>
     <article class="sl">
       <div class="tx"><h3><span class="nb">カレンダーで</span><br><span class="nb">ひと月を見わたす</span></h3></div>
@@ -575,7 +598,7 @@ html:not(.js) .ctl { display: none; }
   <div class="row" tabindex="0" role="group" aria-label="こころをのぞくのスライド">
     <article class="sl" data-t="5.2">
       <div class="tx"><h3><span class="nb">こころの負担が</span><br><span class="nb">見える</span></h3></div>
-      <div class="pic" style="--g:rgba(96,170,255,.4)"><figure class="cup"><video src="img/cup.mp4" poster="img/scr-sp-home.webp" width="780" height="1694" muted loop playsinline preload="none" aria-label="アプリの画面「こころのコップ」。コップの水がゆれている。半分より、少し下"></video></figure></div>
+      <div class="pic" style="--g:rgba(96,170,255,.4)"><figure class="cup"><video src="img/cup.mp4" data-mv="img/cup-move.webp" poster="img/scr-sp-home.webp" width="780" height="1694" muted loop playsinline preload="none" aria-label="アプリの画面「こころのコップ」。コップの水がゆれている。半分より、少し下"></video></figure></div>
     </article>
     <article class="sl">
       <div class="tx"><h3><span class="nb">いつ負担が多いか</span><br><span class="nb">それは何か</span></h3></div>
@@ -815,12 +838,125 @@ html:not(.js) .ctl { display: none; }
   if ('ResizeObserver' in window) new ResizeObserver(again).observe($('main'));
   lw = window.innerWidth; measure(); head();
   /* 夜の空は、ひまなときに先に描いておく */
-  var ready = function () { var go = function () { if (!cleared.s) { cleared.s = 1; stars(); } setTimeout(function () { if (!cleared.m) { cleared.m = 1; milky(); } }, 250); }; window.requestIdleCallback ? requestIdleCallback(go, { timeout: 3000 }) : setTimeout(go, 900); };
+  var go = function () { if (!cleared.s) { cleared.s = 1; stars(); } setTimeout(function () { if (!cleared.m) { cleared.m = 1; milky(); } }, 250); }, idle = function () { window.requestIdleCallback ? requestIdleCallback(go, { timeout: 3000 }) : setTimeout(go, 900); };
+  var ready = function () { window.opening ? window.opening.then(idle) : idle(); };
   if (D.readyState === 'complete') ready(); else window.addEventListener('load', ready);
 
   /* ---------- 動く画面 ---------- */
-  $$('#hero video').forEach(function (v) { v.muted = true; if (still) return; seen(v, .15, function () { var p = v.play(); p && p.catch(function () {}); }, function () { v.pause(); }); });
-  $('#hd .lg').classList.add('lg-play');
+  /* 低電力モードのiPhoneは、動画を自動で動かさない。そのときは、同じ動きの画像に入れかえる */
+  var film = window.film = { low: false, box: {},
+    get: function (u) { return film.box[u] || (film.box[u] = fetch(u).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).catch(function (e) { delete film.box[u]; throw e; })); },
+    swap: function (v, ok) { /* 出すたびに新しいURLにして、最初から動かす */
+      film.low = true; var u = v.dataset.mv, id = v._s = (v._s || 0) + 1; if (!u) return;
+      var last = function () { if (id === v._s && !v._m && 'once' in v.dataset) v.poster = v.dataset.last; }; /* 読みこめないときは、できあがった1枚を見せる */
+      film.get(u).then(function (b) {
+        if (id !== v._s || (ok && !ok())) return; var m = new Image(), url = URL.createObjectURL(b);
+        m.className = 'mv'; m.alt = v.getAttribute('aria-label') || ''; m.width = v.width; m.height = v.height; m.draggable = false;
+        m.onload = function () { if (id !== v._s) return URL.revokeObjectURL(url); var old = v._m; v.classList.add('off'); old ? old.replaceWith(m) : v.after(m); v._m = m; if (old) URL.revokeObjectURL(old.src); };
+        m.onerror = function () { URL.revokeObjectURL(url); last(); }; m.src = url;
+      }).catch(last);
+    },
+    play: function (v, ok) { /* ok：まだ見えているか */
+      if (film.low && v._m && !('once' in v.dataset)) return;
+      if (film.low) return film.swap(v, ok);
+      var no = function () { if (no.d) return; no.d = 1; if (!ok || ok()) film.swap(v, ok); }, p; v.muted = true; p = v.play();
+      p && p.catch(function (e) { if (e && e.name === 'NotAllowedError') no(); });
+      setTimeout(function () { if (v.paused && !v.ended && !D.hidden && (!ok || ok())) no(); }, 1500);
+    } };
+  $$('#hero video').forEach(function (v) { v.muted = true; if (still) return; var on = false; seen(v.parentNode, .1, function () { on = true; film.play(v, function () { return on; }); }, function () { on = false; v.pause(); }); });
+
+  /* ---------- オープニング ---------- */
+  (function () {
+    var hl = $('#hd .lg'), hop = function () { hl.classList.add('lg-play'); };
+    if (!R.classList.contains('op')) return hop();
+    var A = [], box, over, end = function () { if (!over) return; var f = over; over = null; R.classList.remove('op'); A.forEach(function (a) { a.cancel(); }); if (box) box.remove(); evs.forEach(function (n) { removeEventListener(n, fast); }); removeEventListener('resize', turn); f(); };
+    var evs = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'scroll'];
+    var VX = 0, turn = function () { if (VX && R.clientWidth !== VX) end(); };
+    var fast = function () { if (window.pageYOffset > 30) return end(); if (box) box.style.transform = 'translateY(' + window.pageYOffset + 'px)'; A.forEach(function (a) { a.updatePlaybackRate(2.6); }); }; /* さわったら、待たせずに先へ */
+    window.opening = new Promise(function (f) { over = f; });
+    var run = function () {
+      if (window.pageYOffset > 30) { end(); return; }
+      var vw = R.clientWidth, vh = window.innerHeight, cx = vw / 2, cy = vh * .43, bw = Math.min(138, vw * .31), W = bw * 716 / 90, H = W * 116 / 716, L = Math.min(vw * .8, 600), to = hl.getBoundingClientRect(), BX = 261 / 716, BY = 65.5 / 116;
+      var at = function (s, x, y) { return 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) scale(' + s.toFixed(5) + ')'; };
+      var el = function (c, w, h, x, y) { var e = D.createElement('div'); e.className = c; e.style.cssText = 'width:' + w + 'px;height:' + h + 'px' + (x === undefined ? '' : ';left:' + (x - w / 2) + 'px;top:' + (y - h / 2) + 'px'); box.appendChild(e); return e; };
+      box = D.createElement('div'); box.id = 'op'; box.style.height = vh - 8 + 'px'; box.style.transform = 'translateY(' + window.pageYOffset + 'px)'; box.setAttribute('aria-hidden', 'true');
+      var bh = bw * 95 / 90, sh = el('sh', bw * 1.7, bw * .62, cx, cy + bh * .56), r1 = el('r', bw, bh, cx, cy), r2 = el('r', bw, bh, cx, cy), l = el('l', W, H), g = hl.cloneNode(true);
+      $$('[id]', g).forEach(function (e) { e.removeAttribute('id'); }); g.removeAttribute('style'); var t = $('title', g); if (t) t.remove(); l.appendChild(g);
+      var tsu = $('.lg-tsu', g), par = tsu.parentNode; par.parentNode.appendChild(par); /* ボタンが、いちばん手前 */
+      D.body.appendChild(box);
+      var go = function (e, k, d, dl, ez) { if (!e) return; var a = e.animate(k, { duration: d, delay: dl || 0, easing: ez || 'linear', fill: 'both' }); A.push(a); return a; };
+      var O = 1200, out = 'cubic-bezier(.16,1,.3,1)', io = 'cubic-bezier(.62,.02,.16,1)';
+      /* 1 気持ちのボタンがならび、指が「うれしい」をタップする。そのボタンがまん中へ来て、目と口が「ッ」になる */
+      var TAP = 1080, F0 = 1290, F1 = 1720, FIN = 1780;
+      var F = [ /* 色, ふち, 線の太さ, 左の目, 右の目, 口：かなしい、ふあん、おだやか、うれしい、ッ */
+        [[92, 128, 240], [58, 86, 190], [7.5, 7.5, 7.5], [21, 41, 26, 35, 34, 34], [56, 34, 64, 35, 69, 41], [34, 63, 45, 53, 56, 63]],
+        [[150, 116, 222], [108, 76, 176], [8.5, 8.5, 7.5], [28, 34, 28, 37, 28, 41], [62, 34, 62, 37, 62, 41], [36, 61, 46, 56, 55, 59]],
+        [[62, 187, 146], [33, 138, 104], [7.5, 7.5, 7.5], [21, 36, 28, 45, 35, 36], [55, 36, 62, 45, 69, 36], [36, 57, 45, 65, 54, 57]],
+        [[255, 163, 46], [212, 118, 14], [8.5, 8.5, 9], [19, 40, 27, 27, 35, 40], [55, 40, 63, 27, 71, 40], [28, 54, 45, 78, 62, 54]],
+        [[245, 82, 63], [196, 52, 38], [15, 15, 17.6], [19.8, 32.6, 21.8, 38, 23.6, 43.4], [41.8, 27.6, 43.4, 33, 44.8, 38.2], [34.8, 67, 68, 61.5, 70, 30.7]]];
+      var lerp = function (a, b, t) { return a.map(function (v, i) { return v + (b[i] - v) * t; }); }, rgb = function (c) { return 'rgb(' + c.map(Math.round) + ')'; };
+      var ns = 'http://www.w3.org/2000/svg', sv = function (n, a, to_) { var e = D.createElementNS(ns, n); for (var k in a) e.setAttribute(k, a[k]); to_.appendChild(e); return e; };
+      var face = function (e) { /* 顔のあるボタン。paint(もと, さき, まざり, 沈み) */
+        var g = sv('svg', { viewBox: '0 0 90 95' }, e), rim = sv('rect', { y: 11, width: 90, height: 84, rx: 33 }, g), cap = sv('g', {}, g), top = sv('rect', { width: 90, height: 84, rx: 33 }, cap), ln = [0, 1, 2].map(function () { return sv('path', { fill: 'none', stroke: '#fff', 'stroke-linecap': 'round' }, cap); });
+        return function (a, z, f, dn) {
+          cap.setAttribute('transform', 'translate(0 ' + (dn * 11).toFixed(2) + ')'); top.setAttribute('fill', rgb(lerp(a[0], z[0], f))); rim.setAttribute('fill', rgb(lerp(a[1], z[1], f)));
+          var w = lerp(a[2], z[2], f); ln.forEach(function (e, n) { var c = lerp(a[3 + n], z[3 + n], f).map(function (v) { return v.toFixed(2); }); e.setAttribute('d', 'M' + c[0] + ' ' + c[1] + 'Q' + c[2] + ' ' + c[3] + ' ' + c[4] + ' ' + c[5]); e.setAttribute('stroke-width', w[n].toFixed(2)); });
+        };
+      };
+      var tw = Math.min(vw * .178, 112), th = tw * 95 / 90, step = tw * 1.3, P = [0, 1, 2, 3].map(function (k) { return [cx + (k - 1.5) * step, cy + 10 + [.3, .13, -.07, -.3][k] * tw]; });
+      var q = el('q', vw, 0); q.style.cssText = 'top:' + (P[3][1] - th / 2 - Math.max(74, tw * .95)) + 'px'; q.textContent = 'いまの気持ちをポチッ';
+      go(q, [{ opacity: 0, transform: 'translate3d(0,14px,0)' }, { opacity: 1, transform: 'none' }], 620, 40, out); go(q, [{ opacity: 1 }, { opacity: 0 }], 220, TAP + 90, 'ease-out').effect.updateTiming({ fill: 'forwards' });
+      [0, 1, 2].forEach(function (k) {
+        var e = el('b', tw, th, P[k][0], P[k][1]); face(e)(F[k], F[k], 0, 0); e.style.opacity = 1;
+        go(e, [{ opacity: 0 }, { opacity: 1 }], 200, 90 + k * 70); go(e.firstChild, [{ transform: 'translateY(34px) scale(.6)' }, { transform: 'translateY(-5px) scale(1.04)', offset: .5 }, { transform: 'none' }], 620, 90 + k * 70, 'ease-out');
+        go(e, [{ transform: 'none', opacity: 1 }, { transform: 'translate3d(0,26px,0) scale(.7)', opacity: 0 }], 300, TAP + 90 + (2 - k) * 45, 'cubic-bezier(.5,0,.8,.5)').effect.updateTiming({ fill: 'forwards' });
+      });
+      var b = el('b', bw, bh, cx, cy), paint = face(b), s0 = tw / bw, px = P[3][0] - cx, py = P[3][1] - cy, back = function (t) { t -= 1; return 1 + 2.2 * t * t * t + 1.2 * t * t; };
+      var tr = el('r', tw, th, P[3][0], P[3][1]); go(tr, [{ opacity: .95, transform: 'scale(.98)', easing: out }, { opacity: 0, transform: 'scale(1.75)' }], 620, TAP).effect.updateTiming({ fill: 'forwards' }); box.insertBefore(tr, b);
+      /* 指 */
+      var hw = Math.max(58, tw * .86), h = el('h', hw, hw * 88 / 68); h.style.left = P[3][0] + tw * .1 - hw * 22 / 68 + 'px'; h.style.top = P[3][1] + th * .2 + 'px';
+      h.innerHTML = '<svg viewBox="-1 0 68 88"><path d="M14 11a8 8 0 0 1 16 0V33a6.500 6.500 0 0 1 12.500 1.500V37a6 6 0 0 1 11.500 2V42a5.500 5.500 0 0 1 10.500 3V60c0 14-9 25-23 25H37c-9 0-15-4-20-11L4 56a6.500 6.500 0 0 1 10-8.200Z" fill="#fff" stroke="#23474f" stroke-width="3.600" stroke-linejoin="round"/><path d="M30 33V46M42.500 37V47.500M54 42V50" fill="none" stroke="#23474f" stroke-width="3.200" stroke-linecap="round"/></svg>';
+      go(h, [{ opacity: 0 }, { opacity: 1 }], 160, 560); go(h, [{ opacity: 1 }, { opacity: 0 }], 200, TAP + 190).effect.updateTiming({ fill: 'forwards' });
+      go(h, [{ transform: 'translate3d(' + -tw * .5 + 'px,' + tw * 1.5 + 'px,0) rotate(-10deg)', easing: 'cubic-bezier(.2,.7,.2,1)' }, { transform: 'translate3d(3px,12px,0) rotate(-6deg) scale(1.06)', offset: .55, easing: 'cubic-bezier(.5,0,.8,.4)' }, { transform: 'rotate(-6deg) scale(.94)', offset: .68 }, { transform: 'rotate(-6deg) scale(.94)', offset: .76, easing: 'ease-out' }, { transform: 'translate3d(14px,34px,0) rotate(-4deg) scale(1.04)' }], 760, 560);
+      var clock = go(b, [{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1 }], FIN - 300, 300);
+      var draw = function () {
+        var t = +(clock.currentTime || 0), i = cl((t - 300) / 520, 0, 1), f = cl((t - F0) / (F1 - F0), 0, 1), fx = sm(f), fy = 1 - Math.pow(1 - f, 2.6), d = (t - TAP + 70) / 270, dn = d > 0 && d < 1 ? Math.sin(Math.PI * Math.pow(d, .75)) : 0, z = s0 + (1 - s0) * fy;
+        b.style.transform = 'translate3d(' + (px * (1 - fx)).toFixed(2) + 'px,' + (py * (1 - fy) + (1 - i) * 30 - Math.sin(Math.PI * f) * 14).toFixed(2) + 'px,0) rotate(' + (-Math.sin(Math.PI * f) * 9).toFixed(2) + 'deg) scale(' + (z * (.6 + .4 * back(i)) * (1 - dn * .04)).toFixed(4) + ')';
+        paint(F[3], F[4], sm((f - .2) / .6), dn);
+        if (over && t < FIN + 60) requestAnimationFrame(draw);
+      };
+      draw();
+      go(tsu, [{ opacity: 0 }, { opacity: 1 }], 90, FIN - 60); go(b, [{ opacity: 1 }, { opacity: 0 }], 1, FIN + 50).effect.updateTiming({ fill: 'forwards' });
+      /* 赤いボタンが、ポチッと沈む */
+      go(sh, [{ opacity: 0, transform: 'scale(.7)' }, { opacity: 1, transform: 'none', offset: .4 }, { opacity: 1, transform: 'none', offset: .48 }, { opacity: .75, transform: 'scale(.86)', offset: .62 }, { opacity: 0, transform: 'scale(1.05)' }], 760, 1490);
+      go($('.lg-cap', g), [{ transform: 'none', easing: 'cubic-bezier(.4,0,.6,1)' }, { transform: 'translateY(11px)', offset: .3, easing: 'cubic-bezier(.4,0,.6,1)' }, { transform: 'translateY(11px)', offset: .4, easing: 'cubic-bezier(.3,0,.2,1)' }, { transform: 'translateY(-2.500px)', offset: .74, easing: 'ease-in-out' }, { transform: 'none' }], 440, 600 + O);
+      /* 2 押した波がひろがり、雲がよける */
+      [[r1, 3.4, .85, 1000, 740 + O], [r2, 2.3, .5, 900, 820 + O]].forEach(function (r) { go(r[0], [{ opacity: r[2], transform: 'scale(.96)', easing: out }, { opacity: 0, transform: 'scale(' + r[1] + ')' }], r[3], r[4]).effect.updateTiming({ fill: 'forwards' }); });
+      [['.k1', 'translate3d(34px,-26px,0)'], ['.k2', 'translate3d(-34px,150px,0)'], ['.k3', 'translate3d(26px,-62px,0)']].forEach(function (c) { go($(c[0], sky), [{ transform: c[1] }, { transform: 'none' }], 1900, 760 + O, out); });
+      /* 3 ボタンのうしろから、文字がひらく */
+      var X = { po: 52, chi: 160, to: 345, de: 445, i: 545, zu: 650 }, Z = { chi: 0, to: 0, po: 45, de: 45, i: 85, zu: 125 };
+      Object.keys(X).forEach(function (k) { var e = $('.lg-' + k, g); go(e, [{ transform: 'translateX(' + ((260 - X[k]) * .82) + 'px) scale(.62)' }, { transform: 'none' }], 820, 780 + O + Z[k], out); go(e, [{ opacity: 0 }, { opacity: 1 }], 200, 800 + O + Z[k]); go($('.lg-acc', e), [{ transform: 'scale(0)' }, { transform: 'scale(1.18)', offset: .6 }, { transform: 'none' }], 420, 1130 + O + Z[k], 'ease-out'); });
+      /* 4 引いて全体を見せてから、左上へ */
+      var s2 = L / W, s3 = to.width / W, HOLD = 500, GD = 1440 + HOLD; /* HOLD＝題名が止まって見える時間 */
+      go(l, [{ transform: at(1, cx - BX * W, cy - BY * H), offset: 0, easing: out }, { transform: at(s2, cx - L / 2, cy - H * s2 / 2), offset: 806 / GD }, { transform: at(s2, cx - L / 2, cy - H * s2 / 2), offset: (814 + HOLD) / GD, easing: io }, { transform: at(s3, to.left, to.top), offset: 1 }], GD, 760 + O).finished.then(function () { if (!over) return; hl.parentNode.style.opacity = ''; g.style.visibility = 'hidden'; A.push(hl.parentNode.animate([{ opacity: 1 }, { opacity: 1 }], { duration: 1, fill: 'both' })); }).catch(function () {});
+      /* 5 見出しと画面が、立ち上がる */
+      var T = 1880 + HOLD + O, up = function (e, dl, y) { go(e, [{ opacity: 0, transform: 'translate3d(0,' + (y || 18) + 'px,0)' }, { opacity: 1, transform: 'none' }], 900, dl, out); };
+      go(hl.parentNode, [{ opacity: 0 }, { opacity: 0 }], 1, 0);
+      go($('#hero .gr > div'), [{ opacity: 1 }, { opacity: 1 }], 1, 0);
+      up($('#hero .ey'), T);
+      $$('#hero h1 .nb').forEach(function (e, i) { go(e, [{ clipPath: 'inset(-10% -5% 112% -5%)', transform: 'translate3d(0,62%,0)' }, { clipPath: 'inset(-10% -5% -14% -5%)', transform: 'none' }], 1000, T + 50 + i * 95, out); });
+      var m = $('#hero .hl2'); up(m, T + 250); go(m, [{ backgroundSize: '0% 100%', backgroundRepeat: 'no-repeat' }, { backgroundSize: '100% 100%', backgroundRepeat: 'no-repeat' }], 620, T + 520, io);
+      up($('#hero .pt'), T + 340); up($('#hero .soon'), T + 420);
+      go($('#hero .pn'), [{ opacity: 0 }, { opacity: 1 }], 380, T + 120); go($('#hero .pn'), [{ transform: 'translate3d(0,' + Math.min(150, vh * .16) + 'px,0) scale(.955)' }, { transform: 'none' }], 1250, T + 120, out);
+      $$('#hd nav, #hd .get').forEach(function (e) { go(e, [{ opacity: 0 }, { opacity: 1 }], 600, T + 300, 'ease-out'); });
+      R.classList.remove('op');
+      evs.forEach(function (n) { addEventListener(n, fast, { passive: true }); }); VX = vw; addEventListener('resize', turn);
+      Promise.all(A.map(function (a) { return a.finished; })).then(end, function () {});
+    };
+    var when = function () { if (D.hidden) return; D.removeEventListener('visibilitychange', when); requestAnimationFrame(function () { try { run(); } catch (e) { end(); } }); };
+    D.addEventListener('visibilitychange', when); when();
+    addEventListener('load', function () { setTimeout(function () { if (!box && !D.hidden) end(); }, 1500); }); /* なにかで始まらなければ、出さずに見せる */
+  })();
 
 })();
 </script>
@@ -828,7 +964,7 @@ html:not(.js) .ctl { display: none; }
 /* スライドショー：4つの章で、同じしくみ */
 (function () {
   'use strict';
-  var D = document, calm = matchMedia('(prefers-reduced-motion:reduce)').matches, IOk = 'IntersectionObserver' in window;
+  var D = document, film = window.film, calm = matchMedia('(prefers-reduced-motion:reduce)').matches, IOk = 'IntersectionObserver' in window;
   var $$ = function (s, r) { return [].slice.call(r.querySelectorAll(s)); };
   var ICON = { p: '<span><svg class="a" viewBox="0 0 14 14"><rect x="2" y="1" width="3.6" height="12" rx="1.2"/><rect x="8.400" y="1" width="3.600" height="12" rx="1.2"/></svg><svg class="b" viewBox="0 0 14 14"><path d="M3.500 1.600v10.800a.8.8 0 0 0 1.200.7l8.600-5.400a.8.8 0 0 0 0-1.400L4.700.9a.8.8 0 0 0-1.200.7z"/></svg></span>', l: '<span><svg viewBox="0 0 18 18"><path d="M11.500 3L5.500 9l6 6"/></svg></span>', r: '<span><svg viewBox="0 0 18 18"><path d="M6.500 3l6 6-6 6"/></svg></span>' };
 
@@ -875,7 +1011,7 @@ html:not(.js) .ctl { display: none; }
 
     function play() {
       sl.forEach(function (s, i) { var on = live && shown(i, cur); if (on && !s.classList.contains('cur')) { row._x = X[cur]; s.dispatchEvent(new Event('cur')); } s.classList.toggle('cur', on); if (on) s.classList.add('seen'); });
-      vids.forEach(function (v) { if (live && !calm && shown(sl.indexOf(v.closest('.sl')), cur)) { if (!v._on) { v._on = 1; v._end = 0; try { v.currentTime = 0; } catch (e) {} } if (v._end) return; v.muted = true; var p = v.play(); p && p.catch(function (e) { if (e && e.name === 'NotAllowedError' && v._p) { v._end = 1; v.poster = v._p; v.currentTime = Math.max(0, (v.duration || 5.5) - .05); } }); } else { v._on = 0; v.pause(); } });
+      vids.forEach(function (v) { if (live && !calm && shown(sl.indexOf(v.closest('.sl')), cur)) { if (v._on) { if (!v._end && !film.low && v.paused) film.play(v, function () { return v._on; }); return; } v._on = 1; v._end = 0; try { v.currentTime = 0; } catch (e) {} film.play(v, function () { return v._on; }); } else { v._on = 0; v.pause(); } });
     }
     function set(i) {
       if (i === cur) return; cur = i; ended = false;
@@ -953,7 +1089,7 @@ html:not(.js) .ctl { display: none; }
       if (q >= .6) state(true); else if (q < .5) state(false);
       if (!e.isIntersecting && !stop && !calm) held(false);
     }, { threshold: [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1] }).observe(S);
-    var pre = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { pre.disconnect(); $$('img[loading=lazy]', S).forEach(function (i) { i.loading = 'eager'; }); if (!calm) vids.forEach(function (v) { v.preload = 'auto'; if (v.dataset.first) { v._p = v.poster; v.poster = v.dataset.first; } }); } }, { rootMargin: '120% 0px' }); pre.observe(S);
+    var pre = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { pre.disconnect(); $$('img[loading=lazy]', S).forEach(function (i) { i.loading = 'eager'; }); if (!calm) vids.forEach(function (v) { v.preload = 'auto'; if (v.dataset.first) { v.dataset.last = v.poster; v.poster = v.dataset.first; } if (film.low) film.get(v.dataset.mv).catch(function () {}); }); } }, { rootMargin: '120% 0px' }); pre.observe(S);
   });
 
   /* 手放す：メモの文字が光になって、星空へのぼる */
