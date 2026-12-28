@@ -129,7 +129,7 @@ html:not(.js) :is(#an,#map,#am,#kokoro,#end,#ft) { margin-top: 0; background: #1
 #hero .gr { display: grid; gap: 36px; justify-items: center; }
 #hero .ey { font-size: 17px; font-weight: 600; letter-spacing: 0; line-height: 1.5; margin-bottom: 8px; }
 #hero h1 { font-size: clamp(36px,6.25vw,80px); font-weight: 600; line-height: 1.18; letter-spacing: 0; }
-#hero .lead { margin-top: 14px; }
+#hero .lead { margin-top: 28px; }
 .get { display: inline-block; padding: 9px 22px; border-radius: 99px; background: #fff; color: var(--rust); font-size: 15px; font-weight: 600; line-height: 1.6; text-decoration: none; white-space: nowrap; box-shadow: 0 14px 30px -16px rgba(22,92,104,.45); }
 #end a.get, #hd a.get { color: var(--rust); }
 #hd nav { margin-left: auto; margin-right: 12px; }
@@ -438,7 +438,6 @@ html:not(.js) .ctl { display: none; }
 .hd h2 { flex-wrap: wrap; row-gap: 0; }
 #map-h { display: block; white-space: normal; }
 @media (max-width: 1099px) { #hd nav .x { display: none; } }
-.lead .pt { display: block; margin: 22px 0 8px; }
 video.off { display: none !important; }
 /* オープニング：ならんだ気持ちから1つを指でタップすると、その目と口が「ッ」になり、文字がひらいて、左上におさまる */
 .op #hd .w > *, .op #hero .gr > * { opacity: 0; } .op #sky .k1 { transform: translate3d(34px,-26px,0); } .op #sky .k2 { transform: translate3d(-34px,150px,0); } .op #sky .k3 { transform: translate3d(26px,-62px,0); }
@@ -497,7 +496,7 @@ video.off { display: none !important; }
     <div>
       <p class="ey" lang="en">Pochit Days</p>
       <h1><span class="nb">書くハードルを</span><br><span class="nb">手放した日記アプリ</span></h1>
-      <p class="lead"><span class="nb hl2">同時に<b>感情</b>も分析できる</span><span class="pt"><span class="nb">することは</span><span class="nb">ポチッと押すだけ</span></span></p>
+      <p class="lead"><span class="nb hl2">同時に<b>感情</b>も分析できる</span></p>
       <p class="soon"><span class="get ">App Storeで近日公開</span></p>
     </div>
     <div class="pn"><video src="img/now.mp4" data-mv="img/now-move.webp" poster="img/now-poster.webp" width="620" height="1346" muted loop playsinline preload="metadata" aria-label="ポチッとデイズの「いま」の画面。草原に座るレッサーパンダと、「感情を記録する」「予定を記録する」のボタン"></video></div>
@@ -895,7 +894,7 @@ video.off { display: none !important; }
       up($('#hero .ey'), T);
       $$('#hero h1 .nb').forEach(function (e, i) { go(e, [{ clipPath: 'inset(-10% -5% 112% -5%)', transform: 'translate3d(0,62%,0)' }, { clipPath: 'inset(-10% -5% -14% -5%)', transform: 'none' }], 1000, T + 50 + i * 95, out); });
       var m = $('#hero .hl2'); up(m, T + 250); go(m, [{ backgroundSize: '0% 100%', backgroundRepeat: 'no-repeat' }, { backgroundSize: '100% 100%', backgroundRepeat: 'no-repeat' }], 620, T + 520, io);
-      up($('#hero .pt'), T + 340); up($('#hero .soon'), T + 420);
+      up($('#hero .soon'), T + 420);
       go($('#hero .pn'), [{ opacity: 0 }, { opacity: 1 }], 380, T + 120); go($('#hero .pn'), [{ transform: 'translate3d(0,' + Math.min(150, vh * .16) + 'px,0) scale(.955)' }, { transform: 'none' }], 1250, T + 120, out);
       $$('#hd nav, #hd .get').forEach(function (e) { go(e, [{ opacity: 0 }, { opacity: 1 }], 600, T + 300, 'ease-out'); });
       R.classList.remove('op');
